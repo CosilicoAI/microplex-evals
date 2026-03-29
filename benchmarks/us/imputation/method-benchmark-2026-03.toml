@@ -1,0 +1,234 @@
+benchmark_id = "us-method-benchmark-2026-03"
+question = "Which cleanly reimplemented conditional synthesis methods best preserve holdout coverage and support across a wider, more production-like US microdata surface on the stacked CPS/SIPP/PSID benchmark?"
+dataset_path = "../microplex/data/stacked_comprehensive.parquet"
+artifact_root = "artifacts/us/imputation/method-benchmark-2026-03"
+review_doc = "reviews/us-method-benchmark-2026-03.md"
+
+[source_selection]
+surveys = ["cps", "sipp", "psid"]
+shared_cols = ["age", "is_male"]
+target_cols = [
+  "wage_income",
+  "self_employment_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "farm_income",
+  "total_income",
+  "job1_income",
+  "job1_income_change",
+  "job2_income",
+  "job3_income",
+  "total_family_income",
+  "taxable_income",
+  "social_security",
+]
+categorical_cols = [
+  "state_fips",
+  "race",
+  "hispanic",
+  "education",
+  "marital_status",
+  "wave",
+  "month",
+  "year",
+  "interview_number",
+  "job1_occ",
+  "job1_ind",
+  "job2_occ",
+  "job2_ind",
+]
+nonnegative_cols = [
+  "wage_income",
+  "job1_income",
+  "job2_income",
+  "job3_income",
+  "interest_income",
+  "dividend_income",
+  "social_security",
+]
+exclude_cols = ["_survey", "weight", "person_id"]
+binary_cols = ["is_male", "food_stamps", "job_gain", "job_loss", "hispanic"]
+min_observed_rows_per_column = 250
+min_prdc_observed_share = 0.2
+min_prdc_complete_rows = 1000
+max_prdc_rows = 5000
+max_rows_per_survey = 100000
+holdout_frac = 0.2
+n_generate_multiplier = 3
+prdc_k = 5
+seed = 42
+
+[max_rows_by_survey]
+cps = 50000
+sipp = 100000
+psid = 9207
+
+[predictors_by_survey]
+cps = ["state_fips"]
+sipp = [
+  "race",
+  "hispanic",
+  "education",
+  "marital_status",
+  "wave",
+  "month",
+  "total_income_lag1",
+  "job1_income_lag1",
+  "job1_occ_lag1",
+  "job_gain",
+  "job_loss",
+]
+psid = ["state_fips", "marital_status", "year", "interview_number", "food_stamps"]
+
+[targets_by_survey]
+cps = [
+  "wage_income",
+  "self_employment_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "farm_income",
+]
+sipp = [
+  "total_income",
+  "job1_income",
+  "job1_income_change",
+  "job2_income",
+  "job3_income",
+]
+psid = [
+  "wage_income",
+  "total_family_income",
+  "taxable_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "social_security",
+]
+
+[prdc_cols_by_survey]
+cps = [
+  "wage_income",
+  "self_employment_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "farm_income",
+]
+sipp = [
+  "total_income",
+  "job1_income",
+  "job1_income_change",
+]
+psid = [
+  "wage_income",
+  "total_family_income",
+  "taxable_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "social_security",
+]
+
+[methods]
+default = ["bootstrap_independent", "qrf", "zi_qrf", "zi_qdnn"]
+optional = ["qdnn", "gbdt", "zi_gbdt", "zi_qrf_gbdt_head", "maf", "zi_maf"]
+planned = ["zi_catboost", "zi_lightgbm", "target-coupled zi_qrf", "signed-support flow baseline", "PE-native proxy bridge"]
+
+assumptions = [
+  "The next-pass benchmark should use survey-specific predictor surfaces rather than forcing every survey through the same tiny shared condition set.",
+  "Target-only PRDC surfaces are more faithful for this imputation benchmark than including copied condition columns in the distance metric.",
+  "Row caps should move materially closer to the real pipeline scale even if the full source row count is still too expensive for every method family.",
+]
+
+open_questions = [
+  "How much of the remaining gap to full pipeline scale should come from higher row caps versus a switch to a richer pipeline-derived benchmark dataset?",
+  "Which signed targets should be separated into a distinct benchmark contract rather than mixed into this main wide benchmark?",
+  "Whether MAF-family methods should stay optional until the signed-support contract is explicit.",
+  "Whether boosted hurdle models can beat ZI-QRF enough to justify extra implementation and dependency cost.",
+]
+
+[method_params.qrf]
+n_estimators = 50
+zero_threshold = 0.05
+
+[method_params.zi_qrf]
+n_estimators = 50
+zero_threshold = 0.05
+
+[method_params.zi_qrf_gbdt_head]
+n_estimators = 50
+zero_threshold = 0.05
+zero_head_max_iter = 150
+zero_head_learning_rate = 0.05
+zero_head_max_depth = 6
+zero_head_max_leaf_nodes = 31
+zero_head_min_samples_leaf = 40
+
+[method_params.qdnn]
+hidden_dim = 64
+n_hidden = 2
+epochs = 20
+batch_size = 512
+learning_rate = 0.001
+zero_threshold = 0.05
+
+[method_params.zi_qdnn]
+hidden_dim = 64
+n_hidden = 2
+epochs = 20
+batch_size = 512
+learning_rate = 0.001
+zero_threshold = 0.05
+
+[method_params.gbdt]
+max_iter = 150
+learning_rate = 0.05
+max_depth = 6
+max_leaf_nodes = 31
+min_samples_leaf = 40
+zero_threshold = 0.05
+
+[method_params.zi_gbdt]
+max_iter = 150
+learning_rate = 0.05
+max_depth = 6
+max_leaf_nodes = 31
+min_samples_leaf = 40
+zero_threshold = 0.05
+
+[method_params.maf]
+n_layers = 6
+hidden_dim = 48
+epochs = 20
+batch_size = 256
+learning_rate = 0.001
+
+[method_params.zi_maf]
+n_layers = 6
+hidden_dim = 48
+epochs = 20
+batch_size = 256
+learning_rate = 0.001
+
+[feature_groups]
+earnings_and_tax = [
+  "wage_income",
+  "job1_income",
+  "job2_income",
+  "job3_income",
+  "total_income",
+  "total_family_income",
+  "taxable_income",
+  "job1_income_change",
+]
+occupations_and_industries = ["job1_occ", "job1_ind", "job2_occ", "job2_ind"]
+capital_and_business = [
+  "self_employment_income",
+  "interest_income",
+  "dividend_income",
+  "rental_income",
+  "farm_income",
+]
+programs_and_transfers = ["social_security", "food_stamps", "job_gain", "job_loss"]

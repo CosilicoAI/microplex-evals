@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "microplex-evals"
+version = "0.1.0"
+description = "Evaluation workflows, benchmark curation, and papers for Microplex"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "microplex",
+    "microplex-us",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+microplex-evals-sync-us-imputation-benchmark = "microplex_evals.us_imputation_benchmark:main_sync"
+microplex-evals-build-us-imputation-paper-assets = "microplex_evals.us_imputation_benchmark:main_build"
+microplex-evals-render-us-imputation-paper = "microplex_evals.us_imputation_benchmark:main_render"
+microplex-evals-plan-us-method-benchmark = "microplex_evals.us_method_benchmark:main_plan"
+microplex-evals-run-us-method-benchmark = "microplex_evals.us_method_benchmark:main_run"
+microplex-evals-plan-us-zi-head-benchmark = "microplex_evals.us_zi_head_benchmark:main_plan"
+microplex-evals-run-us-zi-head-benchmark = "microplex_evals.us_zi_head_benchmark:main_run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/microplex_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "W"]
+ignore = ["E501"]
+
+[tool.uv.sources]
+microplex = { path = "../microplex", editable = true }
+microplex-us = { path = "../microplex-us", editable = true }

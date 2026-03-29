@@ -1,0 +1,2 @@
+method_key,method_name,train_rows,holdout_rows_total,n_targets_fit,n_generate,fit_seconds,generation_seconds_total,scoring_seconds_total,runtime_seconds_total,wall_clock_seconds,mean_coverage,mean_support_recall,error
+bootstrap_independent,Bootstrap-Independent,127366,31841,18,95523,0.004557001026114449,0.007314417016459629,1.328292334001162,1.3401637520437362,2.0896758750022855,0.41123291689299296,0.9999596418522495,

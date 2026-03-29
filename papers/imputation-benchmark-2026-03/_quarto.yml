@@ -1,0 +1,14 @@
+project:
+  type: default
+  output-dir: rendered
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+    self-contained: true
+
+execute:
+  enabled: false
+

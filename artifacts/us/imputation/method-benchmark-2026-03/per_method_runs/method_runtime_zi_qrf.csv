@@ -1,0 +1,2 @@
+method_key,method_name,train_rows,holdout_rows_total,n_targets_fit,n_generate,fit_seconds,generation_seconds_total,scoring_seconds_total,runtime_seconds_total,wall_clock_seconds,mean_coverage,mean_support_recall,error
+zi_qrf,ZI-QRF,127366,31841,18,95523,12.958197167012258,1.081459334003739,1.357617374000256,15.397273875016253,16.656182124992483,0.6627823284446858,0.9999371571695853,

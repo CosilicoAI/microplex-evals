@@ -1,0 +1,67 @@
+benchmark_id = "us-imputation-benchmark-2026-03"
+paper_slug = "imputation-benchmark-2026-03"
+question = "Which current US imputation method variants most improve downstream Microplex-US performance, with coverage and support across microdata types treated as first-class outcomes?"
+artifact_root = "artifacts/us/imputation/imputation-benchmark-2026-03"
+paper_dir = "papers/imputation-benchmark-2026-03"
+headline_metric = "enhanced_cps_native_loss_delta"
+headline_surface = "pe_native_broad"
+diagnostic_surface = "state_programs_core"
+
+mission_priorities = [
+  "Improve downstream Microplex-US performance before making generic benchmark claims.",
+  "Treat coverage and support across microdata types as first-class evaluation outcomes.",
+  "Use PE-native loss as the eventual headline ranking signal once broad artifact bundles are frozen.",
+]
+
+assumptions = [
+  "Current seeded evidence is diagnostic-only and should not be presented as the final headline result.",
+  "The first paper workspace should still render end-to-end now, even before the broad benchmark bundle is frozen.",
+]
+
+open_questions = [
+  "What publishability bar should apply to unconverged-but-better runs?",
+  "What maximum feasibility-drop rate is acceptable for headline claims?",
+  "When should state-program slices move from headline candidate to diagnosis-only appendix material?",
+  "How should PE-local validation outputs be summarized once the paper broadens beyond the current seed?",
+]
+
+[sibling_repos]
+microplex = "../microplex"
+microplex_us = "../microplex-us"
+
+[experiment_matrix]
+method_families = ["bootstrap", "synthesizer"]
+n_synthetic = [500, 2000]
+source_mix = ["cps_asec_2023", "irs_soi_puf_2024"]
+evaluation_surfaces = ["pe_native_broad", "state_programs_core"]
+ranking_metrics = [
+  "enhanced_cps_native_loss_delta",
+  "candidate_composite_parity_loss",
+  "candidate_mare",
+  "supported_target_rate",
+]
+
+[[sources]]
+id = "state-programs-bootstrap-20260329"
+label = "Feasible bootstrap rerun"
+role = "diagnostic"
+source_type = "summary_json"
+benchmark_surface = "state_programs_core"
+headline_eligible = false
+method_family = "bootstrap"
+source_mix = "cps_asec_2023 + irs_soi_puf_2024"
+source_path = "../microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json"
+notes = "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline."
+
+[[sources]]
+id = "state-programs-synth-20260329"
+label = "Feasible synthesizer rerun"
+role = "diagnostic"
+source_type = "summary_json"
+benchmark_surface = "state_programs_core"
+headline_eligible = false
+method_family = "synthesizer"
+source_mix = "cps_asec_2023 + irs_soi_puf_2024"
+source_path = "../microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json"
+notes = "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline."
+

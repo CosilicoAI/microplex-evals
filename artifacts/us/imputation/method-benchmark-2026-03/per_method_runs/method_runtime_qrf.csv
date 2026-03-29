@@ -1,0 +1,2 @@
+method_key,method_name,train_rows,holdout_rows_total,n_targets_fit,n_generate,fit_seconds,generation_seconds_total,scoring_seconds_total,runtime_seconds_total,wall_clock_seconds,mean_coverage,mean_support_recall,error
+qrf,QRF,127366,31841,18,95523,16.59493087499868,1.1694842919969233,1.7517143750010291,19.516129541996634,20.518316249988857,0.6562285352163679,0.9999596418522495,

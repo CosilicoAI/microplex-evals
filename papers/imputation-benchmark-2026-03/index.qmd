@@ -1,0 +1,68 @@
+---
+title: "Refreshed US Imputation Benchmark"
+subtitle: "Working paper scaffold for Microplex evaluation"
+author:
+  - name: "CosilicoAI"
+date: 2026-03-29
+bibliography: references.bib
+link-citations: true
+---
+
+# Abstract
+
+This paper workspace is for evaluation science and decision support, not just dashboards. The benchmark question is which current US imputation methods most improve downstream `microplex-us` performance while preserving coverage and support across microdata types. The intended headline benchmark is the broad `pe_native_broad` surface with `enhanced_cps_native_loss_delta` as the primary mission metric [@microplexUsBenchmarking20260329]. The current seeded evidence is diagnostic only: two saved March 29, 2026 `state_programs_core` reruns synced from `microplex-us` to make the paper workflow, artifact discipline, and review handoff operational now [@microplexBootstrap20260329; @microplexSynth20260329].
+
+# Mission framing
+
+Three rules govern this paper.
+
+1. Mission relevance outranks benchmark theater.
+2. Coverage and support across microdata types are first-class outcomes, not a footnote.
+3. Diagnostic slices can guide decisions, but headline claims should come from broad saved bundles on the intended mission surface.
+
+# Current evidence base
+
+{{< include generated/current-status.md >}}
+
+## Synced artifact provenance
+
+{{< include generated/source-evidence.md >}}
+
+## Current diagnostic comparison
+
+{{< include generated/method-comparison.md >}}
+
+![Support versus candidate mean absolute relative error](generated/figures/support-vs-mare.svg)
+
+![Candidate minus baseline composite parity loss](generated/figures/composite-delta.svg)
+
+# Recommendation
+
+{{< include generated/recommendations.md >}}
+
+# Planned experiment matrix
+
+{{< include generated/experiment-matrix.md >}}
+
+# Reproducibility
+
+The current paper workflow is file-first and script-first:
+
+```bash
+cd /Users/maxghenis/CosilicoAI/microplex-evals
+./scripts/sync_us_imputation_benchmark
+./scripts/build_us_imputation_paper_assets
+./scripts/render_us_imputation_paper
+```
+
+Repo-local machine-readable outputs live under:
+
+- `artifacts/us/imputation/imputation-benchmark-2026-03/raw/`
+- `artifacts/us/imputation/imputation-benchmark-2026-03/derived/`
+
+# Open questions
+
+{{< include generated/open-questions.md >}}
+
+# References
+

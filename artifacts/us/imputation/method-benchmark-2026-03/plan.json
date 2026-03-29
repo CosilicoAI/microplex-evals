@@ -1,0 +1,276 @@
+{
+  "benchmark_id": "us-method-benchmark-2026-03",
+  "question": "Which cleanly reimplemented conditional synthesis methods best preserve holdout coverage and support across a wider, more production-like US microdata surface on the stacked CPS/SIPP/PSID benchmark?",
+  "dataset_path": "/Users/maxghenis/CosilicoAI/microplex/data/stacked_comprehensive.parquet",
+  "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/method-benchmark-2026-03",
+  "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-method-benchmark-2026-03.md",
+  "shared_cols": [
+    "age",
+    "is_male"
+  ],
+  "survey_predictor_cols": {
+    "cps": [
+      "state_fips"
+    ],
+    "sipp": [
+      "race",
+      "hispanic",
+      "education",
+      "marital_status",
+      "wave",
+      "month",
+      "total_income_lag1",
+      "job1_income_lag1",
+      "job1_occ_lag1",
+      "job_gain",
+      "job_loss"
+    ],
+    "psid": [
+      "state_fips",
+      "marital_status",
+      "year",
+      "interview_number",
+      "food_stamps"
+    ]
+  },
+  "survey_prdc_cols": {
+    "cps": [
+      "wage_income",
+      "self_employment_income",
+      "interest_income",
+      "dividend_income",
+      "rental_income",
+      "farm_income"
+    ],
+    "sipp": [
+      "total_income",
+      "job1_income",
+      "job1_income_change"
+    ],
+    "psid": [
+      "wage_income",
+      "total_family_income",
+      "taxable_income",
+      "interest_income",
+      "dividend_income",
+      "rental_income",
+      "social_security"
+    ]
+  },
+  "configured_target_cols": {
+    "cps": [
+      "wage_income",
+      "self_employment_income",
+      "interest_income",
+      "dividend_income",
+      "rental_income",
+      "farm_income"
+    ],
+    "sipp": [
+      "total_income",
+      "job1_income",
+      "job1_income_change",
+      "job2_income",
+      "job3_income"
+    ],
+    "psid": [
+      "wage_income",
+      "total_family_income",
+      "taxable_income",
+      "interest_income",
+      "dividend_income",
+      "rental_income",
+      "social_security"
+    ]
+  },
+  "default_methods": [
+    "bootstrap_independent",
+    "qrf",
+    "zi_qrf",
+    "zi_qdnn"
+  ],
+  "optional_methods": [
+    "qdnn",
+    "maf",
+    "zi_maf"
+  ],
+  "planned_methods": [
+    "signed-support flow baseline",
+    "target-only block PRDC",
+    "PE-native proxy bridge"
+  ],
+  "feature_groups": {
+    "earnings_and_tax": [
+      "wage_income",
+      "job1_income",
+      "job2_income",
+      "job3_income",
+      "total_income",
+      "total_family_income",
+      "taxable_income",
+      "job1_income_change"
+    ],
+    "occupations_and_industries": [
+      "job1_occ",
+      "job1_ind",
+      "job2_occ",
+      "job2_ind"
+    ],
+    "capital_and_business": [
+      "self_employment_income",
+      "interest_income",
+      "dividend_income",
+      "rental_income",
+      "farm_income"
+    ],
+    "programs_and_transfers": [
+      "social_security",
+      "food_stamps",
+      "job_gain",
+      "job_loss"
+    ]
+  },
+  "surveys": [
+    {
+      "survey": "cps",
+      "n_rows": 50000,
+      "predictor_cols": [
+        "age",
+        "is_male",
+        "state_fips"
+      ],
+      "target_cols": [
+        "dividend_income",
+        "farm_income",
+        "interest_income",
+        "rental_income",
+        "self_employment_income",
+        "wage_income"
+      ],
+      "prdc_cols": [
+        "wage_income",
+        "self_employment_income",
+        "interest_income",
+        "dividend_income",
+        "rental_income",
+        "farm_income"
+      ],
+      "prdc_complete_rows": 50000,
+      "observed_target_rows": {
+        "wage_income": 50000,
+        "self_employment_income": 50000,
+        "interest_income": 50000,
+        "dividend_income": 50000,
+        "rental_income": 50000,
+        "farm_income": 50000
+      },
+      "feature_group_column_counts": {
+        "earnings_and_tax": 1,
+        "occupations_and_industries": 0,
+        "capital_and_business": 5,
+        "programs_and_transfers": 0
+      }
+    },
+    {
+      "survey": "sipp",
+      "n_rows": 100000,
+      "predictor_cols": [
+        "age",
+        "is_male",
+        "race",
+        "hispanic",
+        "education",
+        "marital_status",
+        "wave",
+        "month",
+        "total_income_lag1",
+        "job1_income_lag1",
+        "job1_occ_lag1",
+        "job_gain",
+        "job_loss"
+      ],
+      "target_cols": [
+        "job1_income",
+        "job1_income_change",
+        "job2_income",
+        "job3_income",
+        "total_income"
+      ],
+      "prdc_cols": [
+        "total_income",
+        "job1_income",
+        "job1_income_change"
+      ],
+      "prdc_complete_rows": 98449,
+      "observed_target_rows": {
+        "total_income": 100000,
+        "job1_income": 98449,
+        "job1_income_change": 98449,
+        "job2_income": 8388,
+        "job3_income": 748
+      },
+      "feature_group_column_counts": {
+        "earnings_and_tax": 5,
+        "occupations_and_industries": 0,
+        "capital_and_business": 0,
+        "programs_and_transfers": 2
+      }
+    },
+    {
+      "survey": "psid",
+      "n_rows": 9207,
+      "predictor_cols": [
+        "age",
+        "is_male",
+        "state_fips",
+        "marital_status",
+        "year",
+        "interview_number",
+        "food_stamps"
+      ],
+      "target_cols": [
+        "dividend_income",
+        "interest_income",
+        "rental_income",
+        "social_security",
+        "taxable_income",
+        "total_family_income",
+        "wage_income"
+      ],
+      "prdc_cols": [
+        "wage_income",
+        "total_family_income",
+        "taxable_income",
+        "interest_income",
+        "dividend_income",
+        "rental_income",
+        "social_security"
+      ],
+      "prdc_complete_rows": 9207,
+      "observed_target_rows": {
+        "wage_income": 9207,
+        "total_family_income": 9207,
+        "taxable_income": 9207,
+        "interest_income": 9207,
+        "dividend_income": 9207,
+        "rental_income": 9207,
+        "social_security": 9207
+      },
+      "feature_group_column_counts": {
+        "earnings_and_tax": 3,
+        "occupations_and_industries": 0,
+        "capital_and_business": 3,
+        "programs_and_transfers": 2
+      }
+    }
+  ],
+  "holdout_frac": 0.2,
+  "n_generate_multiplier": 3,
+  "prdc_k": 5,
+  "min_prdc_complete_rows": 1000,
+  "max_prdc_rows": 5000,
+  "seed": 42,
+  "assumptions": [],
+  "open_questions": [],
+  "generated_at": "2026-03-29T18:57:49+00:00"
+}

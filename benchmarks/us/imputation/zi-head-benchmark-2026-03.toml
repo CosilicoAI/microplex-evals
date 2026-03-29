@@ -1,0 +1,53 @@
+benchmark_id = "us-zi-head-benchmark-2026-03"
+question = "Which zero-inflation head best models zero vs positive support for the widened US nonnegative target surface when QRF is held fixed as the positive-part reference?"
+method_benchmark_config = "benchmarks/us/imputation/method-benchmark-2026-03.toml"
+artifact_root = "artifacts/us/imputation/zi-head-benchmark-2026-03"
+review_doc = "reviews/us-zi-head-benchmark-2026-03.md"
+
+[source_selection]
+min_train_rows_per_task = 500
+min_holdout_rows_per_task = 100
+min_positive_train_count = 25
+min_zero_train_count = 25
+min_positive_holdout_count = 10
+min_zero_holdout_count = 10
+calibration_bins = 10
+seed = 42
+
+[heads]
+default = ["prior_head", "rf_head", "logistic_head", "gbdt_head", "mlp_head"]
+optional = []
+
+assumptions = [
+  "The zero-head benchmark should only operate on the current nonnegative target surface and should drop any negative-valued anomalies rather than folding them into the zero class.",
+  "QRF is currently the strongest positive-part model, so zero-head search should hold the positive-part model fixed instead of comparing whole-method combinations first.",
+  "Head quality should be judged primarily by probability quality metrics like log loss, Brier score, and calibration, not just hard classification accuracy.",
+]
+
+open_questions = [
+  "Whether the best isolated zero head also produces the best full ZI-QRF combination on the widened mission benchmark.",
+  "Whether CatBoost or LightGBM are still worth testing if the sklearn boosted head is not competitive.",
+  "When the signed-support benchmark comes back into scope, whether the support head should become hierarchical zero-vs-nonzero then sign-conditional.",
+]
+
+[head_params.rf_head]
+n_estimators = 100
+min_samples_leaf = 5
+
+[head_params.logistic_head]
+c = 1.0
+max_iter = 1000
+
+[head_params.gbdt_head]
+max_iter = 150
+learning_rate = 0.05
+max_depth = 6
+max_leaf_nodes = 31
+min_samples_leaf = 40
+
+[head_params.mlp_head]
+hidden_dim = 64
+n_hidden = 2
+epochs = 40
+batch_size = 512
+learning_rate = 0.001

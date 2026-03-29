@@ -1,0 +1,4 @@
+- What publishability bar should apply to unconverged-but-better runs?
+- What maximum feasibility-drop rate is acceptable for headline claims?
+- When should state-program slices move from headline candidate to diagnosis-only appendix material?
+- How should PE-local validation outputs be summarized once the paper broadens beyond the current seed?
