@@ -7,7 +7,7 @@ import csv
 import importlib.util
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
@@ -66,6 +66,23 @@ class MethodBenchmarkConfig:
     method_params: dict[str, dict[str, Any]]
     assumptions: list[str]
     open_questions: list[str]
+    scale_profiles: dict[str, MethodBenchmarkScaleProfile]
+    default_scale_profiles: list[str]
+    scale_profile_name: str | None = None
+    scale_profile_description: str | None = None
+
+
+@dataclass(frozen=True)
+class MethodBenchmarkScaleProfile:
+    name: str
+    description: str
+    max_rows_per_survey: int | None
+    max_rows_by_survey: dict[str, int]
+    max_extra_predictors_by_survey: dict[str, int]
+    max_targets_by_survey: dict[str, int]
+    max_prdc_target_cols_by_survey: dict[str, int]
+    n_generate_multiplier: int | None
+    max_prdc_rows: int | None
 
 
 @dataclass(frozen=True)
@@ -121,6 +138,47 @@ def _dedupe(items: list[str]) -> list[str]:
     return list(dict.fromkeys(items))
 
 
+def _parse_scale_profiles(payload: dict[str, Any]) -> dict[str, MethodBenchmarkScaleProfile]:
+    profiles = {}
+    for name, profile_payload in payload.get("size_profiles", {}).items():
+        profiles[name] = MethodBenchmarkScaleProfile(
+            name=name,
+            description=str(profile_payload.get("description", "")).strip(),
+            max_rows_per_survey=(
+                int(profile_payload["max_rows_per_survey"])
+                if "max_rows_per_survey" in profile_payload
+                else None
+            ),
+            max_rows_by_survey={
+                str(key): int(value)
+                for key, value in profile_payload.get("max_rows_by_survey", {}).items()
+            },
+            max_extra_predictors_by_survey={
+                str(key): int(value)
+                for key, value in profile_payload.get("max_extra_predictors_by_survey", {}).items()
+            },
+            max_targets_by_survey={
+                str(key): int(value)
+                for key, value in profile_payload.get("max_targets_by_survey", {}).items()
+            },
+            max_prdc_target_cols_by_survey={
+                str(key): int(value)
+                for key, value in profile_payload.get("max_prdc_target_cols_by_survey", {}).items()
+            },
+            n_generate_multiplier=(
+                int(profile_payload["n_generate_multiplier"])
+                if "n_generate_multiplier" in profile_payload
+                else None
+            ),
+            max_prdc_rows=(
+                int(profile_payload["max_prdc_rows"])
+                if "max_prdc_rows" in profile_payload
+                else None
+            ),
+        )
+    return profiles
+
+
 def load_config(config_path: str | Path = DEFAULT_CONFIG) -> MethodBenchmarkConfig:
     config_path = Path(config_path).resolve()
     payload = _load_toml(config_path)
@@ -152,6 +210,7 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> MethodBenchmarkConf
         for survey in source_selection["surveys"]
     }
     methods = payload["methods"]
+    scale_profiles = _parse_scale_profiles(payload)
     return MethodBenchmarkConfig(
         path=config_path,
         repo_root=repo_root,
@@ -192,6 +251,11 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> MethodBenchmarkConf
         method_params={key: dict(value) for key, value in payload.get("method_params", {}).items()},
         assumptions=list(payload.get("assumptions", [])),
         open_questions=list(payload.get("open_questions", [])),
+        scale_profiles=scale_profiles,
+        default_scale_profiles=[
+            str(name) for name in payload.get("default_scale_profiles", [])
+            if str(name) in scale_profiles
+        ],
     )
 
 
@@ -200,6 +264,70 @@ def predictor_cols_for_survey(
     survey_name: str,
 ) -> list[str]:
     return _dedupe(config.shared_cols + config.survey_predictor_cols.get(survey_name, []))
+
+
+def _limit_ordered(items: list[str], limit: int | None) -> list[str]:
+    if limit is None:
+        return list(items)
+    return list(items[: max(0, limit)])
+
+
+def apply_scale_profile(
+    config: MethodBenchmarkConfig,
+    profile_name: str,
+) -> MethodBenchmarkConfig:
+    profile = config.scale_profiles.get(profile_name)
+    if profile is None:
+        available = ", ".join(sorted(config.scale_profiles)) or "none"
+        raise KeyError(f"Unknown scale profile '{profile_name}'. Available profiles: {available}")
+
+    survey_predictor_cols = {}
+    survey_target_cols = {}
+    survey_prdc_cols = {}
+    for survey_name in config.surveys:
+        limited_predictors = _limit_ordered(
+            config.survey_predictor_cols.get(survey_name, []),
+            profile.max_extra_predictors_by_survey.get(survey_name),
+        )
+        limited_targets = _limit_ordered(
+            config.survey_target_cols.get(survey_name, []),
+            profile.max_targets_by_survey.get(survey_name),
+        )
+        selected_predictors = predictor_cols_for_survey(
+            replace(config, survey_predictor_cols={survey_name: limited_predictors}),
+            survey_name,
+        )
+        predictor_set = set(selected_predictors)
+        limited_prdc_targets = _limit_ordered(
+            [
+                col
+                for col in config.survey_prdc_cols.get(survey_name, [])
+                if col in limited_targets and col not in predictor_set
+            ],
+            profile.max_prdc_target_cols_by_survey.get(survey_name),
+        )
+        survey_predictor_cols[survey_name] = limited_predictors
+        survey_target_cols[survey_name] = limited_targets
+        survey_prdc_cols[survey_name] = _dedupe(
+            [col for col in config.survey_prdc_cols.get(survey_name, []) if col in predictor_set]
+            + limited_prdc_targets
+        )
+
+    return replace(
+        config,
+        benchmark_id=f"{config.benchmark_id}-{profile_name}",
+        artifact_root=config.artifact_root / "profiles" / profile_name,
+        survey_predictor_cols=survey_predictor_cols,
+        survey_target_cols=survey_target_cols,
+        survey_prdc_cols=survey_prdc_cols,
+        target_cols=_dedupe([col for cols in survey_target_cols.values() for col in cols]),
+        max_rows_per_survey=profile.max_rows_per_survey or config.max_rows_per_survey,
+        max_rows_by_survey={**config.max_rows_by_survey, **profile.max_rows_by_survey},
+        n_generate_multiplier=profile.n_generate_multiplier or config.n_generate_multiplier,
+        max_prdc_rows=profile.max_prdc_rows or config.max_prdc_rows,
+        scale_profile_name=profile.name,
+        scale_profile_description=profile.description or None,
+    )
 
 
 def prdc_cols_for_survey(
@@ -335,6 +463,8 @@ def build_plan(
     return {
         "benchmark_id": config.benchmark_id,
         "question": config.question,
+        "scale_profile_name": config.scale_profile_name,
+        "scale_profile_description": config.scale_profile_description,
         "dataset_path": str(config.dataset_path),
         "artifact_root": str(config.artifact_root),
         "review_doc": str(config.review_doc),
@@ -355,6 +485,7 @@ def build_plan(
         "seed": config.seed,
         "assumptions": list(config.assumptions),
         "open_questions": list(config.open_questions),
+        "available_scale_profiles": sorted(config.scale_profiles),
         "generated_at": _now_iso(),
     }
 
@@ -370,13 +501,27 @@ def write_plan_artifacts(plan: dict[str, Any], config: MethodBenchmarkConfig) ->
         "",
         config.question,
         "",
+    ]
+    if plan.get("scale_profile_name"):
+        lines.extend(
+            [
+                "## Scale Profile",
+                "",
+                f"- Name: {plan['scale_profile_name']}",
+                f"- Description: {plan.get('scale_profile_description') or 'None'}",
+                "",
+            ]
+        )
+    lines.extend(
+        [
         "## Core predictors",
         "",
         ", ".join(plan["shared_cols"]) or "None",
         "",
         "## Survey-specific predictors",
         "",
-    ]
+        ]
+    )
     for survey_name, cols in plan["survey_predictor_cols"].items():
         lines.extend(
             [
@@ -413,6 +558,68 @@ def write_plan_artifacts(plan: dict[str, Any], config: MethodBenchmarkConfig) ->
         )
     plan_md.write_text("\n".join(lines) + "\n")
     return plan_json, plan_md
+
+
+def write_scale_plan_artifacts(
+    config: MethodBenchmarkConfig,
+    payload: dict[str, Any],
+) -> tuple[Path, Path]:
+    config.artifact_root.mkdir(parents=True, exist_ok=True)
+    plan_json = config.artifact_root / "scale_plan.json"
+    plan_md = config.artifact_root / "scale_plan.md"
+    plan_json.write_text(json.dumps(_to_builtin(payload), indent=2) + "\n")
+
+    lines = [
+        f"# {config.benchmark_id} scale plan",
+        "",
+        config.question,
+        "",
+    ]
+    for profile in payload["profiles"]:
+        lines.extend(
+            [
+                f"## {profile['scale_profile_name']}",
+                "",
+            ]
+        )
+        if profile.get("scale_profile_description"):
+            lines.extend([profile["scale_profile_description"], ""])
+        for survey in profile["surveys"]:
+            lines.extend(
+                [
+                    f"- {survey['survey']}: {survey['n_rows']} rows, "
+                    f"{len(survey['predictor_cols'])} predictors, "
+                    f"{len(survey['target_cols'])} targets, "
+                    f"{len(survey['prdc_cols'])} PRDC columns",
+                ]
+            )
+        lines.append("")
+    plan_md.write_text("\n".join(lines) + "\n")
+    return plan_json, plan_md
+
+
+def build_scale_plan(
+    config: MethodBenchmarkConfig,
+    profiles: list[str],
+    *,
+    max_rows_per_survey: int | None = None,
+) -> dict[str, Any]:
+    payload = {
+        "benchmark_id": config.benchmark_id,
+        "question": config.question,
+        "config_path": str(config.path.relative_to(config.repo_root)),
+        "artifact_root": str(config.artifact_root.relative_to(config.repo_root)),
+        "generated_at": _now_iso(),
+        "profiles": [],
+    }
+    for profile_name in profiles:
+        profile_config = apply_scale_profile(config, profile_name)
+        plan = build_plan(profile_config, max_rows_per_survey=max_rows_per_survey)
+        write_plan_artifacts(plan, profile_config)
+        payload["profiles"].append(plan)
+        payload["generated_at"] = _now_iso()
+        write_scale_plan_artifacts(config, payload)
+    return payload
 
 
 def _repeat_holdout_conditions(
@@ -1283,6 +1490,7 @@ def evaluate_method(
 
         survey_rows.append(
             {
+                "scale_profile_name": config.scale_profile_name,
                 "method_key": method_key,
                 "method_name": method.name,
                 "survey": survey_name,
@@ -1327,6 +1535,7 @@ def evaluate_method(
     mean_coverage = float(np.mean([row["coverage"] for row in survey_rows])) if survey_rows else 0.0
     mean_support = _mean_or_none([row["support_recall_mean"] for row in survey_rows])
     return {
+        "scale_profile_name": config.scale_profile_name,
         "method_key": method_key,
         "method_name": survey_rows[0]["method_name"] if survey_rows else method_key,
         "train_rows": total_train_rows,
@@ -1362,6 +1571,7 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
             {
                 key: result.get(key)
                 for key in [
+                    "scale_profile_name",
                     "method_key",
                     "method_name",
                     "train_rows",
@@ -1384,6 +1594,7 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
                 {
                     key: survey[key]
                     for key in [
+                        "scale_profile_name",
                         "method_key",
                         "method_name",
                         "survey",
@@ -1416,6 +1627,7 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
 
     with survey_csv.open("w", newline="") as handle:
         fieldnames = list(survey_rows[0].keys()) if survey_rows else [
+            "scale_profile_name",
             "method_key",
             "method_name",
             "survey",
@@ -1463,6 +1675,7 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
 
     with runtime_csv.open("w", newline="") as handle:
         fieldnames = list(runtime_rows[0].keys()) if runtime_rows else [
+            "scale_profile_name",
             "method_key",
             "method_name",
             "train_rows",
@@ -1510,11 +1723,25 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
         "",
         config.question,
         "",
+    ]
+    if config.scale_profile_name:
+        lines.extend(
+            [
+                "## Scale Profile",
+                "",
+                f"- Name: {config.scale_profile_name}",
+                f"- Description: {config.scale_profile_description or 'None'}",
+                "",
+            ]
+        )
+    lines.extend(
+        [
         "## Scale",
         "",
         f"- Unique predictor columns: {len(unique_predictors)}",
         f"- Unique target columns: {len(unique_targets)}",
-    ]
+        ]
+    )
     if reference_result is not None:
         lines.extend(
             [
@@ -1576,14 +1803,24 @@ def write_results_artifacts(config: MethodBenchmarkConfig, payload: dict[str, An
     return results_json, survey_csv, summary_md
 
 
-def run_benchmark(
-    config_path: str | Path = DEFAULT_CONFIG,
+def _selected_methods(
+    config: MethodBenchmarkConfig,
+    methods: list[str] | None,
+    include_optional: bool,
+) -> list[str]:
+    selected_methods = list(methods or config.default_methods)
+    if include_optional:
+        selected_methods.extend(name for name in config.optional_methods if name not in selected_methods)
+    return selected_methods
+
+
+def _run_single_benchmark_config(
+    config: MethodBenchmarkConfig,
     *,
     methods: list[str] | None = None,
     include_optional: bool = False,
     max_rows_per_survey: int | None = None,
 ) -> dict[str, Any]:
-    config = load_config(config_path)
     survey_frames = load_survey_frames(config, max_rows_per_survey=max_rows_per_survey)
     trains, holdouts, split_manifest = split_surveys(
         survey_frames,
@@ -1595,13 +1832,13 @@ def run_benchmark(
     config.artifact_root.mkdir(parents=True, exist_ok=True)
     split_path.write_text(json.dumps(_to_builtin(split_manifest), indent=2) + "\n")
 
-    selected_methods = list(methods or config.default_methods)
-    if include_optional:
-        selected_methods.extend(name for name in config.optional_methods if name not in selected_methods)
+    selected_methods = _selected_methods(config, methods, include_optional)
 
     payload = {
         "benchmark_id": config.benchmark_id,
         "question": config.question,
+        "scale_profile_name": config.scale_profile_name,
+        "scale_profile_description": config.scale_profile_description,
         "config_path": str(config.path.relative_to(config.repo_root)),
         "dataset_path": str(config.dataset_path),
         "generated_at": _now_iso(),
@@ -1640,6 +1877,204 @@ def run_benchmark(
     return payload
 
 
+def write_scale_profile_artifacts(
+    config: MethodBenchmarkConfig,
+    payload: dict[str, Any],
+) -> tuple[Path, Path, Path]:
+    config.artifact_root.mkdir(parents=True, exist_ok=True)
+    results_json = config.artifact_root / "scale_profiles.json"
+    runtime_csv = config.artifact_root / "scale_profile_runtime.csv"
+    summary_md = config.artifact_root / "scale_profile_summary.md"
+
+    results_json.write_text(json.dumps(_to_builtin(payload), indent=2) + "\n")
+
+    runtime_rows = []
+    for profile in payload["profiles"]:
+        for method in profile["methods"]:
+            runtime_rows.append(
+                {
+                    "scale_profile_name": profile["scale_profile_name"],
+                    "scale_profile_description": profile["scale_profile_description"],
+                    "method_key": method.get("method_key"),
+                    "method_name": method.get("method_name"),
+                    "train_rows": method.get("train_rows"),
+                    "holdout_rows_total": method.get("holdout_rows_total"),
+                    "n_targets_fit": method.get("n_targets_fit"),
+                    "n_generate": method.get("n_generate"),
+                    "fit_seconds": method.get("fit_seconds"),
+                    "generation_seconds_total": method.get("generation_seconds_total"),
+                    "scoring_seconds_total": method.get("scoring_seconds_total"),
+                    "runtime_seconds_total": method.get("runtime_seconds_total"),
+                    "wall_clock_seconds": method.get("wall_clock_seconds"),
+                    "mean_coverage": method.get("mean_coverage"),
+                    "mean_support_recall": method.get("mean_support_recall"),
+                    "error": method.get("error"),
+                }
+            )
+
+    with runtime_csv.open("w", newline="") as handle:
+        fieldnames = list(runtime_rows[0].keys()) if runtime_rows else [
+            "scale_profile_name",
+            "scale_profile_description",
+            "method_key",
+            "method_name",
+            "train_rows",
+            "holdout_rows_total",
+            "n_targets_fit",
+            "n_generate",
+            "fit_seconds",
+            "generation_seconds_total",
+            "scoring_seconds_total",
+            "runtime_seconds_total",
+            "wall_clock_seconds",
+            "mean_coverage",
+            "mean_support_recall",
+            "error",
+        ]
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(runtime_rows)
+
+    lines = [
+        f"# {config.benchmark_id} scale profile summary",
+        "",
+        payload["question"],
+        "",
+    ]
+    for profile in payload["profiles"]:
+        lines.extend(
+            [
+                f"## {profile['scale_profile_name']}",
+                "",
+            ]
+        )
+        if profile.get("scale_profile_description"):
+            lines.extend([profile["scale_profile_description"], ""])
+        lines.extend(
+            [
+                f"- Train rows total: {profile['train_rows_total']}",
+                f"- Holdout rows total: {profile['holdout_rows_total']}",
+                f"- Generated rows per method: {profile['generated_rows_per_method']}",
+                f"- Unique predictor columns: {profile['unique_predictor_columns']}",
+                f"- Unique target columns: {profile['unique_target_columns']}",
+                "",
+            ]
+        )
+        ranked = sorted(
+            profile["methods"],
+            key=lambda row: (
+                -(row.get("mean_coverage") or 0.0),
+                -(row.get("mean_support_recall") if row.get("mean_support_recall") is not None else -math.inf),
+            ),
+        )
+        for method in ranked:
+            if method.get("error"):
+                lines.append(f"- {method['method_name']}: error={method['error']}")
+            else:
+                support_text = (
+                    "n/a"
+                    if method.get("mean_support_recall") is None
+                    else f"{method['mean_support_recall']:.3f}"
+                )
+                lines.append(
+                    f"- {method['method_name']}: mean coverage={method['mean_coverage']:.3f}, "
+                    f"mean support recall={support_text}, "
+                    f"wall clock={method.get('wall_clock_seconds', 0.0):.2f}s"
+                )
+        lines.append("")
+
+    summary_md.write_text("\n".join(lines) + "\n")
+    return results_json, runtime_csv, summary_md
+
+
+def run_profile_sweep(
+    config_path: str | Path = DEFAULT_CONFIG,
+    *,
+    methods: list[str] | None = None,
+    include_optional: bool = False,
+    profiles: list[str],
+    max_rows_per_survey: int | None = None,
+) -> dict[str, Any]:
+    base_config = load_config(config_path)
+    selected_methods = _selected_methods(base_config, methods, include_optional)
+    payload = {
+        "benchmark_id": base_config.benchmark_id,
+        "question": base_config.question,
+        "config_path": str(base_config.path.relative_to(base_config.repo_root)),
+        "dataset_path": str(base_config.dataset_path),
+        "artifact_root": str(base_config.artifact_root.relative_to(base_config.repo_root)),
+        "review_doc": str(base_config.review_doc.relative_to(base_config.repo_root)),
+        "generated_at": _now_iso(),
+        "selected_methods": selected_methods,
+        "profiles": [],
+    }
+
+    for profile_name in profiles:
+        profile_config = apply_scale_profile(base_config, profile_name)
+        profile_payload = _run_single_benchmark_config(
+            profile_config,
+            methods=selected_methods,
+            include_optional=False,
+            max_rows_per_survey=max_rows_per_survey,
+        )
+        successful = [result for result in profile_payload["methods"] if not result.get("error")]
+        reference_result = successful[0] if successful else None
+        payload["profiles"].append(
+            {
+                "scale_profile_name": profile_name,
+                "scale_profile_description": profile_config.scale_profile_description,
+                "artifact_root": str(profile_config.artifact_root.relative_to(profile_config.repo_root)),
+                "benchmark_id": profile_config.benchmark_id,
+                "methods": profile_payload["methods"],
+                "train_rows_total": reference_result["train_rows"] if reference_result else 0,
+                "holdout_rows_total": reference_result["holdout_rows_total"] if reference_result else 0,
+                "generated_rows_per_method": reference_result["n_generate"] if reference_result else 0,
+                "unique_predictor_columns": len(
+                    {
+                        col
+                        for survey_name in profile_config.surveys
+                        for col in predictor_cols_for_survey(profile_config, survey_name)
+                    }
+                ),
+                "unique_target_columns": len(
+                    {
+                        col
+                        for survey_name in profile_config.surveys
+                        for col in profile_config.survey_target_cols.get(survey_name, [])
+                    }
+                ),
+            }
+        )
+        payload["generated_at"] = _now_iso()
+        write_scale_profile_artifacts(base_config, payload)
+    return payload
+
+
+def run_benchmark(
+    config_path: str | Path = DEFAULT_CONFIG,
+    *,
+    methods: list[str] | None = None,
+    include_optional: bool = False,
+    max_rows_per_survey: int | None = None,
+    profiles: list[str] | None = None,
+) -> dict[str, Any]:
+    if profiles:
+        return run_profile_sweep(
+            config_path,
+            methods=methods,
+            include_optional=include_optional,
+            profiles=profiles,
+            max_rows_per_survey=max_rows_per_survey,
+        )
+    config = load_config(config_path)
+    return _run_single_benchmark_config(
+        config,
+        methods=methods,
+        include_optional=include_optional,
+        max_rows_per_survey=max_rows_per_survey,
+    )
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="US method benchmark")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -1647,12 +2082,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     plan_parser = subparsers.add_parser("plan", help="write plan artifacts only")
     plan_parser.add_argument("--config", default=DEFAULT_CONFIG)
     plan_parser.add_argument("--max-rows-per-survey", type=int, default=None)
+    plan_parser.add_argument("--profiles", nargs="+", default=None)
 
     run_parser = subparsers.add_parser("run", help="run configured methods")
     run_parser.add_argument("--config", default=DEFAULT_CONFIG)
     run_parser.add_argument("--methods", nargs="+", default=None)
     run_parser.add_argument("--include-optional", action="store_true")
     run_parser.add_argument("--max-rows-per-survey", type=int, default=None)
+    run_parser.add_argument("--profiles", nargs="+", default=None)
 
     return parser.parse_args(argv)
 
@@ -1661,8 +2098,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if args.command == "plan":
         config = load_config(args.config)
-        plan = build_plan(config, max_rows_per_survey=args.max_rows_per_survey)
-        write_plan_artifacts(plan, config)
+        if args.profiles:
+            build_scale_plan(
+                config,
+                args.profiles,
+                max_rows_per_survey=args.max_rows_per_survey,
+            )
+        else:
+            plan = build_plan(config, max_rows_per_survey=args.max_rows_per_survey)
+            write_plan_artifacts(plan, config)
         return 0
     if args.command == "run":
         run_benchmark(
@@ -1670,6 +2114,7 @@ def main(argv: list[str] | None = None) -> int:
             methods=args.methods,
             include_optional=args.include_optional,
             max_rows_per_survey=args.max_rows_per_survey,
+            profiles=args.profiles,
         )
         return 0
     raise ValueError(f"Unknown command {args.command}")

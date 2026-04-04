@@ -52,6 +52,9 @@ This repo should not own yet:
 9. Runtime breakdowns written to `artifacts/us/imputation/method-benchmark-2026-03/method_runtime.csv` are part of the benchmark handoff, not an optional side report.
 10. The next high-signal method experiment should benchmark zero heads with `QRF` fixed on the nonnegative target surface before paying more dependency cost for heavier boosted libraries.
 11. The isolated zero-head benchmark is a pruning tool, not a final selection rule; the first transfer check already showed `gbdt_head` beating `rf_head` in isolation while `zi_qrf_gbdt_head` still lost to `zi_qrf` as a full method.
+12. The clean method benchmark should support named scale profiles on the same mission-shaped contract, so row-count and width stress stay in the main evaluation loop rather than splitting into a separate benchmark family.
+13. On the current stacked survey source, the usable max-row SIPP slice is capped well below raw source rows once the full predictor surface is enforced; row-scale claims should use post-dropna usable rows, not raw file counts.
+14. Decomposable-family imputation screening belongs in `microplex-evals` even when the underlying runtime helpers live in `microplex-us`; this repo owns the benchmark contract and artifactized comparison.
 
 ## Known open questions
 
@@ -65,16 +68,20 @@ This repo should not own yet:
 8. Should `zi_qdnn` remain in the default comparison set while it is both slower and materially worse on coverage than the QRF family?
 9. Is a heavier boosted tree library still worth testing after the `zi_gbdt` baseline lost badly to `zi_qrf`, or should effort shift directly to zero-head ablations and target-coupled `zi_qrf` work?
 10. Given that `gbdt_head` won the isolated head benchmark but lost the full transfer check, what head properties actually transfer to full-method gains on the widened mission surface?
+11. How quickly does the current forest-per-target design become operationally unacceptable as the benchmark moves from `~275k` train rows toward million-row mission surfaces?
 
 ## High-signal files
 
 - `benchmarks/us/imputation/imputation-benchmark-2026-03.toml`
 - `benchmarks/us/imputation/method-benchmark-2026-03.toml`
+- `benchmarks/us/imputation/family-benchmark-2026-04.toml`
 - `src/microplex_evals/us_imputation_benchmark.py`
 - `src/microplex_evals/us_method_benchmark.py`
+- `src/microplex_evals/us_family_benchmark.py`
 - `papers/imputation-benchmark-2026-03/index.qmd`
 - `artifacts/us/imputation/imputation-benchmark-2026-03/`
 - `artifacts/us/imputation/method-benchmark-2026-03/`
+- `artifacts/us/imputation/family-benchmark-2026-04/`
 
 ## Working rule
 

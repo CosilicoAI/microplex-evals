@@ -3,6 +3,20 @@ question = "Which cleanly reimplemented conditional synthesis methods best prese
 dataset_path = "../microplex/data/stacked_comprehensive.parquet"
 artifact_root = "artifacts/us/imputation/method-benchmark-2026-03"
 review_doc = "reviews/us-method-benchmark-2026-03.md"
+default_scale_profiles = ["compact", "wide", "maxrows"]
+
+assumptions = [
+  "The next-pass benchmark should use survey-specific predictor surfaces rather than forcing every survey through the same tiny shared condition set.",
+  "Target-only PRDC surfaces are more faithful for this imputation benchmark than including copied condition columns in the distance metric.",
+  "Row caps should move materially closer to the real pipeline scale even if the full source row count is still too expensive for every method family.",
+]
+
+open_questions = [
+  "How much of the remaining gap to full pipeline scale should come from higher row caps versus a switch to a richer pipeline-derived benchmark dataset?",
+  "Which signed targets should be separated into a distinct benchmark contract rather than mixed into this main wide benchmark?",
+  "Whether MAF-family methods should stay optional until the signed-support contract is explicit.",
+  "Whether boosted hurdle models can beat ZI-QRF enough to justify extra implementation and dependency cost.",
+]
 
 [source_selection]
 surveys = ["cps", "sipp", "psid"]
@@ -136,18 +150,32 @@ default = ["bootstrap_independent", "qrf", "zi_qrf", "zi_qdnn"]
 optional = ["qdnn", "gbdt", "zi_gbdt", "zi_qrf_gbdt_head", "maf", "zi_maf"]
 planned = ["zi_catboost", "zi_lightgbm", "target-coupled zi_qrf", "signed-support flow baseline", "PE-native proxy bridge"]
 
-assumptions = [
-  "The next-pass benchmark should use survey-specific predictor surfaces rather than forcing every survey through the same tiny shared condition set.",
-  "Target-only PRDC surfaces are more faithful for this imputation benchmark than including copied condition columns in the distance metric.",
-  "Row caps should move materially closer to the real pipeline scale even if the full source row count is still too expensive for every method family.",
-]
+[size_profiles.compact]
+description = "Faster development pass with narrower width and lower row caps."
+max_rows_by_survey = { cps = 20000, sipp = 40000, psid = 9207 }
+max_extra_predictors_by_survey = { cps = 1, sipp = 6, psid = 3 }
+max_targets_by_survey = { cps = 4, sipp = 3, psid = 4 }
+max_prdc_target_cols_by_survey = { cps = 4, sipp = 2, psid = 4 }
+n_generate_multiplier = 3
+max_prdc_rows = 3000
 
-open_questions = [
-  "How much of the remaining gap to full pipeline scale should come from higher row caps versus a switch to a richer pipeline-derived benchmark dataset?",
-  "Which signed targets should be separated into a distinct benchmark contract rather than mixed into this main wide benchmark?",
-  "Whether MAF-family methods should stay optional until the signed-support contract is explicit.",
-  "Whether boosted hurdle models can beat ZI-QRF enough to justify extra implementation and dependency cost.",
-]
+[size_profiles.wide]
+description = "Current widened medium-scale run with the full configured width."
+max_rows_by_survey = { cps = 50000, sipp = 100000, psid = 9207 }
+max_extra_predictors_by_survey = { cps = 1, sipp = 11, psid = 5 }
+max_targets_by_survey = { cps = 6, sipp = 5, psid = 7 }
+max_prdc_target_cols_by_survey = { cps = 6, sipp = 3, psid = 7 }
+n_generate_multiplier = 3
+max_prdc_rows = 5000
+
+[size_profiles.maxrows]
+description = "Full available survey rows on the same wide surface with a heavier generation load."
+max_rows_by_survey = { cps = 144265, sipp = 476744, psid = 9207 }
+max_extra_predictors_by_survey = { cps = 1, sipp = 11, psid = 5 }
+max_targets_by_survey = { cps = 6, sipp = 5, psid = 7 }
+max_prdc_target_cols_by_survey = { cps = 6, sipp = 3, psid = 7 }
+n_generate_multiplier = 5
+max_prdc_rows = 10000
 
 [method_params.qrf]
 n_estimators = 50

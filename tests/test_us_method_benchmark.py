@@ -9,6 +9,7 @@ from microplex_evals.us_method_benchmark import (
     BootstrapIndependentMethod,
     ColumnSupportMetric,
     _safe_prdc_k,
+    apply_scale_profile,
     build_method,
     build_plan,
     compute_column_support,
@@ -43,6 +44,9 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 'dataset_path = "stacked.parquet"',
                 'artifact_root = "artifacts/toy"',
                 'review_doc = "reviews/toy.md"',
+                'default_scale_profiles = ["small", "wide"]',
+                'assumptions = ["toy"]',
+                'open_questions = ["toy"]',
                 "",
                 "[source_selection]",
                 'surveys = ["cps", "sipp", "psid"]',
@@ -63,9 +67,6 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 "optional = []",
                 "planned = []",
                 "",
-                'assumptions = ["toy"]',
-                'open_questions = ["toy"]',
-                "",
                 "[predictors_by_survey]",
                 "cps = []",
                 "sipp = []",
@@ -78,6 +79,24 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 "",
                 "[feature_groups]",
                 'income = ["job1_income", "interest_income"]',
+                "",
+                "[size_profiles.small]",
+                'description = "Small profile"',
+                "max_rows_per_survey = 2",
+                'max_extra_predictors_by_survey = { cps = 0, sipp = 0, psid = 0 }',
+                'max_targets_by_survey = { cps = 1, sipp = 1, psid = 1 }',
+                'max_prdc_target_cols_by_survey = { cps = 1, sipp = 1, psid = 1 }',
+                "n_generate_multiplier = 1",
+                "max_prdc_rows = 10",
+                "",
+                "[size_profiles.wide]",
+                'description = "Wide profile"',
+                "max_rows_per_survey = 100",
+                'max_extra_predictors_by_survey = { cps = 0, sipp = 0, psid = 0 }',
+                'max_targets_by_survey = { cps = 2, sipp = 1, psid = 2 }',
+                'max_prdc_target_cols_by_survey = { cps = 2, sipp = 1, psid = 2 }',
+                "n_generate_multiplier = 2",
+                "max_prdc_rows = 20",
             ]
         )
         + "\n"
@@ -89,9 +108,22 @@ def test_load_config_and_plan(tmp_path: Path):
     _, config_path = _write_test_repo(tmp_path)
     config = load_config(config_path)
     assert config.benchmark_id == "toy-method-benchmark"
+    assert config.default_scale_profiles == ["small", "wide"]
     plan = build_plan(config)
     assert plan["shared_cols"] == ["age", "is_male"]
     assert len(plan["surveys"]) == 3
+
+
+def test_apply_scale_profile_limits_targets_and_rows(tmp_path: Path):
+    _, config_path = _write_test_repo(tmp_path)
+    config = load_config(config_path)
+    small = apply_scale_profile(config, "small")
+    assert small.scale_profile_name == "small"
+    assert small.n_generate_multiplier == 1
+    assert small.max_rows_per_survey == 2
+    assert small.survey_target_cols["cps"] == ["job1_income"]
+    assert small.survey_target_cols["psid"] == ["job1_income"]
+    assert small.artifact_root.name == "small"
 
 
 def test_load_survey_frames_filters_targets(tmp_path: Path):
@@ -199,3 +231,22 @@ def test_run_benchmark_bootstrap_only(tmp_path: Path):
     summary_text = summary_path.read_text()
     assert "Unique predictor columns" in summary_text
     assert "Bootstrap-Independent" in summary_text
+
+
+def test_run_benchmark_profile_sweep(tmp_path: Path):
+    repo_root, config_path = _write_test_repo(tmp_path)
+    (repo_root / "artifacts").mkdir(exist_ok=True)
+    payload = run_benchmark(
+        config_path,
+        methods=["bootstrap_independent"],
+        profiles=["small", "wide"],
+    )
+    assert payload["selected_methods"] == ["bootstrap_independent"]
+    assert [profile["scale_profile_name"] for profile in payload["profiles"]] == ["small", "wide"]
+    runtime_path = repo_root / "artifacts" / "toy" / "scale_profile_runtime.csv"
+    summary_path = repo_root / "artifacts" / "toy" / "scale_profile_summary.md"
+    assert runtime_path.exists()
+    assert summary_path.exists()
+    summary_text = summary_path.read_text()
+    assert "small" in summary_text
+    assert "wide" in summary_text

@@ -21,6 +21,10 @@ It exists so the software repos stay focused on runtime code while evaluation wo
 - Current benchmark config: `benchmarks/us/imputation/imputation-benchmark-2026-03.toml`
 - Clean method benchmark config: `benchmarks/us/imputation/method-benchmark-2026-03.toml`
 - Method benchmark review handoff: `reviews/us-method-benchmark-2026-03.md`
+- Method benchmark scale sweep summary: `artifacts/us/imputation/method-benchmark-2026-03/scale_profile_summary.md`
+- Family benchmark config: `benchmarks/us/imputation/family-benchmark-2026-04.toml`
+- Family benchmark review handoff: `reviews/us-family-benchmark-2026-04.md`
+- Family benchmark summary: `artifacts/us/imputation/family-benchmark-2026-04/summary.md`
 - Zero-head benchmark config: `benchmarks/us/imputation/zi-head-benchmark-2026-03.toml`
 - Zero-head benchmark review handoff: `reviews/us-zi-head-benchmark-2026-03.md`
 
@@ -41,6 +45,10 @@ uv sync
 ./scripts/render_us_imputation_paper
 ./scripts/plan_us_method_benchmark
 ./scripts/run_us_method_benchmark --methods bootstrap_independent qrf zi_qrf
+./scripts/plan_us_method_benchmark --profiles compact wide maxrows
+./scripts/run_us_method_benchmark --profiles compact wide maxrows --methods maf qrf zi_qrf
+./scripts/plan_us_family_benchmark
+./scripts/run_us_family_benchmark --families social_security
 ./scripts/plan_us_zi_head_benchmark
 ./scripts/run_us_zi_head_benchmark
 ```
@@ -52,6 +60,8 @@ That command chain will:
 3. render the Quarto paper to `papers/imputation-benchmark-2026-03/rendered/index.html`
 4. write a durable plan for the clean US method benchmark
 5. run the clean method benchmark adapters against survey-specific holdout-conditioned draws
+6. run the same benchmark contract across compact, widened, and max-row scale profiles
+7. run decomposable-family method bakeoffs against source-backed holdout labels
 
 ## Layout
 

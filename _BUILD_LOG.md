@@ -302,3 +302,65 @@ Append-only notes for agents working in `microplex-evals`.
   - the deep-net head is not strong enough to beat the current isolated head
     leaders
   - no full `ZI-QRF` transfer check is justified yet
+
+## 2026-03-29 method benchmark scale profiles
+
+- Scope reviewed:
+  - fold size stress into the clean method benchmark instead of splitting it
+    into a separate benchmark family
+- Top findings:
+  - added `compact`, `wide`, and `maxrows` profiles to the clean method
+    benchmark
+  - on the heaviest current profile, `ZI-QRF` stayed strongest and still
+    sub-minute: coverage `0.659`, wall clock `33.23s`
+  - `QRF` stayed close: coverage `0.654`, wall clock `35.44s`
+  - `MAF` remained much worse and slower: coverage `0.091`, wall clock `61.02s`
+  - the usable `maxrows` SIPP slice topped out at `189,751` rows once the full
+    predictor surface was enforced
+- Top next fixes:
+  - push the same profile-sweep machinery onto a pipeline-derived donor surface
+    with more variables than the current stacked survey parquet exposes
+  - measure where forest-per-target training becomes operationally unacceptable
+    as row counts move toward the million-row mission scale
+
+## 2026-03-29 `zi_qdnn` scale sweep
+
+- Scope reviewed:
+  - place `zi_qdnn` into the same `compact` / `wide` / `maxrows` method sweep
+    as `maf`, `qrf`, and `zi_qrf`
+- Top findings:
+  - `zi_qdnn` was not competitive at any scale tier
+  - `compact`: coverage `0.188`, wall clock `6.03s`
+  - `wide`: coverage `0.079`, wall clock `21.50s`
+  - `maxrows`: coverage `0.100`, wall clock `47.91s`
+  - it stayed worse than both forest methods on every profile while also being
+    slower than `zi_qrf`
+- Top next fixes:
+  - remove `zi_qdnn` from any default production-facing comparison set unless a
+    closer mission-surface benchmark says otherwise
+  - spend effort on mission-surface alignment and wider donor-path scale
+    surfaces, not additional QDNN tuning on this benchmark
+
+## 2026-04-03 family benchmark scaffold
+
+- Added a separate decomposable-family benchmark scaffold:
+  - `benchmarks/us/imputation/family-benchmark-2026-04.toml`
+  - `src/microplex_evals/us_family_benchmark.py`
+  - `scripts/plan_us_family_benchmark`
+  - `scripts/run_us_family_benchmark`
+  - `reviews/us-family-benchmark-2026-04.md`
+- The new family benchmark intentionally reuses runtime helpers from
+  `microplex-us` instead of copying the benchmark math into `microplex-evals`.
+- Current first family in scope:
+  - `social_security`
+- Wrote durable artifacts under:
+  - `artifacts/us/imputation/family-benchmark-2026-04/`
+- Current first post-reweight aggregate ranking from `summary.md`:
+  - `forest_share`: mean component total relative error `0.071138`
+  - `qrf`: `0.170600`
+  - `grouped_share`: `0.197244`
+- Verification completed:
+  - `uv run pytest -q tests/test_us_family_benchmark.py`
+  - `uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_family_benchmark.py`
+  - `./scripts/plan_us_family_benchmark`
+  - `./scripts/run_us_family_benchmark --families social_security`

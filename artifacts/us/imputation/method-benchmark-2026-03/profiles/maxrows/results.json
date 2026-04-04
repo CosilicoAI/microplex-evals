@@ -1,0 +1,1218 @@
+{
+  "benchmark_id": "us-method-benchmark-2026-03-maxrows",
+  "question": "Which cleanly reimplemented conditional synthesis methods best preserve holdout coverage and support across a wider, more production-like US microdata surface on the stacked CPS/SIPP/PSID benchmark?",
+  "scale_profile_name": "maxrows",
+  "scale_profile_description": "Full available survey rows on the same wide surface with a heavier generation load.",
+  "config_path": "benchmarks/us/imputation/method-benchmark-2026-03.toml",
+  "dataset_path": "/Users/maxghenis/CosilicoAI/microplex/data/stacked_comprehensive.parquet",
+  "generated_at": "2026-03-30T00:54:47+00:00",
+  "methods": [
+    {
+      "scale_profile_name": "maxrows",
+      "method_key": "maf",
+      "method_name": "MAF",
+      "train_rows": 274579,
+      "holdout_rows_total": 68644,
+      "n_targets_fit": 18,
+      "n_generate": 343220,
+      "fit_seconds": 56.47755920900272,
+      "generation_seconds_total": 0.47570879199884075,
+      "scoring_seconds_total": 3.4604418340004486,
+      "runtime_seconds_total": 60.41370983500201,
+      "surveys": [
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "cps",
+          "n_predictor_cols": 3,
+          "n_target_cols": 6,
+          "n_planned_prdc_cols": 6,
+          "coverage": 0.1739,
+          "precision": 0.8117,
+          "density": 0.6545000000000001,
+          "recall": 0.5943,
+          "n_holdout_rows": 28853,
+          "n_synthetic_rows": 144265,
+          "n_prdc_cols": 6,
+          "n_holdout_prdc_rows_available": 28853,
+          "n_synthetic_prdc_rows_available": 144265,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 0.37551620900012495,
+          "generation_seconds": 0.19947112500085495,
+          "scoring_seconds": 2.0099897920008516,
+          "survey_runtime_seconds": 2.5849771260018315,
+          "generated_rows_per_second": 723237.5111905629,
+          "support_recall_mean": 0.9976085675666307,
+          "zero_rate_abs_error_mean": 0.10381127323559651,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.01797386753543817,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "self_employment_income",
+              "mode": "continuous",
+              "support_recall": 0.9987869545627838,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 0.9992721727376702,
+              "zero_rate_abs_error": 0.2784667105673587,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 0.9951131598100718,
+              "zero_rate_abs_error": 0.014993241603992624,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 0.993622846844349,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "farm_income",
+              "mode": "continuous",
+              "support_recall": 0.9988562714449104,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "sipp",
+          "n_predictor_cols": 13,
+          "n_target_cols": 5,
+          "n_planned_prdc_cols": 3,
+          "coverage": 0.0517,
+          "precision": 0.7245862884160756,
+          "density": 0.7059101654846336,
+          "recall": 0.0627,
+          "n_holdout_rows": 37950,
+          "n_synthetic_rows": 189750,
+          "n_prdc_cols": 3,
+          "n_holdout_prdc_rows_available": 37349,
+          "n_synthetic_prdc_rows_available": 846,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 846,
+          "fit_seconds": 53.542440083001566,
+          "generation_seconds": 0.237901291999151,
+          "scoring_seconds": 1.0452512089996162,
+          "survey_runtime_seconds": 54.82559258400033,
+          "generated_rows_per_second": 797599.7036648173,
+          "support_recall_mean": 0.33469093814030826,
+          "zero_rate_abs_error_mean": 0.848367246726914,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "total_income",
+              "mode": "continuous",
+              "support_recall": 0.9935704874835309,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job1_income",
+              "mode": "continuous",
+              "support_recall": 0.07740501753728346,
+              "zero_rate_abs_error": 0.9225949824627165,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job1_income_change",
+              "mode": "continuous",
+              "support_recall": 0.2249859433987523,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job2_income",
+              "mode": "continuous",
+              "support_recall": 0.1593114241001565,
+              "zero_rate_abs_error": 0.8406885758998435,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job3_income",
+              "mode": "continuous",
+              "support_recall": 0.21818181818181817,
+              "zero_rate_abs_error": 0.7818181818181819,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "psid",
+          "n_predictor_cols": 7,
+          "n_target_cols": 7,
+          "n_planned_prdc_cols": 7,
+          "coverage": 0.011950027159152634,
+          "precision": 0.20630092341118958,
+          "density": 0.19858772406300926,
+          "recall": 0.7495926127104834,
+          "n_holdout_rows": 1841,
+          "n_synthetic_rows": 9205,
+          "n_prdc_cols": 7,
+          "n_holdout_prdc_rows_available": 1841,
+          "n_synthetic_prdc_rows_available": 9205,
+          "n_holdout_prdc_rows": 1841,
+          "n_synthetic_prdc_rows": 9205,
+          "fit_seconds": 2.5596029170010297,
+          "generation_seconds": 0.0383363749988348,
+          "scoring_seconds": 0.4052008329999808,
+          "survey_runtime_seconds": 3.0031401249998453,
+          "generated_rows_per_second": 240111.38247368924,
+          "support_recall_mean": 0.9486304027314347,
+          "zero_rate_abs_error_mean": 0.2782183595871809,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.7091797935904399,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "total_family_income",
+              "mode": "continuous",
+              "support_recall": 0.9961977186311787,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "taxable_income",
+              "mode": "continuous",
+              "support_recall": 0.9967409016838674,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 0.9989136338946225,
+              "zero_rate_abs_error": 0.10385659967409022,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 0.892992938620315,
+              "zero_rate_abs_error": 0.10700706137968496,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 0.9483976099945681,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "social_security",
+              "mode": "continuous",
+              "support_recall": 0.8071700162954916,
+              "zero_rate_abs_error": 0.19282998370450843,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "support_groups": [
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "cps",
+          "group": "earnings_and_tax",
+          "n_columns": 1,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.01797386753543817,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "cps",
+          "group": "capital_and_business",
+          "n_columns": 5,
+          "support_recall_mean": 0.9971302810799572,
+          "zero_rate_abs_error_mean": 0.14672997608567567,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "sipp",
+          "group": "earnings_and_tax",
+          "n_columns": 5,
+          "support_recall_mean": 0.33469093814030826,
+          "zero_rate_abs_error_mean": 0.848367246726914,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "psid",
+          "group": "earnings_and_tax",
+          "n_columns": 3,
+          "support_recall_mean": 0.997646206771682,
+          "zero_rate_abs_error_mean": 0.7091797935904399,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "psid",
+          "group": "capital_and_business",
+          "n_columns": 3,
+          "support_recall_mean": 0.946768060836502,
+          "zero_rate_abs_error_mean": 0.1054318305268876,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "maf",
+          "method_name": "MAF",
+          "survey": "psid",
+          "group": "programs_and_transfers",
+          "n_columns": 1,
+          "support_recall_mean": 0.8071700162954916,
+          "zero_rate_abs_error_mean": 0.19282998370450843,
+          "nonnegative_violation_rate_mean": 0.0
+        }
+      ],
+      "mean_coverage": 0.0791833423863842,
+      "mean_support_recall": 0.760309969479458,
+      "started_at": "2026-03-30T00:51:51+00:00",
+      "finished_at": "2026-03-30T00:52:51+00:00",
+      "wall_clock_seconds": 60.42938058300024
+    },
+    {
+      "scale_profile_name": "maxrows",
+      "method_key": "qrf",
+      "method_name": "QRF",
+      "train_rows": 274579,
+      "holdout_rows_total": 68644,
+      "n_targets_fit": 18,
+      "n_generate": 343220,
+      "fit_seconds": 27.727397459000713,
+      "generation_seconds_total": 2.8923414570017485,
+      "scoring_seconds_total": 4.499782791002872,
+      "runtime_seconds_total": 35.11952170700533,
+      "surveys": [
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "cps",
+          "n_predictor_cols": 3,
+          "n_target_cols": 6,
+          "n_planned_prdc_cols": 6,
+          "coverage": 0.4038,
+          "precision": 0.5774,
+          "density": 0.5100600000000001,
+          "recall": 0.4798,
+          "n_holdout_rows": 28853,
+          "n_synthetic_rows": 144265,
+          "n_prdc_cols": 6,
+          "n_holdout_prdc_rows_available": 28853,
+          "n_synthetic_prdc_rows_available": 144265,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 10.34251945899996,
+          "generation_seconds": 0.9547934580004949,
+          "scoring_seconds": 1.7070317500001693,
+          "survey_runtime_seconds": 13.004344667000623,
+          "generated_rows_per_second": 151095.50530657827,
+          "support_recall_mean": 0.9999826707794682,
+          "zero_rate_abs_error_mean": 0.027925461246086452,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 0.9999306831178734,
+              "zero_rate_abs_error": 0.018673968044917277,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "self_employment_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.009940040896960434,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.05516237479638164,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "farm_income",
+              "mode": "continuous",
+              "support_recall": 0.9999653415589367,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "sipp",
+          "n_predictor_cols": 13,
+          "n_target_cols": 5,
+          "n_planned_prdc_cols": 3,
+          "coverage": 0.8268,
+          "precision": 0.8843,
+          "density": 0.74768,
+          "recall": 0.9617,
+          "n_holdout_rows": 37950,
+          "n_synthetic_rows": 189750,
+          "n_prdc_cols": 3,
+          "n_holdout_prdc_rows_available": 37349,
+          "n_synthetic_prdc_rows_available": 189750,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 16.17753616600021,
+          "generation_seconds": 1.7815010829999665,
+          "scoring_seconds": 1.8714345830012462,
+          "survey_runtime_seconds": 19.83047183200142,
+          "generated_rows_per_second": 106511.30207592671,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.0306530686951161,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "total_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job1_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.0008780083146220641,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job1_income_change",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job2_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.07215102649272886,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job3_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.01893017127799737,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "psid",
+          "n_predictor_cols": 7,
+          "n_target_cols": 7,
+          "n_planned_prdc_cols": 7,
+          "coverage": 0.730581205866377,
+          "precision": 0.5992395437262358,
+          "density": 0.4339598044541011,
+          "recall": 0.955458989679522,
+          "n_holdout_rows": 1841,
+          "n_synthetic_rows": 9205,
+          "n_prdc_cols": 7,
+          "n_holdout_prdc_rows_available": 1841,
+          "n_synthetic_prdc_rows_available": 9205,
+          "n_holdout_prdc_rows": 1841,
+          "n_synthetic_prdc_rows": 9205,
+          "fit_seconds": 1.2073418340005446,
+          "generation_seconds": 0.15604691600128717,
+          "scoring_seconds": 0.9213164580014563,
+          "survey_runtime_seconds": 2.284705208003288,
+          "generated_rows_per_second": 58988.6697916162,
+          "support_recall_mean": 0.9997672072631334,
+          "zero_rate_abs_error_mean": 0.050950570342205306,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.006844106463878286,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "total_family_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "taxable_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 0.9994568169473113,
+              "zero_rate_abs_error": 0.07419880499728404,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.08419337316675723,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "social_security",
+              "mode": "continuous",
+              "support_recall": 0.9989136338946225,
+              "zero_rate_abs_error": 0.038565996740901665,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "support_groups": [
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "cps",
+          "group": "earnings_and_tax",
+          "n_columns": 1,
+          "support_recall_mean": 0.9999306831178734,
+          "zero_rate_abs_error_mean": 0.018673968044917277,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "cps",
+          "group": "capital_and_business",
+          "n_columns": 5,
+          "support_recall_mean": 0.9999930683117875,
+          "zero_rate_abs_error_mean": 0.03255120784667104,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "sipp",
+          "group": "earnings_and_tax",
+          "n_columns": 5,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.0306530686951161,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "psid",
+          "group": "earnings_and_tax",
+          "n_columns": 3,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.006844106463878286,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "psid",
+          "group": "capital_and_business",
+          "n_columns": 3,
+          "support_recall_mean": 0.999818938982437,
+          "zero_rate_abs_error_mean": 0.07919608908202064,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "qrf",
+          "method_name": "QRF",
+          "survey": "psid",
+          "group": "programs_and_transfers",
+          "n_columns": 1,
+          "support_recall_mean": 0.9989136338946225,
+          "zero_rate_abs_error_mean": 0.038565996740901665,
+          "nonnegative_violation_rate_mean": 0.0
+        }
+      ],
+      "mean_coverage": 0.6537270686221256,
+      "mean_support_recall": 0.9999166260142006,
+      "started_at": "2026-03-30T00:52:51+00:00",
+      "finished_at": "2026-03-30T00:53:27+00:00",
+      "wall_clock_seconds": 35.21619104199999
+    },
+    {
+      "scale_profile_name": "maxrows",
+      "method_key": "zi_qrf",
+      "method_name": "ZI-QRF",
+      "train_rows": 274579,
+      "holdout_rows_total": 68644,
+      "n_targets_fit": 18,
+      "n_generate": 343220,
+      "fit_seconds": 24.2692882930005,
+      "generation_seconds_total": 2.949746416999915,
+      "scoring_seconds_total": 4.772682165999868,
+      "runtime_seconds_total": 31.991716876000282,
+      "surveys": [
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "cps",
+          "n_predictor_cols": 3,
+          "n_target_cols": 6,
+          "n_planned_prdc_cols": 6,
+          "coverage": 0.4045,
+          "precision": 0.5434,
+          "density": 0.48090000000000005,
+          "recall": 0.4702,
+          "n_holdout_rows": 28853,
+          "n_synthetic_rows": 144265,
+          "n_prdc_cols": 6,
+          "n_holdout_prdc_rows_available": 28853,
+          "n_synthetic_prdc_rows_available": 144265,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 7.485435667000274,
+          "generation_seconds": 0.8700177079990681,
+          "scoring_seconds": 1.9309634579985868,
+          "survey_runtime_seconds": 10.28641683299793,
+          "generated_rows_per_second": 165818.46400780906,
+          "support_recall_mean": 0.9999826707794682,
+          "zero_rate_abs_error_mean": 0.0012962256957681866,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 0.9999306831178734,
+              "zero_rate_abs_error": 0.0006793054448410718,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "self_employment_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.0010813433611756018,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.002128028281287886,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "farm_income",
+              "mode": "continuous",
+              "support_recall": 0.9999653415589367,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "sipp",
+          "n_predictor_cols": 13,
+          "n_target_cols": 5,
+          "n_planned_prdc_cols": 3,
+          "coverage": 0.8294,
+          "precision": 0.8778,
+          "density": 0.74148,
+          "recall": 0.9564,
+          "n_holdout_rows": 37950,
+          "n_synthetic_rows": 189750,
+          "n_prdc_cols": 3,
+          "n_holdout_prdc_rows_available": 37349,
+          "n_synthetic_prdc_rows_available": 189750,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 15.668576583999311,
+          "generation_seconds": 1.886015000000043,
+          "scoring_seconds": 2.006401125001503,
+          "survey_runtime_seconds": 19.560992709000857,
+          "generated_rows_per_second": 100608.95592028466,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.0069973813872548874,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "total_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job1_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.0003562691841872828,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job1_income_change",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job2_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.014364465227906742,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job3_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.006271409749670637,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "psid",
+          "n_predictor_cols": 7,
+          "n_target_cols": 7,
+          "n_planned_prdc_cols": 7,
+          "coverage": 0.7419880499728408,
+          "precision": 0.594785442694188,
+          "density": 0.444541010320478,
+          "recall": 0.9652362846279197,
+          "n_holdout_rows": 1841,
+          "n_synthetic_rows": 9205,
+          "n_prdc_cols": 7,
+          "n_holdout_prdc_rows_available": 1841,
+          "n_synthetic_prdc_rows_available": 9205,
+          "n_holdout_prdc_rows": 1841,
+          "n_synthetic_prdc_rows": 9205,
+          "fit_seconds": 1.1152760420009145,
+          "generation_seconds": 0.19371370900080365,
+          "scoring_seconds": 0.8353175829997781,
+          "survey_runtime_seconds": 2.144307334001496,
+          "generated_rows_per_second": 47518.57804736892,
+          "support_recall_mean": 0.9995344145262669,
+          "zero_rate_abs_error_mean": 0.010130363932645312,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.0006518196632265272,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "total_family_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "taxable_income",
+              "mode": "continuous",
+              "support_recall": 0.9989136338946225,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 0.9994568169473113,
+              "zero_rate_abs_error": 0.0066268332428027765,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.014665942422596445,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 0.9994568169473113,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "social_security",
+              "mode": "continuous",
+              "support_recall": 0.9989136338946225,
+              "zero_rate_abs_error": 0.018576860401955497,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "support_groups": [
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "cps",
+          "group": "earnings_and_tax",
+          "n_columns": 1,
+          "support_recall_mean": 0.9999306831178734,
+          "zero_rate_abs_error_mean": 0.0006793054448410718,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "cps",
+          "group": "capital_and_business",
+          "n_columns": 5,
+          "support_recall_mean": 0.9999930683117875,
+          "zero_rate_abs_error_mean": 0.0016046858212317439,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "sipp",
+          "group": "earnings_and_tax",
+          "n_columns": 5,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.0069973813872548874,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "psid",
+          "group": "earnings_and_tax",
+          "n_columns": 3,
+          "support_recall_mean": 0.9996378779648741,
+          "zero_rate_abs_error_mean": 0.0006518196632265272,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "psid",
+          "group": "capital_and_business",
+          "n_columns": 3,
+          "support_recall_mean": 0.9996378779648741,
+          "zero_rate_abs_error_mean": 0.01064638783269961,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qrf",
+          "method_name": "ZI-QRF",
+          "survey": "psid",
+          "group": "programs_and_transfers",
+          "n_columns": 1,
+          "support_recall_mean": 0.9989136338946225,
+          "zero_rate_abs_error_mean": 0.018576860401955497,
+          "nonnegative_violation_rate_mean": 0.0
+        }
+      ],
+      "mean_coverage": 0.6586293499909469,
+      "mean_support_recall": 0.999839028435245,
+      "started_at": "2026-03-30T00:53:27+00:00",
+      "finished_at": "2026-03-30T00:53:59+00:00",
+      "wall_clock_seconds": 32.077447707999454
+    },
+    {
+      "scale_profile_name": "maxrows",
+      "method_key": "zi_qdnn",
+      "method_name": "ZI-QDNN",
+      "train_rows": 274579,
+      "holdout_rows_total": 68644,
+      "n_targets_fit": 18,
+      "n_generate": 343220,
+      "fit_seconds": 42.910389415999816,
+      "generation_seconds_total": 0.4743117930011067,
+      "scoring_seconds_total": 4.515399541000079,
+      "runtime_seconds_total": 47.900100750001,
+      "surveys": [
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "cps",
+          "n_predictor_cols": 3,
+          "n_target_cols": 6,
+          "n_planned_prdc_cols": 6,
+          "coverage": 0.1153,
+          "precision": 0.8862,
+          "density": 0.53634,
+          "recall": 0.9217,
+          "n_holdout_rows": 28853,
+          "n_synthetic_rows": 144265,
+          "n_prdc_cols": 6,
+          "n_holdout_prdc_rows_available": 28853,
+          "n_synthetic_prdc_rows_available": 144265,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 20.989160125000126,
+          "generation_seconds": 0.23356554200108803,
+          "scoring_seconds": 2.0248132910001004,
+          "survey_runtime_seconds": 23.247538958001314,
+          "generated_rows_per_second": 617663.8846809345,
+          "support_recall_mean": 0.9887129010270451,
+          "zero_rate_abs_error_mean": 0.0017999283725551225,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 0.9937268221675389,
+              "zero_rate_abs_error": 0.0006793054448410718,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "self_employment_income",
+              "mode": "continuous",
+              "support_recall": 0.9707136173014937,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 0.9931722871105257,
+              "zero_rate_abs_error": 0.001005094790836325,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 0.9987869545627838,
+              "zero_rate_abs_error": 0.003715384881987971,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 0.9796208366547673,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "farm_income",
+              "mode": "continuous",
+              "support_recall": 0.9962568883651614,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "sipp",
+          "n_predictor_cols": 13,
+          "n_target_cols": 5,
+          "n_planned_prdc_cols": 3,
+          "coverage": 0.1489,
+          "precision": 0.5592,
+          "density": 0.31272000000000005,
+          "recall": 0.9975,
+          "n_holdout_rows": 37950,
+          "n_synthetic_rows": 189750,
+          "n_prdc_cols": 3,
+          "n_holdout_prdc_rows_available": 37349,
+          "n_synthetic_prdc_rows_available": 189750,
+          "n_holdout_prdc_rows": 10000,
+          "n_synthetic_prdc_rows": 10000,
+          "fit_seconds": 20.36379504099932,
+          "generation_seconds": 0.17763633399954415,
+          "scoring_seconds": 1.7697997920004127,
+          "survey_runtime_seconds": 22.311231166999278,
+          "generated_rows_per_second": 1068193.627551934,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.1929961443992899,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "total_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job1_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.040866392212387165,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job1_income_change",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "job2_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.22259634928587776,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "job3_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.31552569169960476,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        },
+        {
+          "scale_profile_name": "maxrows",
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "psid",
+          "n_predictor_cols": 7,
+          "n_target_cols": 7,
+          "n_planned_prdc_cols": 7,
+          "coverage": 0.035850081477457905,
+          "precision": 0.15241716458446497,
+          "density": 0.04304182509505704,
+          "recall": 0.9788158609451385,
+          "n_holdout_rows": 1841,
+          "n_synthetic_rows": 9205,
+          "n_prdc_cols": 7,
+          "n_holdout_prdc_rows_available": 1841,
+          "n_synthetic_prdc_rows_available": 9205,
+          "n_holdout_prdc_rows": 1841,
+          "n_synthetic_prdc_rows": 9205,
+          "fit_seconds": 1.5574342500003695,
+          "generation_seconds": 0.06310991700047452,
+          "scoring_seconds": 0.7207864579995658,
+          "survey_runtime_seconds": 2.34133062500041,
+          "generated_rows_per_second": 145856.63295882306,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.08242802824551876,
+          "nonnegative_violation_rate_mean": 0.0,
+          "column_support": [
+            {
+              "column": "wage_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.1525258011950027,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "total_family_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "taxable_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "interest_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.10939706681151551,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "dividend_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.04671374253123306,
+              "nonnegative_violation_rate": 0.0
+            },
+            {
+              "column": "rental_income",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": null,
+              "nonnegative_violation_rate": null
+            },
+            {
+              "column": "social_security",
+              "mode": "continuous",
+              "support_recall": 1.0,
+              "zero_rate_abs_error": 0.021075502444323768,
+              "nonnegative_violation_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "support_groups": [
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "cps",
+          "group": "earnings_and_tax",
+          "n_columns": 1,
+          "support_recall_mean": 0.9937268221675389,
+          "zero_rate_abs_error_mean": 0.0006793054448410718,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "cps",
+          "group": "capital_and_business",
+          "n_columns": 5,
+          "support_recall_mean": 0.9877101167989464,
+          "zero_rate_abs_error_mean": 0.002360239836412148,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "sipp",
+          "group": "earnings_and_tax",
+          "n_columns": 5,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.1929961443992899,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "psid",
+          "group": "earnings_and_tax",
+          "n_columns": 3,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.1525258011950027,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "psid",
+          "group": "capital_and_business",
+          "n_columns": 3,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.07805540467137428,
+          "nonnegative_violation_rate_mean": 0.0
+        },
+        {
+          "method_key": "zi_qdnn",
+          "method_name": "ZI-QDNN",
+          "survey": "psid",
+          "group": "programs_and_transfers",
+          "n_columns": 1,
+          "support_recall_mean": 1.0,
+          "zero_rate_abs_error_mean": 0.021075502444323768,
+          "nonnegative_violation_rate_mean": 0.0
+        }
+      ],
+      "mean_coverage": 0.10001669382581929,
+      "mean_support_recall": 0.9962376336756816,
+      "started_at": "2026-03-30T00:53:59+00:00",
+      "finished_at": "2026-03-30T00:54:47+00:00",
+      "wall_clock_seconds": 47.914408457998434
+    }
+  ],
+  "selected_methods": [
+    "maf",
+    "qrf",
+    "zi_qrf",
+    "zi_qdnn"
+  ],
+  "planned_methods": [
+    "zi_catboost",
+    "zi_lightgbm",
+    "target-coupled zi_qrf",
+    "signed-support flow baseline",
+    "PE-native proxy bridge"
+  ],
+  "artifact_root": "artifacts/us/imputation/method-benchmark-2026-03/profiles/maxrows",
+  "split_manifest_path": "artifacts/us/imputation/method-benchmark-2026-03/profiles/maxrows/split_manifest.json"
+}
