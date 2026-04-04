@@ -80,6 +80,7 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 "",
                 "[benchmark]",
                 "train_frac = 0.75",
+                "target_frac = 0.1",
                 "seed = 7",
                 "qrf_n_estimators = 20",
                 "forest_n_estimators = 40",
@@ -108,9 +109,11 @@ def test_load_config_and_plan(tmp_path: Path):
     _, config_path = _write_test_repo(tmp_path)
     config = load_config(config_path)
     assert config.benchmark_id == "toy-family-benchmark"
+    assert config.target_frac == 0.1
     assert config.reweight_initial_weight_modes == ("uniform", "observed")
     plan = build_plan(config, frame_loader=lambda _config: _toy_family_frame())
     assert plan["default_families"] == ["social_security"]
+    assert plan["target_frac"] == 0.1
     assert plan["reweight_initial_weight_modes"] == ["uniform", "observed"]
     assert plan["families"][0]["positive_rows"] == len(_toy_family_frame())
 
@@ -128,6 +131,12 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "forest_share" in family_result["methods"]
     assert "qrf" in family_result["methods"]
     assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
+    assert (
+        family_result["reweight_mode_results"]["uniform"][
+            "oracle_post_reweight_mean_component_total_relative_error"
+        ]
+        is not None
+    )
     results_path = repo_root / "artifacts" / "toy-family" / "results.json"
     summary_path = repo_root / "artifacts" / "toy-family" / "summary.md"
     assert results_path.exists()
@@ -140,6 +149,9 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "#### observed" in summary_text
     assert "Pre-reweight mean component total relative error ranking" in summary_text
     assert "Post-reweight mean component total relative error ranking" in summary_text
+    assert "Oracle post-reweight mean component total relative error" in summary_text
+    assert "Post-reweight mean component total error degradation ranking" in summary_text
+    assert "Post-reweight mean component total error excess-over-oracle ranking" in summary_text
 
 
 def test_load_source_frame_supports_puf_source(tmp_path: Path, monkeypatch):

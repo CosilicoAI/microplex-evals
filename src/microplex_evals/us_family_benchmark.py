@@ -60,6 +60,7 @@ class FamilyBenchmarkConfig:
     default_families: list[str]
     families: dict[str, FamilyBenchmarkFamilyConfig]
     train_frac: float
+    target_frac: float
     seed: int
     qrf_n_estimators: int
     forest_n_estimators: int
@@ -168,6 +169,7 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConf
         default_families=list(payload.get("default_families", list(families))),
         families=families,
         train_frac=float(benchmark_payload.get("train_frac", 0.8)),
+        target_frac=float(benchmark_payload.get("target_frac", 0.1)),
         seed=int(benchmark_payload.get("seed", 42)),
         qrf_n_estimators=int(benchmark_payload.get("qrf_n_estimators", 100)),
         forest_n_estimators=int(benchmark_payload.get("forest_n_estimators", 200)),
@@ -242,6 +244,7 @@ def build_plan(
         "artifact_root": str(config.artifact_root),
         "review_doc": str(config.review_doc),
         "train_frac": config.train_frac,
+        "target_frac": config.target_frac,
         "seed": config.seed,
         "default_families": list(config.default_families),
         "reweight_initial_weight_modes": list(config.reweight_initial_weight_modes),
@@ -267,6 +270,7 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
         f"- Source: {config.source_name}",
         f"- Year: {config.source_year}",
         f"- Train fraction: {config.train_frac}",
+        f"- Target fraction: {config.target_frac}",
         f"- Seed: {config.seed}",
         f"- Reweight starts: {', '.join(plan['reweight_initial_weight_modes'])}",
         "",
@@ -339,6 +343,44 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in post_reweight_ranking
     ]
+    degradation_ranking = sorted(
+        (
+            (
+                method_name,
+                method_payload.get("post_reweight_mean_component_total_error_degradation"),
+            )
+            for method_name, method_payload in summary["methods"].items()
+        ),
+        key=lambda item: float("inf") if item[1] is None else item[1],
+    )
+    summary["post_reweight_total_error_degradation_ranking"] = [
+        {"method": method, "mean_component_total_error_degradation": score}
+        for method, score in degradation_ranking
+    ]
+    excess_over_oracle_ranking = sorted(
+        (
+            (
+                method_name,
+                method_payload.get(
+                    "post_reweight_mean_component_total_error_excess_over_oracle"
+                ),
+            )
+            for method_name, method_payload in summary["methods"].items()
+        ),
+        key=lambda item: float("inf") if item[1] is None else item[1],
+    )
+    summary["post_reweight_excess_over_oracle_ranking"] = [
+        {"method": method, "mean_component_total_error_excess_over_oracle": score}
+        for method, score in excess_over_oracle_ranking
+    ]
+    oracle_scores = [
+        method_payload.get("oracle_post_reweight_mean_component_total_relative_error")
+        for method_payload in summary["methods"].values()
+        if method_payload.get("oracle_post_reweight_mean_component_total_relative_error")
+        is not None
+    ]
+    if oracle_scores:
+        summary["oracle_post_reweight_mean_component_total_relative_error"] = oracle_scores[0]
     return summary
 
 
@@ -425,6 +467,36 @@ def write_benchmark_artifacts(
                         f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
                     )
                 lines.append("")
+            oracle_score = mode_payload.get(
+                "oracle_post_reweight_mean_component_total_relative_error"
+            )
+            if oracle_score is not None:
+                lines.append(
+                    "Oracle post-reweight mean component total relative error:"
+                )
+                lines.append("")
+                lines.append(f"- oracle: {oracle_score:.6f}")
+                lines.append("")
+            degradation_ranking = mode_payload.get(
+                "post_reweight_total_error_degradation_ranking"
+            )
+            if degradation_ranking:
+                lines.append("Post-reweight mean component total error degradation ranking:")
+                lines.append("")
+                for item in degradation_ranking:
+                    score = item["mean_component_total_error_degradation"]
+                    lines.append(f"- {item['method']}: {score:.6f}")
+                lines.append("")
+            excess_ranking = mode_payload.get(
+                "post_reweight_excess_over_oracle_ranking"
+            )
+            if excess_ranking:
+                lines.append("Post-reweight mean component total error excess-over-oracle ranking:")
+                lines.append("")
+                for item in excess_ranking:
+                    score = item["mean_component_total_error_excess_over_oracle"]
+                    lines.append(f"- {item['method']}: {score:.6f}")
+                lines.append("")
     summary_path.write_text("\n".join(lines).rstrip() + "\n")
     return results_path, summary_path
 
@@ -451,6 +523,7 @@ def run_benchmark(
                     reweight_initial_weight_mode=reweight_mode,
                 ),
                 train_frac=config.train_frac,
+                target_frac=config.target_frac,
                 random_seed=config.seed,
             )
             mode_payload = _benchmark_summary(result)
