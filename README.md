@@ -25,6 +25,9 @@ It exists so the software repos stay focused on runtime code while evaluation wo
 - Family benchmark config: `benchmarks/us/imputation/family-benchmark-2026-04.toml`
 - Family benchmark review handoff: `reviews/us-family-benchmark-2026-04.md`
 - Family benchmark summary: `artifacts/us/imputation/family-benchmark-2026-04/summary.md`
+- Family portfolio config: `benchmarks/us/imputation/family-portfolio-2026-04.toml`
+- Family portfolio review handoff: `reviews/us-family-portfolio-2026-04.md`
+- Family portfolio summary: `artifacts/us/imputation/family-portfolio-2026-04/summary.md`
 - PUF dividend family benchmark config: `benchmarks/us/imputation/family-benchmark-puf-dividends-2026-04.toml`
 - PUF dividend family benchmark summary: `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/summary.md`
 - PUF interest family benchmark config: `benchmarks/us/imputation/family-benchmark-puf-interest-2026-04.toml`

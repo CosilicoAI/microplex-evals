@@ -605,3 +605,48 @@ Append-only notes for agents working in `microplex-evals`.
     - there is no promoted challenger yet
   - the next high-signal step is a support-aware challenger, not more
     shortlist-policy churn
+
+## 2026-04-04 support-aware challenger reruns
+
+- Added three support-aware challengers in the sibling runtime benchmark code
+  and reran the current family-benchmark suite against the updated field:
+  - `support_gated_forest_share`
+  - `qrf_support_masked_forest_share`
+  - `sparse_forest_share`
+- Refreshed the saved family artifacts for:
+  - `social_security`
+  - `dividends`
+  - `interest`
+- Refreshed the portfolio artifact against those reruns.
+- Current family-level read:
+  - `social_security`:
+    - `forest_share` still wins record realism and observed-start
+      excess-over-oracle
+    - `sparse_forest_share` narrows the support gap materially but does not win
+      the family
+  - `dividends`:
+    - `qrf_support_masked_forest_share` is now the family winner on both
+      record realism and observed-start excess-over-oracle
+  - `interest`:
+    - `sparse_forest_share` is now the median record-realism winner
+    - `forest_share` still wins observed-start excess-over-oracle
+- Current portfolio result:
+  - record-realism screen:
+    - `forest_share`
+    - `sparse_forest_share`
+    - `support_gated_forest_share`
+  - support-realism screen:
+    - none
+  - observed-start runtime shortlist:
+    - none
+  - uniform-start runtime shortlist:
+    - none
+- Current read:
+  - `sparse_forest_share` is the first aggregate-side challenger that survives
+    the cross-family rerun without collapsing
+  - `qrf_support_masked_forest_share` is the strongest support-aware method on
+    the current field, but it is too brittle on aggregate/downstream behavior
+    to beat incumbent `qrf`
+  - another benchmark-contract redesign is not justified yet
+  - the next high-signal step is another model iteration, not another scoring
+    rewrite

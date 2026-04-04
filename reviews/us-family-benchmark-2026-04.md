@@ -44,45 +44,75 @@ Artifacts:
 - `/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-2026-04/results.json`
 - `/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-2026-04/summary.md`
 
-For `social_security`:
+For `social_security`, the current repeated-split field now includes six
+methods:
 
-- Uniform start:
-  - pre-reweight realism median:
-    - `forest_share`: `0.0824`
-    - `qrf`: `0.1400`
-    - `grouped_share`: `0.1961`
-  - oracle:
-    - pre-target: `0.9996`
-    - post-target: `0.1130`
-    - lift: `-0.8866`
-  - excess-over-oracle:
-    - `forest_share`: `-0.0219`
-    - `qrf`: `-0.0159`
-    - `grouped_share`: `0.0326`
-- Observed start:
-  - pre-reweight realism median:
-    - `forest_share`: `0.0824`
-    - `qrf`: `0.1400`
-    - `grouped_share`: `0.1961`
-  - oracle:
-    - pre-target: `0.1273`
-    - post-target: `0.1249`
-    - lift: `0.0001`
-  - excess-over-oracle:
-    - `forest_share`: `-0.0258`
-    - `grouped_share`: `0.0175`
-    - `qrf`: `0.0278`
+- `grouped_share`
+- `forest_share`
+- `support_gated_forest_share`
+- `qrf_support_masked_forest_share`
+- `sparse_forest_share`
+- `qrf`
+
+Uniform start:
+
+- pre-reweight realism median:
+  - `forest_share`: `0.0824`
+  - `sparse_forest_share`: `0.1243`
+  - `qrf`: `0.1400`
+  - `support_gated_forest_share`: `0.1462`
+  - `qrf_support_masked_forest_share`: `0.1689`
+  - `grouped_share`: `0.1961`
+- oracle:
+  - pre-target: `0.9996`
+  - post-target: `0.1130`
+  - lift: `-0.8866`
+- excess-over-oracle:
+  - `forest_share`: `-0.0219`
+  - `qrf`: `-0.0159`
+  - `support_gated_forest_share`: `-0.0014`
+  - `qrf_support_masked_forest_share`: `0.0182`
+  - `sparse_forest_share`: `0.0233`
+  - `grouped_share`: `0.0326`
+
+Observed start:
+
+- pre-reweight realism median:
+  - `forest_share`: `0.0824`
+  - `sparse_forest_share`: `0.1243`
+  - `qrf`: `0.1400`
+  - `support_gated_forest_share`: `0.1462`
+  - `qrf_support_masked_forest_share`: `0.1689`
+  - `grouped_share`: `0.1961`
+- oracle:
+  - pre-target: `0.1273`
+  - post-target: `0.1249`
+  - lift: `0.0001`
+- excess-over-oracle:
+  - `forest_share`: `-0.0258`
+  - `grouped_share`: `0.0175`
+  - `qrf`: `0.0278`
+  - `qrf_support_masked_forest_share`: `0.0331`
+  - `support_gated_forest_share`: `0.0407`
+  - `sparse_forest_share`: `0.0447`
 
 ## Read
 
-- The eval-repo scaffold is working.
-- Repeated triplets changed the single-split story materially:
-  - `forest_share` now wins pre-reweight realism by median
-  - `forest_share` also wins excess-over-oracle by median under both starts
+- The benchmark contract is working on the current five-challenger field.
+- `forest_share` still owns the aggregate story on Social Security:
+  - best pre-reweight realism
+  - best observed-start excess-over-oracle
+  - best uniform-start excess-over-oracle
+- The support-aware challengers did not beat it on this family:
+  - `sparse_forest_share` materially improved support without taking the family
+    win
+  - `qrf_support_masked_forest_share` improved support more aggressively but
+    lost too much aggregate quality
 - On the current Social Security family:
-  - `uniform` is still a recoverability test
-  - `observed` is still a stability test with much smaller weight movement
-  - but `qrf` no longer dominates once split variance is included
+  - `uniform` remains a recoverability regime
+  - `observed` remains a stability regime with modest weight movement
+  - `qrf` is still a strong support baseline, but no longer the family winner
+    on the benchmark headline axes
 
 ## Next step
 

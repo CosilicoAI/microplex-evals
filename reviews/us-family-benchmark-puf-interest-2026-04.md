@@ -59,55 +59,81 @@ uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_famil
 
 - Positive-family rows:
   - `212,848`
-- Uniform start:
-  - pre-reweight median:
-    - `forest_share`: `0.0102`
-    - `qrf`: `0.0712`
-    - `grouped_share`: `0.5411`
-  - oracle:
-    - pre-target: `0.8976`
-    - post-target: `11.6301`
-    - lift: `10.7348`
-  - post-reweight median:
-    - `grouped_share`: `9.8853`
-    - `qrf`: `11.5587`
-    - `forest_share`: `11.7924`
-  - excess-over-oracle:
-    - `grouped_share`: `-1.5702`
-    - `qrf`: `-0.0761`
-    - `forest_share`: `0.1769`
-- Observed start:
-  - pre-reweight median:
-    - `forest_share`: `0.0102`
-    - `qrf`: `0.0712`
-    - `grouped_share`: `0.5411`
-  - oracle:
-    - pre-target: `0.0459`
-    - post-target: `0.0482`
-    - lift: `-0.0004`
-  - post-reweight median:
-    - `forest_share`: `0.0471`
-    - `qrf`: `0.0769`
-    - `grouped_share`: `0.5363`
-  - excess-over-oracle:
-    - `forest_share`: `0.0006`
-    - `qrf`: `0.0230`
-    - `grouped_share`: `0.4855`
+- Current method field:
+  - `grouped_share`
+  - `forest_share`
+  - `support_gated_forest_share`
+  - `qrf_support_masked_forest_share`
+  - `sparse_forest_share`
+  - `qrf`
+
+Uniform start:
+
+- pre-reweight median:
+  - `sparse_forest_share`: `0.0089`
+  - `support_gated_forest_share`: `0.0100`
+  - `forest_share`: `0.0102`
+  - `qrf`: `0.0712`
+  - `qrf_support_masked_forest_share`: `0.1669`
+  - `grouped_share`: `0.5411`
+- oracle:
+  - pre-target: `0.8976`
+  - post-target: `11.6301`
+  - lift: `10.7348`
+- post-reweight median:
+  - `grouped_share`: `9.8853`
+  - `qrf_support_masked_forest_share`: `11.4537`
+  - `qrf`: `11.5587`
+  - `sparse_forest_share`: `11.7619`
+  - `support_gated_forest_share`: `11.7882`
+  - `forest_share`: `11.7924`
+- excess-over-oracle:
+  - `grouped_share`: `-1.5702`
+  - `qrf_support_masked_forest_share`: `-0.1811`
+  - `qrf`: `-0.0761`
+  - `sparse_forest_share`: `0.1528`
+  - `support_gated_forest_share`: `0.1738`
+  - `forest_share`: `0.1769`
+
+Observed start:
+
+- pre-reweight median:
+  - `sparse_forest_share`: `0.0089`
+  - `support_gated_forest_share`: `0.0100`
+  - `forest_share`: `0.0102`
+  - `qrf`: `0.0712`
+  - `qrf_support_masked_forest_share`: `0.1669`
+  - `grouped_share`: `0.5411`
+- oracle:
+  - pre-target: `0.0459`
+  - post-target: `0.0482`
+  - lift: `-0.0004`
+- post-reweight median:
+  - `forest_share`: `0.0471`
+  - `sparse_forest_share`: `0.0484`
+  - `support_gated_forest_share`: `0.0502`
+  - `qrf`: `0.0769`
+  - `qrf_support_masked_forest_share`: `0.1709`
+  - `grouped_share`: `0.5363`
+- excess-over-oracle:
+  - `forest_share`: `0.0006`
+  - `sparse_forest_share`: `0.0010`
+  - `support_gated_forest_share`: `0.0012`
+  - `qrf`: `0.0230`
+  - `qrf_support_masked_forest_share`: `0.1170`
+  - `grouped_share`: `0.4855`
 
 ## Read
 
-- Repeated triplets reinforce the same high-level story:
+- Repeated triplets still reinforce the same regime split:
   - `uniform` remains severely surface-limited
   - `observed` remains a meaningful stability regime
-- The interest result is especially useful because:
-  - `forest_share` is still clearly best on record realism
-  - `forest_share` still wins observed-start excess-over-oracle by a wide margin over `qrf`
-  - the uniform-start scenario still shows the surface dominating the result
-- Current conclusion:
-  - the current family benchmark is now clearly measuring three different
-    things:
-    - record realism
-    - observed-start downstream stability
-    - uniform-start recoverability
-  - those should not be collapsed into one headline method score
-  - this family still reinforces the need to rank methods by excess-over-oracle, not raw post-reweight error alone
+- The new challengers changed the realism frontier but not the downstream read:
+  - `sparse_forest_share` is now the best interest-family realism method by
+    median
+  - `forest_share` still has the best observed-start excess-over-oracle
+  - `qrf_support_masked_forest_share` improves support sharply but is too
+    costly on the aggregate/downstream axes
+- This family still reinforces the benchmark design choice:
+  - rank downstream by excess-over-oracle, not raw post-reweight error
+  - treat uniform-start here as a surface diagnostic, not a promotion axis
