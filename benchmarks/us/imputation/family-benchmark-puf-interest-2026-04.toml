@@ -1,0 +1,44 @@
+benchmark_id = "us-family-benchmark-puf-interest-2026-04"
+question = "Which decomposable-family imputers best preserve record realism and post-reweight aggregate fidelity on the PUF-backed taxable-vs-tax-exempt interest split?"
+artifact_root = "artifacts/us/imputation/family-benchmark-puf-interest-2026-04"
+review_doc = "reviews/us-family-benchmark-puf-interest-2026-04.md"
+default_families = ["interest"]
+
+assumptions = [
+  "PUF taxable and tax-exempt interest columns are source-backed enough to serve as a third decomposable-family benchmark after Social Security and dividends.",
+  "Synthesizing the family total from component columns is acceptable in the eval contract when the runtime source already carries the atomic components directly.",
+  "The interest split is a cleaner cross-check than pension subtypes because it avoids extra public-vs-private and taxable-vs-tax-exempt layering.",
+]
+
+open_questions = [
+  "Whether the family-imputation ranking from Social Security and dividends generalizes to a second PUF-backed two-component family.",
+  "Whether the same demographic IPF surface behaves better for interest than it did for dividends under uniform-start reweighting.",
+  "Whether taxable-vs-tax-exempt interest is already simple enough that method differences mostly disappear after observed-start reweighting.",
+]
+
+[source]
+name = "puf"
+year = 2024
+
+[benchmark]
+train_frac = 0.8
+seed = 42
+qrf_n_estimators = 100
+forest_n_estimators = 200
+forest_min_samples_leaf = 5
+reweight_method = "ipf"
+reweight_initial_weight_mode = "uniform"
+reweight_initial_weight_modes = ["uniform", "observed"]
+
+[families.interest]
+description = "PUF-backed two-way interest split using taxable and tax-exempt components."
+total_column = "interest_family_income"
+component_columns = [
+  "taxable_interest_income",
+  "tax_exempt_interest_income",
+]
+grouped_feature_sets = [["age_bucket"]]
+qrf_condition_vars = ["age", "is_male", "interest_family_income"]
+implicit_component_column = "tax_exempt_interest_income"
+group_eval_columns = ["age_bucket"]
+reweight_feature_sets = [["age_bucket"], ["is_male"]]

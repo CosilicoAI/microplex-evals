@@ -95,6 +95,30 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def _materialize_missing_family_totals(
+    frame: pd.DataFrame,
+    *,
+    families: dict[str, FamilyBenchmarkFamilyConfig],
+) -> pd.DataFrame:
+    result = frame.copy()
+    for family in families.values():
+        if family.total_column in result.columns:
+            continue
+        missing_components = [
+            column for column in family.component_columns if column not in result.columns
+        ]
+        if missing_components:
+            continue
+        total = pd.Series(0.0, index=result.index, dtype=float)
+        for column in family.component_columns:
+            total = total.add(
+                pd.to_numeric(result[column], errors="coerce").fillna(0.0),
+                fill_value=0.0,
+            )
+        result[family.total_column] = total.astype(float)
+    return result
+
+
 def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConfig:
     config_path = Path(config_path).resolve()
     payload = _load_toml(config_path)
@@ -168,6 +192,8 @@ def load_source_frame(
         frame = load_puf(target_year=config.source_year, expand_persons=True).copy()
     else:
         raise ValueError(f"Unsupported source {config.source_name}")
+
+    frame = _materialize_missing_family_totals(frame, families=config.families)
 
     if "age_bucket" not in frame.columns and any(
         "age_bucket" in family.grouped_feature_sets[0]

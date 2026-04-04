@@ -1,0 +1,637 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-interest-2026-04",
+  "question": "Which decomposable-family imputers best preserve record realism and post-reweight aggregate fidelity on the PUF-backed taxable-vs-tax-exempt interest split?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "selected_families": [
+    "interest"
+  ],
+  "reweight_initial_weight_modes": [
+    "uniform",
+    "observed"
+  ],
+  "families": [
+    {
+      "spec": {
+        "total_column": "interest_family_income",
+        "component_columns": [
+          "taxable_interest_income",
+          "tax_exempt_interest_income"
+        ],
+        "grouped_feature_sets": [
+          [
+            "age_bucket"
+          ]
+        ],
+        "qrf_condition_vars": [
+          "age",
+          "is_male",
+          "interest_family_income"
+        ],
+        "implicit_component_column": "tax_exempt_interest_income",
+        "weight_column": "weight",
+        "group_eval_columns": [
+          "age_bucket"
+        ],
+        "qrf_n_estimators": 100,
+        "forest_condition_vars": [],
+        "forest_n_estimators": 200,
+        "forest_min_samples_leaf": 5,
+        "reweight_feature_sets": [
+          [
+            "age_bucket"
+          ],
+          [
+            "is_male"
+          ]
+        ],
+        "reweight_method": "ipf",
+        "reweight_max_iter": 100,
+        "reweight_tol": 1e-06,
+        "reweight_initial_weight_mode": "uniform"
+      },
+      "row_count": 212848,
+      "train_row_count": 170340,
+      "test_row_count": 42508,
+      "methods": {
+        "grouped_share": {
+          "component_total_relative_error": {
+            "taxable_interest_income": 0.3320734283842046,
+            "tax_exempt_interest_income": 0.7167892115831922
+          },
+          "component_support_relative_error": {
+            "taxable_interest_income": 0.016061478445801938,
+            "tax_exempt_interest_income": 6.472984871619878
+          },
+          "component_group_sum_mare": {
+            "taxable_interest_income": 0.25962767163671563,
+            "tax_exempt_interest_income": 0.5960903734649013
+          },
+          "mean_component_total_relative_error": 0.5244313199836984,
+          "mean_component_support_relative_error": 3.24452317503284,
+          "mean_component_group_sum_mare": 0.4278590225508085,
+          "post_reweight_component_total_relative_error": {
+            "taxable_interest_income": 18.520906354767707,
+            "tax_exempt_interest_income": 2.750103100227384
+          },
+          "post_reweight_component_support_relative_error": {
+            "taxable_interest_income": 0.016061478445801795,
+            "tax_exempt_interest_income": 6.472984871619877
+          },
+          "post_reweight_component_group_sum_mare": {
+            "taxable_interest_income": 16.439950581068917,
+            "tax_exempt_interest_income": 2.8713701743326543
+          },
+          "post_reweight_mean_component_total_relative_error": 10.635504727497546,
+          "post_reweight_mean_component_support_relative_error": 3.2445231750328394,
+          "post_reweight_mean_component_group_sum_mare": 9.655660377700785,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 3.0032085871944024e-09,
+            "n_iterations": 6,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "uniform"
+          }
+        },
+        "forest_share": {
+          "component_total_relative_error": {
+            "taxable_interest_income": 0.012872416197481073,
+            "tax_exempt_interest_income": 0.02778544824335621
+          },
+          "component_support_relative_error": {
+            "taxable_interest_income": 0.014163954104919897,
+            "tax_exempt_interest_income": 2.5227389630780883
+          },
+          "component_group_sum_mare": {
+            "taxable_interest_income": 0.03193560705891416,
+            "tax_exempt_interest_income": 0.12579760856928446
+          },
+          "mean_component_total_relative_error": 0.020328932220418643,
+          "mean_component_support_relative_error": 1.268451458591504,
+          "mean_component_group_sum_mare": 0.07886660781409931,
+          "post_reweight_component_total_relative_error": {
+            "taxable_interest_income": 14.672906947249336,
+            "tax_exempt_interest_income": 11.056110825411817
+          },
+          "post_reweight_component_support_relative_error": {
+            "taxable_interest_income": 0.014382108374524043,
+            "tax_exempt_interest_income": 3.3637482581222526
+          },
+          "post_reweight_component_group_sum_mare": {
+            "taxable_interest_income": 12.799819394931369,
+            "tax_exempt_interest_income": 13.106065519465742
+          },
+          "post_reweight_mean_component_total_relative_error": 12.864508886330576,
+          "post_reweight_mean_component_support_relative_error": 1.6890651832483883,
+          "post_reweight_mean_component_group_sum_mare": 12.952942457198557,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 3.0032085871944024e-09,
+            "n_iterations": 6,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "uniform"
+          }
+        },
+        "qrf": {
+          "component_total_relative_error": {
+            "taxable_interest_income": 0.03143351256422361,
+            "tax_exempt_interest_income": 0.06785006195115348
+          },
+          "component_support_relative_error": {
+            "taxable_interest_income": 0.0032740454629980966,
+            "tax_exempt_interest_income": 0.06476610880092469
+          },
+          "component_group_sum_mare": {
+            "taxable_interest_income": 0.027137014266463644,
+            "tax_exempt_interest_income": 0.05410775719090949
+          },
+          "mean_component_total_relative_error": 0.049641787257688544,
+          "mean_component_support_relative_error": 0.034020077131961396,
+          "mean_component_group_sum_mare": 0.040622385728686566,
+          "post_reweight_component_total_relative_error": {
+            "taxable_interest_income": 15.117302325331202,
+            "tax_exempt_interest_income": 10.096871737128096
+          },
+          "post_reweight_component_support_relative_error": {
+            "taxable_interest_income": 0.002861615654160733,
+            "tax_exempt_interest_income": 0.8514416322518122
+          },
+          "post_reweight_component_group_sum_mare": {
+            "taxable_interest_income": 13.372636657028544,
+            "tax_exempt_interest_income": 10.526673212527253
+          },
+          "post_reweight_mean_component_total_relative_error": 12.60708703122965,
+          "post_reweight_mean_component_support_relative_error": 0.4271516239529865,
+          "post_reweight_mean_component_group_sum_mare": 11.949654934777898,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 3.0032085871944024e-09,
+            "n_iterations": 6,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "uniform"
+          }
+        }
+      },
+      "pre_reweight_total_error_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.020328932220418643
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.049641787257688544
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.5244313199836984
+        }
+      ],
+      "post_reweight_total_error_ranking": [
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 10.635504727497546
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 12.60708703122965
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 12.864508886330576
+        }
+      ],
+      "reweight_initial_weight_mode": "uniform",
+      "family_id": "interest",
+      "reweight_mode_results": {
+        "uniform": {
+          "spec": {
+            "total_column": "interest_family_income",
+            "component_columns": [
+              "taxable_interest_income",
+              "tax_exempt_interest_income"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "is_male",
+              "interest_family_income"
+            ],
+            "implicit_component_column": "tax_exempt_interest_income",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "is_male"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "uniform"
+          },
+          "row_count": 212848,
+          "train_row_count": 170340,
+          "test_row_count": 42508,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.3320734283842046,
+                "tax_exempt_interest_income": 0.7167892115831922
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.016061478445801938,
+                "tax_exempt_interest_income": 6.472984871619878
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.25962767163671563,
+                "tax_exempt_interest_income": 0.5960903734649013
+              },
+              "mean_component_total_relative_error": 0.5244313199836984,
+              "mean_component_support_relative_error": 3.24452317503284,
+              "mean_component_group_sum_mare": 0.4278590225508085,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 18.520906354767707,
+                "tax_exempt_interest_income": 2.750103100227384
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.016061478445801795,
+                "tax_exempt_interest_income": 6.472984871619877
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 16.439950581068917,
+                "tax_exempt_interest_income": 2.8713701743326543
+              },
+              "post_reweight_mean_component_total_relative_error": 10.635504727497546,
+              "post_reweight_mean_component_support_relative_error": 3.2445231750328394,
+              "post_reweight_mean_component_group_sum_mare": 9.655660377700785,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 3.0032085871944024e-09,
+                "n_iterations": 6,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform"
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.012872416197481073,
+                "tax_exempt_interest_income": 0.02778544824335621
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.014163954104919897,
+                "tax_exempt_interest_income": 2.5227389630780883
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.03193560705891416,
+                "tax_exempt_interest_income": 0.12579760856928446
+              },
+              "mean_component_total_relative_error": 0.020328932220418643,
+              "mean_component_support_relative_error": 1.268451458591504,
+              "mean_component_group_sum_mare": 0.07886660781409931,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 14.672906947249336,
+                "tax_exempt_interest_income": 11.056110825411817
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.014382108374524043,
+                "tax_exempt_interest_income": 3.3637482581222526
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 12.799819394931369,
+                "tax_exempt_interest_income": 13.106065519465742
+              },
+              "post_reweight_mean_component_total_relative_error": 12.864508886330576,
+              "post_reweight_mean_component_support_relative_error": 1.6890651832483883,
+              "post_reweight_mean_component_group_sum_mare": 12.952942457198557,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 3.0032085871944024e-09,
+                "n_iterations": 6,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform"
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.03143351256422361,
+                "tax_exempt_interest_income": 0.06785006195115348
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.0032740454629980966,
+                "tax_exempt_interest_income": 0.06476610880092469
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.027137014266463644,
+                "tax_exempt_interest_income": 0.05410775719090949
+              },
+              "mean_component_total_relative_error": 0.049641787257688544,
+              "mean_component_support_relative_error": 0.034020077131961396,
+              "mean_component_group_sum_mare": 0.040622385728686566,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 15.117302325331202,
+                "tax_exempt_interest_income": 10.096871737128096
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.002861615654160733,
+                "tax_exempt_interest_income": 0.8514416322518122
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 13.372636657028544,
+                "tax_exempt_interest_income": 10.526673212527253
+              },
+              "post_reweight_mean_component_total_relative_error": 12.60708703122965,
+              "post_reweight_mean_component_support_relative_error": 0.4271516239529865,
+              "post_reweight_mean_component_group_sum_mare": 11.949654934777898,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 3.0032085871944024e-09,
+                "n_iterations": 6,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform"
+              }
+            }
+          },
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.020328932220418643
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.049641787257688544
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.5244313199836984
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 10.635504727497546
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 12.60708703122965
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 12.864508886330576
+            }
+          ],
+          "reweight_initial_weight_mode": "uniform"
+        },
+        "observed": {
+          "spec": {
+            "total_column": "interest_family_income",
+            "component_columns": [
+              "taxable_interest_income",
+              "tax_exempt_interest_income"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "is_male",
+              "interest_family_income"
+            ],
+            "implicit_component_column": "tax_exempt_interest_income",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "is_male"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "observed"
+          },
+          "row_count": 212848,
+          "train_row_count": 170340,
+          "test_row_count": 42508,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.3320734283842046,
+                "tax_exempt_interest_income": 0.7167892115831922
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.016061478445801938,
+                "tax_exempt_interest_income": 6.472984871619878
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.25962767163671563,
+                "tax_exempt_interest_income": 0.5960903734649013
+              },
+              "mean_component_total_relative_error": 0.5244313199836984,
+              "mean_component_support_relative_error": 3.24452317503284,
+              "mean_component_group_sum_mare": 0.4278590225508085,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 0.3320734283842046,
+                "tax_exempt_interest_income": 0.7167892115831922
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.016061478445802076,
+                "tax_exempt_interest_income": 6.472984871619879
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 0.2596276716367159,
+                "tax_exempt_interest_income": 0.5960903734649013
+              },
+              "post_reweight_mean_component_total_relative_error": 0.5244313199836984,
+              "post_reweight_mean_component_support_relative_error": 3.2445231750328403,
+              "post_reweight_mean_component_group_sum_mare": 0.42785902255080865,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 2.8104900100335005e-16,
+                "n_iterations": 1,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed"
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.012872416197481073,
+                "tax_exempt_interest_income": 0.02778544824335621
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.014163954104919897,
+                "tax_exempt_interest_income": 2.5227389630780883
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.03193560705891416,
+                "tax_exempt_interest_income": 0.12579760856928446
+              },
+              "mean_component_total_relative_error": 0.020328932220418643,
+              "mean_component_support_relative_error": 1.268451458591504,
+              "mean_component_group_sum_mare": 0.07886660781409931,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 0.012872416197481073,
+                "tax_exempt_interest_income": 0.02778544824335621
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.014163954104919897,
+                "tax_exempt_interest_income": 2.5227389630780883
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 0.03193560705891411,
+                "tax_exempt_interest_income": 0.12579760856928457
+              },
+              "post_reweight_mean_component_total_relative_error": 0.020328932220418643,
+              "post_reweight_mean_component_support_relative_error": 1.268451458591504,
+              "post_reweight_mean_component_group_sum_mare": 0.07886660781409933,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 2.8104900100335005e-16,
+                "n_iterations": 1,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed"
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "taxable_interest_income": 0.03143351256422361,
+                "tax_exempt_interest_income": 0.06785006195115348
+              },
+              "component_support_relative_error": {
+                "taxable_interest_income": 0.0032740454629980966,
+                "tax_exempt_interest_income": 0.06476610880092469
+              },
+              "component_group_sum_mare": {
+                "taxable_interest_income": 0.027137014266463644,
+                "tax_exempt_interest_income": 0.05410775719090949
+              },
+              "mean_component_total_relative_error": 0.049641787257688544,
+              "mean_component_support_relative_error": 0.034020077131961396,
+              "mean_component_group_sum_mare": 0.040622385728686566,
+              "post_reweight_component_total_relative_error": {
+                "taxable_interest_income": 0.03143351256422378,
+                "tax_exempt_interest_income": 0.06785006195115348
+              },
+              "post_reweight_component_support_relative_error": {
+                "taxable_interest_income": 0.0032740454629980966,
+                "tax_exempt_interest_income": 0.06476610880092469
+              },
+              "post_reweight_component_group_sum_mare": {
+                "taxable_interest_income": 0.02713701426646359,
+                "tax_exempt_interest_income": 0.05410775719090958
+              },
+              "post_reweight_mean_component_total_relative_error": 0.04964178725768863,
+              "post_reweight_mean_component_support_relative_error": 0.034020077131961396,
+              "post_reweight_mean_component_group_sum_mare": 0.04062238572868658,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 2.8104900100335005e-16,
+                "n_iterations": 1,
+                "target_count": 7,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed"
+              }
+            }
+          },
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.020328932220418643
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.049641787257688544
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.5244313199836984
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.020328932220418643
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.04964178725768863
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.5244313199836984
+            }
+          ],
+          "reweight_initial_weight_mode": "observed"
+        }
+      }
+    }
+  ],
+  "generated_at": "2026-04-04T15:44:47+00:00"
+}

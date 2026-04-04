@@ -1,0 +1,58 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-interest-2026-04",
+  "question": "Which decomposable-family imputers best preserve record realism and post-reweight aggregate fidelity on the PUF-backed taxable-vs-tax-exempt interest split?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-puf-interest-2026-04",
+  "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-benchmark-puf-interest-2026-04.md",
+  "train_frac": 0.8,
+  "seed": 42,
+  "default_families": [
+    "interest"
+  ],
+  "reweight_initial_weight_modes": [
+    "uniform",
+    "observed"
+  ],
+  "families": [
+    {
+      "family_id": "interest",
+      "description": "PUF-backed two-way interest split using taxable and tax-exempt components.",
+      "total_column": "interest_family_income",
+      "component_columns": [
+        "taxable_interest_income",
+        "tax_exempt_interest_income"
+      ],
+      "positive_rows": 212848,
+      "grouped_feature_sets": [
+        [
+          "age_bucket"
+        ]
+      ],
+      "qrf_condition_vars": [
+        "age",
+        "is_male",
+        "interest_family_income"
+      ],
+      "reweight_feature_sets": [
+        [
+          "age_bucket"
+        ],
+        [
+          "is_male"
+        ]
+      ]
+    }
+  ],
+  "assumptions": [
+    "PUF taxable and tax-exempt interest columns are source-backed enough to serve as a third decomposable-family benchmark after Social Security and dividends.",
+    "Synthesizing the family total from component columns is acceptable in the eval contract when the runtime source already carries the atomic components directly.",
+    "The interest split is a cleaner cross-check than pension subtypes because it avoids extra public-vs-private and taxable-vs-tax-exempt layering."
+  ],
+  "open_questions": [
+    "Whether the family-imputation ranking from Social Security and dividends generalizes to a second PUF-backed two-component family.",
+    "Whether the same demographic IPF surface behaves better for interest than it did for dividends under uniform-start reweighting.",
+    "Whether taxable-vs-tax-exempt interest is already simple enough that method differences mostly disappear after observed-start reweighting."
+  ],
+  "generated_at": "2026-04-04T15:45:50+0000"
+}

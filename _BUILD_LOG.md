@@ -446,3 +446,33 @@ Append-only notes for agents working in `microplex-evals`.
     - uniform-start recoverability
   - but they should do so inside one contract when the family definition is the
     same, instead of duplicating configs and artifacts
+
+## 2026-04-04 PUF interest family benchmark
+
+- Added a third decomposable-family benchmark config:
+  - `benchmarks/us/imputation/family-benchmark-puf-interest-2026-04.toml`
+- Generalized `us_family_benchmark.py` so a family total can be synthesized from
+  component columns when the source carries atomic components directly but no
+  standalone total column.
+- Added focused coverage in:
+  - `tests/test_us_family_benchmark.py`
+- Wrote durable artifacts under:
+  - `artifacts/us/imputation/family-benchmark-puf-interest-2026-04/`
+- Current result:
+  - `212,848` positive-family rows
+  - `uniform` start:
+    - pre-reweight ranking:
+      - `forest_share`: `0.0203`
+      - `qrf`: `0.0496`
+      - `grouped_share`: `0.5244`
+    - post-reweight ranking:
+      - `grouped_share`: `10.6355`
+      - `qrf`: `12.6071`
+      - `forest_share`: `12.8645`
+  - `observed` start:
+    - pre and post are identical for all methods
+- Current read:
+  - the benchmark-contract problem is now reproduced on a third family
+  - `record realism`, `observed-start downstream stability`, and
+    `uniform-start recoverability` should be treated as distinct benchmark axes
+    rather than one pooled headline score

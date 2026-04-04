@@ -56,6 +56,7 @@ This repo should not own yet:
 13. On the current stacked survey source, the usable max-row SIPP slice is capped well below raw source rows once the full predictor surface is enforced; row-scale claims should use post-dropna usable rows, not raw file counts.
 14. Decomposable-family imputation screening belongs in `microplex-evals` even when the underlying runtime helpers live in `microplex-us`; this repo owns the benchmark contract and artifactized comparison.
 15. Family benchmarks may need to report multiple downstream reweight starts side by side when those starts answer meaningfully different questions, rather than cloning whole configs for each start mode.
+16. If a third source-backed family reproduces the same observed-start vs uniform-start split, benchmark-contract redesign should take priority over adding more family configs.
 
 ## Known open questions
 
@@ -71,6 +72,7 @@ This repo should not own yet:
 10. Given that `gbdt_head` won the isolated head benchmark but lost the full transfer check, what head properties actually transfer to full-method gains on the widened mission surface?
 11. How quickly does the current forest-per-target design become operationally unacceptable as the benchmark moves from `~275k` train rows toward million-row mission surfaces?
 12. Which family-specific reweight surfaces are worth benchmarking once a generic demographic IPF surface clearly behaves differently across families and start modes?
+13. After Social Security, dividends, and interest, what should the benchmark headline be: separate axes, a Pareto view, or family-specific contracts rather than one pooled score?
 
 ## High-signal files
 

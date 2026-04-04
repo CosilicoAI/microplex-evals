@@ -27,6 +27,8 @@ It exists so the software repos stay focused on runtime code while evaluation wo
 - Family benchmark summary: `artifacts/us/imputation/family-benchmark-2026-04/summary.md`
 - PUF dividend family benchmark config: `benchmarks/us/imputation/family-benchmark-puf-dividends-2026-04.toml`
 - PUF dividend family benchmark summary: `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/summary.md`
+- PUF interest family benchmark config: `benchmarks/us/imputation/family-benchmark-puf-interest-2026-04.toml`
+- PUF interest family benchmark summary: `artifacts/us/imputation/family-benchmark-puf-interest-2026-04/summary.md`
 - Zero-head benchmark config: `benchmarks/us/imputation/zi-head-benchmark-2026-03.toml`
 - Zero-head benchmark review handoff: `reviews/us-zi-head-benchmark-2026-03.md`
 
@@ -52,6 +54,7 @@ uv sync
 ./scripts/plan_us_family_benchmark
 ./scripts/run_us_family_benchmark --families social_security
 ./scripts/run_us_family_benchmark --config benchmarks/us/imputation/family-benchmark-puf-dividends-2026-04.toml
+./scripts/run_us_family_benchmark --config benchmarks/us/imputation/family-benchmark-puf-interest-2026-04.toml
 ./scripts/plan_us_zi_head_benchmark
 ./scripts/run_us_zi_head_benchmark
 ```

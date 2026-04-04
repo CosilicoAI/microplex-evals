@@ -169,3 +169,45 @@ def test_load_source_frame_supports_puf_source(tmp_path: Path, monkeypatch):
     frame = load_source_frame(config)
     assert "age_bucket" in frame.columns
     assert frame["age_bucket"].astype("string").tolist() == ["under_18", "62_to_74"]
+
+
+def test_load_source_frame_materializes_missing_total_from_components(
+    tmp_path: Path, monkeypatch
+):
+    _, config_path = _write_test_repo(tmp_path)
+    config_text = config_path.read_text()
+    config_text = config_text.replace('name = "cps_asec"', 'name = "puf"')
+    config_text = config_text.replace('total_column = "social_security"', 'total_column = "interest_family_income"')
+    config_text = config_text.replace(
+        'component_columns = ["social_security_retirement", "social_security_disability", "social_security_survivors", "social_security_dependents"]',
+        'component_columns = ["taxable_interest_income", "tax_exempt_interest_income"]',
+    )
+    config_text = config_text.replace(
+        'qrf_condition_vars = ["age", "sex", "social_security"]',
+        'qrf_condition_vars = ["age", "is_male", "interest_family_income"]',
+    )
+    config_text = config_text.replace(
+        'implicit_component_column = "social_security_dependents"',
+        'implicit_component_column = "tax_exempt_interest_income"',
+    )
+    config_path.write_text(config_text)
+
+    fake_frame = pd.DataFrame(
+        {
+            "age": [40.0, 70.0],
+            "is_male": [0.0, 1.0],
+            "weight": [1.0, 2.0],
+            "taxable_interest_income": [25.0, 80.0],
+            "tax_exempt_interest_income": [5.0, 20.0],
+        }
+    )
+
+    monkeypatch.setattr(
+        "microplex_evals.us_family_benchmark.load_puf",
+        lambda target_year, expand_persons=True: fake_frame.copy(),
+    )
+
+    config = load_config(config_path)
+    frame = load_source_frame(config)
+    assert "interest_family_income" in frame.columns
+    assert frame["interest_family_income"].tolist() == [30.0, 100.0]
