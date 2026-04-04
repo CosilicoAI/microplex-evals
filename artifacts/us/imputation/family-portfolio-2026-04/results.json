@@ -1,0 +1,323 @@
+{
+  "benchmark_id": "us-family-portfolio-2026-04",
+  "question": "Which family-imputation methods are strong enough across families to shortlist for runtime under the benchmark-v2.1 contract?",
+  "incumbent_method": "qrf",
+  "generated_at": "2026-04-04T17:52:24+00:00",
+  "source_benchmarks": [
+    {
+      "source_id": "social_security",
+      "benchmark_id": "us-family-benchmark-2026-04",
+      "family_id": "social_security"
+    },
+    {
+      "source_id": "dividends",
+      "benchmark_id": "us-family-benchmark-puf-dividends-2026-04",
+      "family_id": "dividends"
+    },
+    {
+      "source_id": "interest",
+      "benchmark_id": "us-family-benchmark-puf-interest-2026-04",
+      "family_id": "interest"
+    }
+  ],
+  "axes": [
+    {
+      "axis_id": "record_realism",
+      "title": "Pre-reweight realism",
+      "requires_admissibility": false,
+      "decision_usable": true,
+      "included_family_ids": [
+        "social_security",
+        "dividends",
+        "interest"
+      ],
+      "family_results": [
+        {
+          "family_id": "social_security",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "qrf": 0.023907014393987708,
+            "forest_share": 0.0838196459392973,
+            "grouped_share": 0.20114252969606852
+          },
+          "winner": "qrf"
+        },
+        {
+          "family_id": "dividends",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "forest_share": 0.023003817870358587,
+            "qrf": 0.06344176003517263,
+            "grouped_share": 0.06850583047593284
+          },
+          "winner": "forest_share"
+        },
+        {
+          "family_id": "interest",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "forest_share": 0.0010232236871273081,
+            "qrf": 0.07529805212510737,
+            "grouped_share": 0.5429427478184168
+          },
+          "winner": "forest_share"
+        }
+      ],
+      "method_summaries": [
+        {
+          "method": "forest_share",
+          "family_scores": {
+            "social_security": 0.0838196459392973,
+            "dividends": 0.023003817870358587,
+            "interest": 0.0010232236871273081
+          },
+          "median_score": 0.023003817870358587,
+          "worst_score": 0.0838196459392973,
+          "win_count": 2,
+          "families_count": 3,
+          "better_than_incumbent_count": 2,
+          "worse_than_incumbent_count": 1
+        },
+        {
+          "method": "qrf",
+          "family_scores": {
+            "social_security": 0.023907014393987708,
+            "dividends": 0.06344176003517263,
+            "interest": 0.07529805212510737
+          },
+          "median_score": 0.06344176003517263,
+          "worst_score": 0.07529805212510737,
+          "win_count": 1,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "family_scores": {
+            "social_security": 0.20114252969606852,
+            "dividends": 0.06850583047593284,
+            "interest": 0.5429427478184168
+          },
+          "median_score": 0.20114252969606852,
+          "worst_score": 0.5429427478184168,
+          "win_count": 0,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 3
+        }
+      ]
+    },
+    {
+      "axis_id": "observed_start_excess_over_oracle",
+      "title": "Observed-start excess-over-oracle",
+      "requires_admissibility": true,
+      "decision_usable": true,
+      "included_family_ids": [
+        "social_security",
+        "dividends",
+        "interest"
+      ],
+      "family_results": [
+        {
+          "family_id": "social_security",
+          "reweight_mode": "observed",
+          "admissible": true,
+          "admissibility_reason": "admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
+          "mean_abs_relative_weight_change": 0.0652433137200642,
+          "methods": {
+            "qrf": 0.010370674992711479,
+            "forest_share": 0.031012468462359385,
+            "grouped_share": 0.06188066767366777
+          },
+          "winner": "qrf"
+        },
+        {
+          "family_id": "dividends",
+          "reweight_mode": "observed",
+          "admissible": true,
+          "admissibility_reason": "admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": 0.04091143512379185,
+          "mean_abs_relative_weight_change": 0.04312919321445243,
+          "methods": {
+            "forest_share": 0.013008354797262589,
+            "qrf": 0.034815780103089264,
+            "grouped_share": 0.03996288846845395
+          },
+          "winner": "forest_share"
+        },
+        {
+          "family_id": "interest",
+          "reweight_mode": "observed",
+          "admissible": true,
+          "admissibility_reason": "admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": 0.056600778612167425,
+          "mean_abs_relative_weight_change": 0.0251878325303836,
+          "methods": {
+            "forest_share": -0.00031876587920935673,
+            "qrf": 0.02437416833747274,
+            "grouped_share": 0.4540649737761152
+          },
+          "winner": "forest_share"
+        }
+      ],
+      "method_summaries": [
+        {
+          "method": "forest_share",
+          "family_scores": {
+            "social_security": 0.031012468462359385,
+            "dividends": 0.013008354797262589,
+            "interest": -0.00031876587920935673
+          },
+          "median_score": 0.013008354797262589,
+          "worst_score": 0.031012468462359385,
+          "win_count": 2,
+          "families_count": 3,
+          "better_than_incumbent_count": 2,
+          "worse_than_incumbent_count": 1
+        },
+        {
+          "method": "qrf",
+          "family_scores": {
+            "social_security": 0.010370674992711479,
+            "dividends": 0.034815780103089264,
+            "interest": 0.02437416833747274
+          },
+          "median_score": 0.02437416833747274,
+          "worst_score": 0.034815780103089264,
+          "win_count": 1,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "family_scores": {
+            "social_security": 0.06188066767366777,
+            "dividends": 0.03996288846845395,
+            "interest": 0.4540649737761152
+          },
+          "median_score": 0.06188066767366777,
+          "worst_score": 0.4540649737761152,
+          "win_count": 0,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 3
+        }
+      ]
+    },
+    {
+      "axis_id": "uniform_start_excess_over_oracle",
+      "title": "Uniform-start excess-over-oracle",
+      "requires_admissibility": true,
+      "decision_usable": false,
+      "included_family_ids": [
+        "social_security"
+      ],
+      "family_results": [
+        {
+          "family_id": "social_security",
+          "reweight_mode": "uniform",
+          "admissible": true,
+          "admissibility_reason": "admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+          "mean_abs_relative_weight_change": 2332.4770762886596,
+          "methods": {
+            "forest_share": -0.020615141949793164,
+            "qrf": -0.017738011774013154,
+            "grouped_share": 0.0002621975472809762
+          },
+          "winner": "forest_share"
+        },
+        {
+          "family_id": "dividends",
+          "reweight_mode": "uniform",
+          "admissible": false,
+          "admissibility_reason": "oracle post error above threshold",
+          "oracle_post_reweight_mean_component_total_relative_error": 9.981438385803905,
+          "mean_abs_relative_weight_change": 253.5477007809768,
+          "methods": {
+            "forest_share": 0.15790835823234772,
+            "qrf": 0.1798412371950553,
+            "grouped_share": 1.1915433424160993
+          },
+          "winner": "forest_share"
+        },
+        {
+          "family_id": "interest",
+          "reweight_mode": "uniform",
+          "admissible": false,
+          "admissibility_reason": "oracle post error above threshold",
+          "oracle_post_reweight_mean_component_total_relative_error": 11.227659821646178,
+          "mean_abs_relative_weight_change": 324.2935459926712,
+          "methods": {
+            "grouped_share": -1.5145115492062877,
+            "qrf": -0.022838751664580492,
+            "forest_share": 0.3264115665126477
+          },
+          "winner": "grouped_share"
+        }
+      ],
+      "method_summaries": [
+        {
+          "method": "forest_share",
+          "family_scores": {
+            "social_security": -0.020615141949793164
+          },
+          "median_score": -0.020615141949793164,
+          "worst_score": -0.020615141949793164,
+          "win_count": 1,
+          "families_count": 1,
+          "better_than_incumbent_count": 1,
+          "worse_than_incumbent_count": 0
+        },
+        {
+          "method": "qrf",
+          "family_scores": {
+            "social_security": -0.017738011774013154
+          },
+          "median_score": -0.017738011774013154,
+          "worst_score": -0.017738011774013154,
+          "win_count": 0,
+          "families_count": 1,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "family_scores": {
+            "social_security": 0.0002621975472809762
+          },
+          "median_score": 0.0002621975472809762,
+          "worst_score": 0.0002621975472809762,
+          "win_count": 0,
+          "families_count": 1,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 1
+        }
+      ]
+    }
+  ],
+  "shortlists": {
+    "record_realism_screen": [
+      "forest_share"
+    ],
+    "observed_start_runtime_shortlist": [
+      "forest_share"
+    ],
+    "uniform_start_runtime_shortlist": []
+  }
+}

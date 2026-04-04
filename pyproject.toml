@@ -28,6 +28,8 @@ microplex-evals-plan-us-method-benchmark = "microplex_evals.us_method_benchmark:
 microplex-evals-run-us-method-benchmark = "microplex_evals.us_method_benchmark:main_run"
 microplex-evals-plan-us-family-benchmark = "microplex_evals.us_family_benchmark:main_plan"
 microplex-evals-run-us-family-benchmark = "microplex_evals.us_family_benchmark:main_run"
+microplex-evals-plan-us-family-portfolio = "microplex_evals.us_family_portfolio:main_plan"
+microplex-evals-run-us-family-portfolio = "microplex_evals.us_family_portfolio:main_run"
 microplex-evals-plan-us-zi-head-benchmark = "microplex_evals.us_zi_head_benchmark:main_plan"
 microplex-evals-run-us-zi-head-benchmark = "microplex_evals.us_zi_head_benchmark:main_run"
 

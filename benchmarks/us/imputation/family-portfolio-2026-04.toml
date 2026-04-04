@@ -1,0 +1,33 @@
+benchmark_id = "us-family-portfolio-2026-04"
+question = "Which family-imputation methods are strong enough across families to shortlist for runtime under the benchmark-v2.1 contract?"
+artifact_root = "artifacts/us/imputation/family-portfolio-2026-04"
+review_doc = "reviews/us-family-portfolio-2026-04.md"
+default_sources = ["social_security", "dividends", "interest"]
+incumbent_method = "qrf"
+min_family_wins = 2
+min_admissible_families = 2
+
+assumptions = [
+  "Cross-family family-imputation decisions should use equal family weight rather than pooling raw losses.",
+  "Observed-start excess-over-oracle is the main downstream promotion axis under the current runtime framing.",
+  "Uniform-start promotion should be disabled unless at least two families are admissible under oracle and weight-movement thresholds.",
+]
+
+open_questions = [
+  "Whether repeated triplets should replace single-split family results before any runtime promotion decision becomes binding.",
+  "Whether support realism needs to be brought into the portfolio gate explicitly rather than remaining a separate family-level baseline check.",
+  "Whether the uniform-start admissibility threshold should be family-specific once a second cold-start-capable family surface exists.",
+]
+
+[admissibility]
+max_oracle_post_reweight_mean_component_total_relative_error = 1.0
+min_mean_abs_relative_weight_change = 0.01
+
+[sources.social_security]
+results_path = "artifacts/us/imputation/family-benchmark-2026-04/results.json"
+
+[sources.dividends]
+results_path = "artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/results.json"
+
+[sources.interest]
+results_path = "artifacts/us/imputation/family-benchmark-puf-interest-2026-04/results.json"

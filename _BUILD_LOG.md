@@ -510,3 +510,38 @@ Append-only notes for agents working in `microplex-evals`.
     - observed-start excess-over-oracle
     - uniform-start excess-over-oracle
   - before adding more families or more modeling variants
+
+## 2026-04-04 family portfolio decision layer
+
+- Added a portfolio-level family benchmark contract:
+  - `benchmarks/us/imputation/family-portfolio-2026-04.toml`
+- Added a new runner:
+  - `src/microplex_evals/us_family_portfolio.py`
+  - `scripts/plan_us_family_portfolio`
+  - `scripts/run_us_family_portfolio`
+- Added focused coverage:
+  - `tests/test_us_family_portfolio.py`
+- Wrote durable artifacts under:
+  - `artifacts/us/imputation/family-portfolio-2026-04/`
+- Portfolio rule:
+  - incumbent: `qrf`
+  - record-realism screen: beat incumbent in at least `2` families
+  - downstream screen: beat incumbent in at least `2` admissible families
+  - downstream admissibility requires:
+    - oracle post-target error `<= 1.0`
+    - mean abs relative weight change `>= 0.01`
+- Current result:
+  - record-realism screen:
+    - `forest_share`
+  - observed-start runtime shortlist:
+    - `forest_share`
+  - uniform-start runtime shortlist:
+    - none
+- Current read:
+  - the cross-family decision layer is now explicit and durable instead of a
+    manual read across three summaries
+  - `forest_share` clears the observed-start shortlist against `qrf`
+  - uniform-start remains diagnostic-only because only `social_security` is
+    admissible under the current threshold
+  - the next meaningful upgrade is repeated family splits, not another
+    aggregation rewrite

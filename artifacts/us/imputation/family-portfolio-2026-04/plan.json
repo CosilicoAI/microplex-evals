@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "us-family-portfolio-2026-04",
+  "question": "Which family-imputation methods are strong enough across families to shortlist for runtime under the benchmark-v2.1 contract?",
+  "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-portfolio-2026-04",
+  "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-portfolio-2026-04.md",
+  "incumbent_method": "qrf",
+  "min_family_wins": 2,
+  "min_admissible_families": 2,
+  "admissibility": {
+    "max_oracle_post_reweight_mean_component_total_relative_error": 1.0,
+    "min_mean_abs_relative_weight_change": 0.01
+  },
+  "sources": [
+    {
+      "source_id": "social_security",
+      "results_path": "artifacts/us/imputation/family-benchmark-2026-04/results.json",
+      "benchmark_id": "us-family-benchmark-2026-04",
+      "family_id": "social_security",
+      "reweight_initial_weight_modes": [
+        "uniform",
+        "observed"
+      ]
+    },
+    {
+      "source_id": "dividends",
+      "results_path": "artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/results.json",
+      "benchmark_id": "us-family-benchmark-puf-dividends-2026-04",
+      "family_id": "dividends",
+      "reweight_initial_weight_modes": [
+        "uniform",
+        "observed"
+      ]
+    },
+    {
+      "source_id": "interest",
+      "results_path": "artifacts/us/imputation/family-benchmark-puf-interest-2026-04/results.json",
+      "benchmark_id": "us-family-benchmark-puf-interest-2026-04",
+      "family_id": "interest",
+      "reweight_initial_weight_modes": [
+        "uniform",
+        "observed"
+      ]
+    }
+  ],
+  "generated_at": "2026-04-04T17:51:50+00:00"
+}
