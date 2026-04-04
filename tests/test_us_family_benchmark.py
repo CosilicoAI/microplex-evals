@@ -135,6 +135,7 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     family_result = payload["families"][0]
     assert family_result["family_id"] == "social_security"
     assert "forest_share" in family_result["methods"]
+    assert "support_gated_forest_share" in family_result["methods"]
     assert "qrf" in family_result["methods"]
     assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
     assert family_result["reweight_mode_results"]["uniform"]["repeat_count"] == 3
