@@ -24,13 +24,13 @@ Which family-imputation methods are strong enough across families to shortlist f
 
 Median-score ranking:
 
-- forest_share: median=0.023004, worst=0.083820, wins=2, better-than-incumbent=2
-- qrf: median=0.063442, worst=0.075298, wins=1, better-than-incumbent=0
-- grouped_share: median=0.201143, worst=0.542943, wins=0, better-than-incumbent=0
+- forest_share: median=0.031551, worst=0.082369, wins=3, better-than-incumbent=3
+- qrf: median=0.071192, worst=0.140044, wins=0, better-than-incumbent=0
+- grouped_share: median=0.196090, worst=0.541087, wins=0, better-than-incumbent=0
 
 Family diagnostics:
 
-- social_security: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=qrf
+- social_security: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
 - dividends: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
 - interest: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
 
@@ -41,15 +41,15 @@ Family diagnostics:
 
 Median-score ranking:
 
-- forest_share: median=0.013008, worst=0.031012, wins=2, better-than-incumbent=2
-- qrf: median=0.024374, worst=0.034816, wins=1, better-than-incumbent=0
-- grouped_share: median=0.061881, worst=0.454065, wins=0, better-than-incumbent=0
+- forest_share: median=0.000603, worst=0.012824, wins=2, better-than-incumbent=2
+- qrf: median=0.023020, worst=0.027801, wins=1, better-than-incumbent=0
+- grouped_share: median=0.035352, worst=0.485511, wins=0, better-than-incumbent=1
 
 Family diagnostics:
 
-- social_security: admissible=True (admissible), oracle_post=0.05976817684912428, mean_abs_relative_weight_change=0.0652433137200642, winner=qrf
-- dividends: admissible=True (admissible), oracle_post=0.04091143512379185, mean_abs_relative_weight_change=0.04312919321445243, winner=forest_share
-- interest: admissible=True (admissible), oracle_post=0.056600778612167425, mean_abs_relative_weight_change=0.0251878325303836, winner=forest_share
+- social_security: admissible=True (admissible), oracle_post=0.12490239725765903, mean_abs_relative_weight_change=0.06385795185466461, winner=forest_share
+- dividends: admissible=True (admissible), oracle_post=0.029298108794498914, mean_abs_relative_weight_change=0.03279512716386964, winner=qrf
+- interest: admissible=True (admissible), oracle_post=0.04815061725445349, mean_abs_relative_weight_change=0.02372435601242143, winner=forest_share
 
 ### Uniform-start excess-over-oracle
 
@@ -58,12 +58,12 @@ Family diagnostics:
 
 Median-score ranking:
 
-- forest_share: median=-0.020615, worst=-0.020615, wins=1, better-than-incumbent=1
-- qrf: median=-0.017738, worst=-0.017738, wins=0, better-than-incumbent=0
-- grouped_share: median=0.000262, worst=0.000262, wins=0, better-than-incumbent=0
+- forest_share: median=-0.021948, worst=-0.021948, wins=1, better-than-incumbent=1
+- qrf: median=-0.015925, worst=-0.015925, wins=0, better-than-incumbent=0
+- grouped_share: median=0.032646, worst=0.032646, wins=0, better-than-incumbent=0
 
 Family diagnostics:
 
-- social_security: admissible=True (admissible), oracle_post=0.0986956201891332, mean_abs_relative_weight_change=2332.4770762886596, winner=forest_share
-- dividends: admissible=False (oracle post error above threshold), oracle_post=9.981438385803905, mean_abs_relative_weight_change=253.5477007809768, winner=forest_share
-- interest: admissible=False (oracle post error above threshold), oracle_post=11.227659821646178, mean_abs_relative_weight_change=324.2935459926712, winner=grouped_share
+- social_security: admissible=True (admissible), oracle_post=0.11298862070157321, mean_abs_relative_weight_change=2338.0986762886596, winner=forest_share
+- dividends: admissible=False (oracle post error above threshold), oracle_post=9.803153151368347, mean_abs_relative_weight_change=254.89351089870615, winner=qrf
+- interest: admissible=False (oracle post error above threshold), oracle_post=11.630133151928936, mean_abs_relative_weight_change=320.2357908954242, winner=grouped_share

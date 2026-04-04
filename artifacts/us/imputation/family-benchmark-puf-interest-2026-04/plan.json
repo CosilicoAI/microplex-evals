@@ -6,6 +6,9 @@
   "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-puf-interest-2026-04",
   "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-benchmark-puf-interest-2026-04.md",
   "train_frac": 0.8,
+  "target_frac": 0.1,
+  "repeat_count": 10,
+  "repeat_seed_step": 1,
   "seed": 42,
   "default_families": [
     "interest"
@@ -54,5 +57,5 @@
     "Whether the same demographic IPF surface behaves better for interest than it did for dividends under uniform-start reweighting.",
     "Whether taxable-vs-tax-exempt interest is already simple enough that method differences mostly disappear after observed-start reweighting."
   ],
-  "generated_at": "2026-04-04T15:45:50+0000"
+  "generated_at": "2026-04-04T18:11:45+00:00"
 }

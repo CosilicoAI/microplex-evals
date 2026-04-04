@@ -7,7 +7,11 @@ Which family-imputation methods best preserve decomposable-family record realism
 - Source: cps_asec
 - Year: 2023
 - Train fraction: 0.8
+- Target fraction: 0.1
+- Repeat count: 10
+- Repeat seed step: 1
 - Seed: 42
+- Reweight starts: uniform, observed
 
 ## Families
 

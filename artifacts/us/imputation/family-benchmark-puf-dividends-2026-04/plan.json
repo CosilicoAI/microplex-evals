@@ -6,6 +6,9 @@
   "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-puf-dividends-2026-04",
   "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-benchmark-puf-dividends-2026-04.md",
   "train_frac": 0.8,
+  "target_frac": 0.1,
+  "repeat_count": 10,
+  "repeat_seed_step": 1,
   "seed": 42,
   "default_families": [
     "dividends"
@@ -55,5 +58,5 @@
     "Whether age-plus-sex is already enough for the dividend split or if richer PUF-shared features are needed.",
     "Whether the dividend family needs a family-specific reweight surface instead of the current demographic IPF surface."
   ],
-  "generated_at": "2026-04-04T15:00:15+00:00"
+  "generated_at": "2026-04-04T18:11:45+00:00"
 }

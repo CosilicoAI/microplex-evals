@@ -10,98 +10,102 @@ Reweight starts: uniform, observed
 
 #### uniform
 
+Repeated triplets: 10 (split seeds: 42..51)
+
 Pre-reweight mean component total relative error ranking:
 
-- forest_share: 0.023004
-- qrf: 0.063442
-- grouped_share: 0.068506
+- forest_share: median=0.031551, worst=0.054842, wins=7/10
+- qrf: median=0.039178, worst=0.077510, wins=3/10
+- grouped_share: median=0.064295, worst=0.098595, wins=0/10
 
 Pre-target mean component total relative error ranking:
 
-- grouped_share: 0.879519
-- qrf: 0.888228
-- forest_share: 0.888299
+- grouped_share: median=0.882120, worst=0.895315, wins=10/10
+- qrf: median=0.889406, worst=0.900711, wins=0/10
+- forest_share: median=0.890439, worst=0.901495, wins=0/10
 
 Post-reweight mean component total relative error ranking:
 
-- forest_share: 10.139347
-- qrf: 10.161280
-- grouped_share: 11.172982
+- qrf: median=9.942398, worst=10.406335, wins=5/10
+- forest_share: median=10.009181, worst=10.618989, wins=5/10
+- grouped_share: median=10.958901, worst=11.414937, wins=0/10
 
 Oracle pre-target mean component total relative error:
 
-- oracle: 0.889733
+- oracle: 0.890531
 
 Oracle post-reweight mean component total relative error:
 
-- oracle: 9.981438
+- oracle: 9.803153
 
 Oracle post-reweight mean component total error lift:
 
-- oracle: 9.091705
+- oracle: 8.914962
 
 Weight-movement summary:
 
-- mean abs relative weight change: 253.547701
+- mean abs relative weight change: 254.893511
 - share rows changed >1%: 1.000000
 
 Post-reweight mean component total error lift ranking:
 
-- forest_share: 9.251048
-- qrf: 9.273052
-- grouped_share: 10.293463
+- qrf: median=9.052993, worst=9.519978, wins=5/10
+- forest_share: median=9.122581, worst=9.735189, wins=5/10
+- grouped_share: median=10.081106, worst=10.541100, wins=0/10
 
 Post-reweight mean component total error excess-over-oracle ranking:
 
-- forest_share: 0.157908
-- qrf: 0.179841
-- grouped_share: 1.191543
+- qrf: median=0.067925, worst=0.352933, wins=5/10
+- forest_share: median=0.090580, worst=0.415641, wins=5/10
+- grouped_share: median=1.021519, worst=1.191543, wins=0/10
 
 #### observed
 
+Repeated triplets: 10 (split seeds: 42..51)
+
 Pre-reweight mean component total relative error ranking:
 
-- forest_share: 0.023004
-- qrf: 0.063442
-- grouped_share: 0.068506
+- forest_share: median=0.031551, worst=0.054842, wins=7/10
+- qrf: median=0.039178, worst=0.077510, wins=3/10
+- grouped_share: median=0.064295, worst=0.098595, wins=0/10
 
 Pre-target mean component total relative error ranking:
 
-- forest_share: 0.021954
-- qrf: 0.060839
-- grouped_share: 0.065941
+- forest_share: median=0.027343, worst=0.060243, wins=7/10
+- qrf: median=0.038214, worst=0.064729, wins=3/10
+- grouped_share: median=0.062790, worst=0.084656, wins=0/10
 
 Post-reweight mean component total relative error ranking:
 
-- forest_share: 0.053920
-- qrf: 0.075727
-- grouped_share: 0.080874
+- forest_share: median=0.035422, worst=0.062240, wins=7/10
+- qrf: median=0.039358, worst=0.075727, wins=3/10
+- grouped_share: median=0.064061, worst=0.089948, wins=0/10
 
 Oracle pre-target mean component total relative error:
 
-- oracle: 0.009189
+- oracle: 0.022885
 
 Oracle post-reweight mean component total relative error:
 
-- oracle: 0.040911
+- oracle: 0.029298
 
 Oracle post-reweight mean component total error lift:
 
-- oracle: 0.031722
+- oracle: 0.002008
 
 Weight-movement summary:
 
-- mean abs relative weight change: 0.043129
-- share rows changed >1%: 1.000000
+- mean abs relative weight change: 0.032795
+- share rows changed >1%: 0.794352
 
 Post-reweight mean component total error lift ranking:
 
-- qrf: 0.014888
-- grouped_share: 0.014933
-- forest_share: 0.031966
+- grouped_share: median=-0.000435, worst=0.014933, wins=5/10
+- forest_share: median=0.001853, worst=0.031966, wins=4/10
+- qrf: median=0.002394, worst=0.014888, wins=1/10
 
 Post-reweight mean component total error excess-over-oracle ranking:
 
-- forest_share: 0.013008
-- qrf: 0.034816
-- grouped_share: 0.039963
+- qrf: median=0.005937, worst=0.048375, wins=3/10
+- forest_share: median=0.012824, worst=0.038549, wins=7/10
+- grouped_share: median=0.035352, worst=0.064101, wins=0/10

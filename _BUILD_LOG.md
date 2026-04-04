@@ -545,3 +545,38 @@ Append-only notes for agents working in `microplex-evals`.
     admissible under the current threshold
   - the next meaningful upgrade is repeated family splits, not another
     aggregation rewrite
+
+## 2026-04-04 repeated family triplets and portfolio refresh
+
+- Added repeated-split support to the sibling runtime benchmark engine in
+  `microplex-us` and reran the three current family benchmarks with:
+  - `repeat_count = 10`
+  - split seeds `42..51`
+- The family benchmark summaries now report median / worst / repeat-win counts
+  for the main ranking metrics.
+- Repeated family read:
+  - record realism winners:
+    - `social_security`: `forest_share`
+    - `dividends`: `forest_share`
+    - `interest`: `forest_share`
+  - observed-start excess-over-oracle winners:
+    - `social_security`: `forest_share`
+    - `dividends`: `qrf`
+    - `interest`: `forest_share`
+  - uniform-start remains inadmissible on the two PUF families because oracle
+    post-target error is still far above the threshold
+- Refreshed the family portfolio artifact against those repeated family results:
+  - record-realism screen:
+    - `forest_share`
+  - observed-start runtime shortlist:
+    - `forest_share`
+  - uniform-start runtime shortlist:
+    - none
+- Current read:
+  - the one-split promotion story survived repeated validation
+  - but it narrowed:
+    - `forest_share` still clears the observed-start shortlist
+    - `qrf` still holds a real edge on one PUF family under observed-start
+      excess-over-oracle
+  - the next likely benchmark upgrade is a support-realism gate rather than
+    more aggregation work

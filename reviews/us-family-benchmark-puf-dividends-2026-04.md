@@ -27,6 +27,8 @@ config.
   - `observed`
 - Split:
   - `train / eval / target`
+- Repeated triplets:
+  - `10`
 
 ## Why this benchmark
 
@@ -56,58 +58,52 @@ uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_famil
 - Positive-family rows:
   - `171,572`
 - Uniform start:
-  - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0230`
-    - `qrf`: `0.0634`
-    - `grouped_share`: `0.0685`
+  - pre-reweight median:
+    - `forest_share`: `0.0316`
+    - `qrf`: `0.0392`
+    - `grouped_share`: `0.0643`
   - oracle:
-    - pre-target: `0.8897`
-    - post-target: `9.9814`
-    - lift: `9.0917`
-  - post-reweight mean component total relative error:
-    - `forest_share`: `10.1393`
-    - `qrf`: `10.1613`
-    - `grouped_share`: `11.1730`
+    - pre-target: `0.8905`
+    - post-target: `9.8032`
+    - lift: `8.9150`
+  - post-reweight median:
+    - `qrf`: `9.9424`
+    - `forest_share`: `10.0092`
+    - `grouped_share`: `10.9589`
   - excess-over-oracle:
-    - `forest_share`: `0.1579`
-    - `qrf`: `0.1798`
-    - `grouped_share`: `1.1915`
+    - `qrf`: `0.0679`
+    - `forest_share`: `0.0906`
+    - `grouped_share`: `1.0215`
 - Observed start:
-  - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0230`
-    - `qrf`: `0.0634`
-    - `grouped_share`: `0.0685`
+  - pre-reweight median:
+    - `forest_share`: `0.0316`
+    - `qrf`: `0.0392`
+    - `grouped_share`: `0.0643`
   - oracle:
-    - pre-target: `0.0092`
-    - post-target: `0.0409`
-    - lift: `0.0317`
-  - post-reweight mean component total relative error:
-    - `forest_share`: `0.0539`
-    - `qrf`: `0.0757`
-    - `grouped_share`: `0.0809`
+    - pre-target: `0.0229`
+    - post-target: `0.0293`
+    - lift: `0.0020`
+  - post-reweight median:
+    - `forest_share`: `0.0354`
+    - `qrf`: `0.0394`
+    - `grouped_share`: `0.0641`
   - excess-over-oracle:
-    - `forest_share`: `0.0130`
-    - `qrf`: `0.0348`
-    - `grouped_share`: `0.0400`
+    - `qrf`: `0.0059`
+    - `forest_share`: `0.0128`
+    - `grouped_share`: `0.0354`
 
 ## Read
 
-- This benchmark now answers both of the questions that had previously been
-  split across two configs.
-- Under the revised same-target contract:
-  - `uniform` remains a surface-limited cold-start scenario
-  - `observed` is no longer a pure no-op; it produces small but real weight movement and a meaningful excess-over-oracle ranking
+- Repeated triplets keep the big structural conclusion the same:
+  - `uniform` is still a surface-limited cold-start scenario
+  - `observed` is a valid stability regime with nontrivial weight movement
 - Current conclusion:
-  - the family benchmark is now doing useful cross-family work
-  - the current uniform-to-demographics post-reweight contract is not portable across families
-  - observed-start stability and uniform-start recoverability should be treated as separate benchmark questions
-  - `forest_share` is currently best on observed-start excess-over-oracle for dividends
-  - the uniform-start scenario is still useful mainly as a surface-adequacy diagnostic
+  - `forest_share` still wins record realism
+  - but `qrf` now has the better median observed-start excess-over-oracle
+  - uniform-start remains inadmissible for promotion because the oracle is still bad
 
 ## Decision rule
 
-Use this benchmark as a cross-family screening signal only. No method should be
-treated as a generally better family imputer unless it performs credibly on
-both the CPS-backed Social Security family and the PUF-backed dividend family,
-and unless its ranking is stable across both observed-start and uniform-start
-post-reweight views.
+Use this benchmark inside the portfolio layer, not as a standalone promotion
+rule. Repeated splits made the dividend result less one-sided than the earlier
+single draw.

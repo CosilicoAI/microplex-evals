@@ -2,7 +2,7 @@
   "benchmark_id": "us-family-portfolio-2026-04",
   "question": "Which family-imputation methods are strong enough across families to shortlist for runtime under the benchmark-v2.1 contract?",
   "incumbent_method": "qrf",
-  "generated_at": "2026-04-04T17:52:24+00:00",
+  "generated_at": "2026-04-04T18:29:24+00:00",
   "source_benchmarks": [
     {
       "source_id": "social_security",
@@ -40,11 +40,11 @@
           "oracle_post_reweight_mean_component_total_relative_error": null,
           "mean_abs_relative_weight_change": null,
           "methods": {
-            "qrf": 0.023907014393987708,
-            "forest_share": 0.0838196459392973,
-            "grouped_share": 0.20114252969606852
+            "forest_share": 0.08236903085819731,
+            "qrf": 0.14004382436795149,
+            "grouped_share": 0.19609019674623457
           },
-          "winner": "qrf"
+          "winner": "forest_share"
         },
         {
           "family_id": "dividends",
@@ -54,9 +54,9 @@
           "oracle_post_reweight_mean_component_total_relative_error": null,
           "mean_abs_relative_weight_change": null,
           "methods": {
-            "forest_share": 0.023003817870358587,
-            "qrf": 0.06344176003517263,
-            "grouped_share": 0.06850583047593284
+            "forest_share": 0.03155066184646131,
+            "qrf": 0.03917828905046647,
+            "grouped_share": 0.06429542841415155
           },
           "winner": "forest_share"
         },
@@ -68,9 +68,9 @@
           "oracle_post_reweight_mean_component_total_relative_error": null,
           "mean_abs_relative_weight_change": null,
           "methods": {
-            "forest_share": 0.0010232236871273081,
-            "qrf": 0.07529805212510737,
-            "grouped_share": 0.5429427478184168
+            "forest_share": 0.01021774688292008,
+            "qrf": 0.07119170847223964,
+            "grouped_share": 0.5410868168166059
           },
           "winner": "forest_share"
         }
@@ -79,27 +79,27 @@
         {
           "method": "forest_share",
           "family_scores": {
-            "social_security": 0.0838196459392973,
-            "dividends": 0.023003817870358587,
-            "interest": 0.0010232236871273081
+            "social_security": 0.08236903085819731,
+            "dividends": 0.03155066184646131,
+            "interest": 0.01021774688292008
           },
-          "median_score": 0.023003817870358587,
-          "worst_score": 0.0838196459392973,
-          "win_count": 2,
+          "median_score": 0.03155066184646131,
+          "worst_score": 0.08236903085819731,
+          "win_count": 3,
           "families_count": 3,
-          "better_than_incumbent_count": 2,
-          "worse_than_incumbent_count": 1
+          "better_than_incumbent_count": 3,
+          "worse_than_incumbent_count": 0
         },
         {
           "method": "qrf",
           "family_scores": {
-            "social_security": 0.023907014393987708,
-            "dividends": 0.06344176003517263,
-            "interest": 0.07529805212510737
+            "social_security": 0.14004382436795149,
+            "dividends": 0.03917828905046647,
+            "interest": 0.07119170847223964
           },
-          "median_score": 0.06344176003517263,
-          "worst_score": 0.07529805212510737,
-          "win_count": 1,
+          "median_score": 0.07119170847223964,
+          "worst_score": 0.14004382436795149,
+          "win_count": 0,
           "families_count": 3,
           "better_than_incumbent_count": 0,
           "worse_than_incumbent_count": 0
@@ -107,12 +107,12 @@
         {
           "method": "grouped_share",
           "family_scores": {
-            "social_security": 0.20114252969606852,
-            "dividends": 0.06850583047593284,
-            "interest": 0.5429427478184168
+            "social_security": 0.19609019674623457,
+            "dividends": 0.06429542841415155,
+            "interest": 0.5410868168166059
           },
-          "median_score": 0.20114252969606852,
-          "worst_score": 0.5429427478184168,
+          "median_score": 0.19609019674623457,
+          "worst_score": 0.5410868168166059,
           "win_count": 0,
           "families_count": 3,
           "better_than_incumbent_count": 0,
@@ -136,40 +136,40 @@
           "reweight_mode": "observed",
           "admissible": true,
           "admissibility_reason": "admissible",
-          "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
-          "mean_abs_relative_weight_change": 0.0652433137200642,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.12490239725765903,
+          "mean_abs_relative_weight_change": 0.06385795185466461,
           "methods": {
-            "qrf": 0.010370674992711479,
-            "forest_share": 0.031012468462359385,
-            "grouped_share": 0.06188066767366777
+            "forest_share": -0.025812871502597857,
+            "grouped_share": 0.01746218785417674,
+            "qrf": 0.02780122308586927
           },
-          "winner": "qrf"
+          "winner": "forest_share"
         },
         {
           "family_id": "dividends",
           "reweight_mode": "observed",
           "admissible": true,
           "admissibility_reason": "admissible",
-          "oracle_post_reweight_mean_component_total_relative_error": 0.04091143512379185,
-          "mean_abs_relative_weight_change": 0.04312919321445243,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.029298108794498914,
+          "mean_abs_relative_weight_change": 0.03279512716386964,
           "methods": {
-            "forest_share": 0.013008354797262589,
-            "qrf": 0.034815780103089264,
-            "grouped_share": 0.03996288846845395
+            "qrf": 0.0059368149719195296,
+            "forest_share": 0.012824311457731514,
+            "grouped_share": 0.035352051566888774
           },
-          "winner": "forest_share"
+          "winner": "qrf"
         },
         {
           "family_id": "interest",
           "reweight_mode": "observed",
           "admissible": true,
           "admissibility_reason": "admissible",
-          "oracle_post_reweight_mean_component_total_relative_error": 0.056600778612167425,
-          "mean_abs_relative_weight_change": 0.0251878325303836,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.04815061725445349,
+          "mean_abs_relative_weight_change": 0.02372435601242143,
           "methods": {
-            "forest_share": -0.00031876587920935673,
-            "qrf": 0.02437416833747274,
-            "grouped_share": 0.4540649737761152
+            "forest_share": 0.0006033490771324597,
+            "qrf": 0.023020443302043902,
+            "grouped_share": 0.48551090629609106
           },
           "winner": "forest_share"
         }
@@ -178,12 +178,12 @@
         {
           "method": "forest_share",
           "family_scores": {
-            "social_security": 0.031012468462359385,
-            "dividends": 0.013008354797262589,
-            "interest": -0.00031876587920935673
+            "social_security": -0.025812871502597857,
+            "dividends": 0.012824311457731514,
+            "interest": 0.0006033490771324597
           },
-          "median_score": 0.013008354797262589,
-          "worst_score": 0.031012468462359385,
+          "median_score": 0.0006033490771324597,
+          "worst_score": 0.012824311457731514,
           "win_count": 2,
           "families_count": 3,
           "better_than_incumbent_count": 2,
@@ -192,12 +192,12 @@
         {
           "method": "qrf",
           "family_scores": {
-            "social_security": 0.010370674992711479,
-            "dividends": 0.034815780103089264,
-            "interest": 0.02437416833747274
+            "social_security": 0.02780122308586927,
+            "dividends": 0.0059368149719195296,
+            "interest": 0.023020443302043902
           },
-          "median_score": 0.02437416833747274,
-          "worst_score": 0.034815780103089264,
+          "median_score": 0.023020443302043902,
+          "worst_score": 0.02780122308586927,
           "win_count": 1,
           "families_count": 3,
           "better_than_incumbent_count": 0,
@@ -206,16 +206,16 @@
         {
           "method": "grouped_share",
           "family_scores": {
-            "social_security": 0.06188066767366777,
-            "dividends": 0.03996288846845395,
-            "interest": 0.4540649737761152
+            "social_security": 0.01746218785417674,
+            "dividends": 0.035352051566888774,
+            "interest": 0.48551090629609106
           },
-          "median_score": 0.06188066767366777,
-          "worst_score": 0.4540649737761152,
+          "median_score": 0.035352051566888774,
+          "worst_score": 0.48551090629609106,
           "win_count": 0,
           "families_count": 3,
-          "better_than_incumbent_count": 0,
-          "worse_than_incumbent_count": 3
+          "better_than_incumbent_count": 1,
+          "worse_than_incumbent_count": 2
         }
       ]
     },
@@ -233,12 +233,12 @@
           "reweight_mode": "uniform",
           "admissible": true,
           "admissibility_reason": "admissible",
-          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
-          "mean_abs_relative_weight_change": 2332.4770762886596,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.11298862070157321,
+          "mean_abs_relative_weight_change": 2338.0986762886596,
           "methods": {
-            "forest_share": -0.020615141949793164,
-            "qrf": -0.017738011774013154,
-            "grouped_share": 0.0002621975472809762
+            "forest_share": -0.02194753295042421,
+            "qrf": -0.015924617343737832,
+            "grouped_share": 0.0326456087478865
           },
           "winner": "forest_share"
         },
@@ -247,26 +247,26 @@
           "reweight_mode": "uniform",
           "admissible": false,
           "admissibility_reason": "oracle post error above threshold",
-          "oracle_post_reweight_mean_component_total_relative_error": 9.981438385803905,
-          "mean_abs_relative_weight_change": 253.5477007809768,
+          "oracle_post_reweight_mean_component_total_relative_error": 9.803153151368347,
+          "mean_abs_relative_weight_change": 254.89351089870615,
           "methods": {
-            "forest_share": 0.15790835823234772,
-            "qrf": 0.1798412371950553,
-            "grouped_share": 1.1915433424160993
+            "qrf": 0.06792519096649863,
+            "forest_share": 0.0905803313832958,
+            "grouped_share": 1.0215194879529816
           },
-          "winner": "forest_share"
+          "winner": "qrf"
         },
         {
           "family_id": "interest",
           "reweight_mode": "uniform",
           "admissible": false,
           "admissibility_reason": "oracle post error above threshold",
-          "oracle_post_reweight_mean_component_total_relative_error": 11.227659821646178,
-          "mean_abs_relative_weight_change": 324.2935459926712,
+          "oracle_post_reweight_mean_component_total_relative_error": 11.630133151928936,
+          "mean_abs_relative_weight_change": 320.2357908954242,
           "methods": {
-            "grouped_share": -1.5145115492062877,
-            "qrf": -0.022838751664580492,
-            "forest_share": 0.3264115665126477
+            "grouped_share": -1.5702150345622996,
+            "qrf": -0.07605749141837936,
+            "forest_share": 0.176909148167387
           },
           "winner": "grouped_share"
         }
@@ -275,10 +275,10 @@
         {
           "method": "forest_share",
           "family_scores": {
-            "social_security": -0.020615141949793164
+            "social_security": -0.02194753295042421
           },
-          "median_score": -0.020615141949793164,
-          "worst_score": -0.020615141949793164,
+          "median_score": -0.02194753295042421,
+          "worst_score": -0.02194753295042421,
           "win_count": 1,
           "families_count": 1,
           "better_than_incumbent_count": 1,
@@ -287,10 +287,10 @@
         {
           "method": "qrf",
           "family_scores": {
-            "social_security": -0.017738011774013154
+            "social_security": -0.015924617343737832
           },
-          "median_score": -0.017738011774013154,
-          "worst_score": -0.017738011774013154,
+          "median_score": -0.015924617343737832,
+          "worst_score": -0.015924617343737832,
           "win_count": 0,
           "families_count": 1,
           "better_than_incumbent_count": 0,
@@ -299,10 +299,10 @@
         {
           "method": "grouped_share",
           "family_scores": {
-            "social_security": 0.0002621975472809762
+            "social_security": 0.0326456087478865
           },
-          "median_score": 0.0002621975472809762,
-          "worst_score": 0.0002621975472809762,
+          "median_score": 0.0326456087478865,
+          "worst_score": 0.0326456087478865,
           "win_count": 0,
           "families_count": 1,
           "better_than_incumbent_count": 0,

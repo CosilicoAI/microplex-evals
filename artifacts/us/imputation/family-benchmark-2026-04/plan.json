@@ -6,9 +6,16 @@
   "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-2026-04",
   "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-benchmark-2026-04.md",
   "train_frac": 0.8,
+  "target_frac": 0.1,
+  "repeat_count": 10,
+  "repeat_seed_step": 1,
   "seed": 42,
   "default_families": [
     "social_security"
+  ],
+  "reweight_initial_weight_modes": [
+    "uniform",
+    "observed"
   ],
   "families": [
     {
@@ -45,12 +52,12 @@
   "assumptions": [
     "Family-imputation benchmarks should separate record realism from post-reweight aggregate fidelity.",
     "The initial benchmark can focus on CPS-backed Social Security component labels while the scaffold stays generic for other decomposable families.",
-    "Post-reweight comparisons should start from uniform weights so the reweight stage is informative."
+    "The Social Security benchmark should report both observed-start downstream stability and uniform-start recoverability because they answer different questions."
   ],
   "open_questions": [
     "Which additional decomposable families can be added without inventing source signal that does not exist?",
     "Whether a support-gated forest-share model can close the support realism gap to QRF while preserving its aggregate advantage.",
     "When to move the generic family benchmark contract into microplex rather than keeping it eval-defined."
   ],
-  "generated_at": "2026-04-04T01:34:28+00:00"
+  "generated_at": "2026-04-04T18:07:57+00:00"
 }

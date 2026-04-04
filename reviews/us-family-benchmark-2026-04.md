@@ -20,6 +20,7 @@ The benchmark now separates three things:
 The current downstream pass uses:
 
 - split: `train / eval / target`
+- repeated triplets: `10`
 - reweight starts:
   - `uniform`
   - `observed`
@@ -46,43 +47,44 @@ Artifacts:
 For `social_security`:
 
 - Uniform start:
-  - pre-reweight realism:
-    - `qrf`: `0.0239`
-    - `forest_share`: `0.0838`
-    - `grouped_share`: `0.2011`
+  - pre-reweight realism median:
+    - `forest_share`: `0.0824`
+    - `qrf`: `0.1400`
+    - `grouped_share`: `0.1961`
   - oracle:
-    - pre-target: `0.9995`
-    - post-target: `0.0987`
-    - lift: `-0.9008`
+    - pre-target: `0.9996`
+    - post-target: `0.1130`
+    - lift: `-0.8866`
   - excess-over-oracle:
-    - `forest_share`: `-0.0206`
-    - `qrf`: `-0.0177`
-    - `grouped_share`: `0.0003`
+    - `forest_share`: `-0.0219`
+    - `qrf`: `-0.0159`
+    - `grouped_share`: `0.0326`
 - Observed start:
-  - pre-reweight realism:
-    - `qrf`: `0.0239`
-    - `forest_share`: `0.0838`
-    - `grouped_share`: `0.2011`
+  - pre-reweight realism median:
+    - `forest_share`: `0.0824`
+    - `qrf`: `0.1400`
+    - `grouped_share`: `0.1961`
   - oracle:
-    - pre-target: `0.0343`
-    - post-target: `0.0598`
-    - lift: `0.0255`
+    - pre-target: `0.1273`
+    - post-target: `0.1249`
+    - lift: `0.0001`
   - excess-over-oracle:
-    - `qrf`: `0.0104`
-    - `forest_share`: `0.0310`
-    - `grouped_share`: `0.0619`
+    - `forest_share`: `-0.0258`
+    - `grouped_share`: `0.0175`
+    - `qrf`: `0.0278`
 
 ## Read
 
 - The eval-repo scaffold is working.
-- The revised contract is more informative than the original one:
-  - `uniform` is a true recoverability test
-  - `observed` is a stability test with nontrivial but much smaller weight movement
+- Repeated triplets changed the single-split story materially:
+  - `forest_share` now wins pre-reweight realism by median
+  - `forest_share` also wins excess-over-oracle by median under both starts
 - On the current Social Security family:
-  - `qrf` is best on pre-reweight realism
-  - `forest_share` is best on uniform-start excess-over-oracle
-  - `qrf` is best on observed-start excess-over-oracle
+  - `uniform` is still a recoverability test
+  - `observed` is still a stability test with much smaller weight movement
+  - but `qrf` no longer dominates once split variance is included
 
 ## Next step
 
-Compare the same benchmark-v2.1 contract across at least two more families before promoting any method on the basis of Social Security alone.
+Use this repeated-split Social Security artifact only as one family in the broader
+portfolio. Do not promote a method on Social Security alone.

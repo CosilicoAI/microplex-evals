@@ -81,6 +81,8 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 "[benchmark]",
                 "train_frac = 0.75",
                 "target_frac = 0.1",
+                "repeat_count = 3",
+                "repeat_seed_step = 2",
                 "seed = 7",
                 "qrf_n_estimators = 20",
                 "forest_n_estimators = 40",
@@ -110,10 +112,14 @@ def test_load_config_and_plan(tmp_path: Path):
     config = load_config(config_path)
     assert config.benchmark_id == "toy-family-benchmark"
     assert config.target_frac == 0.1
+    assert config.repeat_count == 3
+    assert config.repeat_seed_step == 2
     assert config.reweight_initial_weight_modes == ("uniform", "observed")
     plan = build_plan(config, frame_loader=lambda _config: _toy_family_frame())
     assert plan["default_families"] == ["social_security"]
     assert plan["target_frac"] == 0.1
+    assert plan["repeat_count"] == 3
+    assert plan["repeat_seed_step"] == 2
     assert plan["reweight_initial_weight_modes"] == ["uniform", "observed"]
     assert plan["families"][0]["positive_rows"] == len(_toy_family_frame())
 
@@ -131,6 +137,8 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "forest_share" in family_result["methods"]
     assert "qrf" in family_result["methods"]
     assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
+    assert family_result["reweight_mode_results"]["uniform"]["repeat_count"] == 3
+    assert family_result["reweight_mode_results"]["uniform"]["split_seeds"] == [7, 9, 11]
     assert (
         family_result["reweight_mode_results"]["uniform"][
             "oracle_pre_target_mean_component_total_relative_error"
@@ -153,6 +161,7 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     summary_text = summary_path.read_text()
     assert "#### uniform" in summary_text
     assert "#### observed" in summary_text
+    assert "Repeated triplets: 3 (split seeds: 7, 9, 11)" in summary_text
     assert "Pre-reweight mean component total relative error ranking" in summary_text
     assert "Pre-target mean component total relative error ranking" in summary_text
     assert "Post-reweight mean component total relative error ranking" in summary_text

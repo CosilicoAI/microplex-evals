@@ -61,6 +61,8 @@ class FamilyBenchmarkConfig:
     families: dict[str, FamilyBenchmarkFamilyConfig]
     train_frac: float
     target_frac: float
+    repeat_count: int
+    repeat_seed_step: int
     seed: int
     qrf_n_estimators: int
     forest_n_estimators: int
@@ -170,6 +172,8 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConf
         families=families,
         train_frac=float(benchmark_payload.get("train_frac", 0.8)),
         target_frac=float(benchmark_payload.get("target_frac", 0.1)),
+        repeat_count=int(benchmark_payload.get("repeat_count", 1)),
+        repeat_seed_step=int(benchmark_payload.get("repeat_seed_step", 1)),
         seed=int(benchmark_payload.get("seed", 42)),
         qrf_n_estimators=int(benchmark_payload.get("qrf_n_estimators", 100)),
         forest_n_estimators=int(benchmark_payload.get("forest_n_estimators", 200)),
@@ -245,6 +249,8 @@ def build_plan(
         "review_doc": str(config.review_doc),
         "train_frac": config.train_frac,
         "target_frac": config.target_frac,
+        "repeat_count": config.repeat_count,
+        "repeat_seed_step": config.repeat_seed_step,
         "seed": config.seed,
         "default_families": list(config.default_families),
         "reweight_initial_weight_modes": list(config.reweight_initial_weight_modes),
@@ -271,6 +277,8 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
         f"- Year: {config.source_year}",
         f"- Train fraction: {config.train_frac}",
         f"- Target fraction: {config.target_frac}",
+        f"- Repeat count: {config.repeat_count}",
+        f"- Repeat seed step: {config.repeat_seed_step}",
         f"- Seed: {config.seed}",
         f"- Reweight starts: {', '.join(plan['reweight_initial_weight_modes'])}",
         "",
@@ -317,10 +325,70 @@ def _family_spec(
     )
 
 
+def _repeat_metric_win_counts(
+    repeat_summaries: list[dict[str, Any]],
+    *,
+    metric_key: str,
+) -> dict[str, int]:
+    wins: dict[str, int] = {}
+    for repeat_summary in repeat_summaries:
+        scored = [
+            (method_name, metrics.get(metric_key))
+            for method_name, metrics in repeat_summary.get("methods", {}).items()
+            if metrics.get(metric_key) is not None
+        ]
+        if not scored:
+            continue
+        best_score = min(score for _, score in scored)
+        for method_name, score in scored:
+            if abs(score - best_score) <= 1e-12:
+                wins[method_name] = wins.get(method_name, 0) + 1
+    return wins
+
+
+def _augment_ranking_with_repeat_stats(
+    ranking: list[dict[str, Any]],
+    *,
+    methods: dict[str, Any],
+    metric_key: str,
+    repeat_summaries: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    win_counts = _repeat_metric_win_counts(repeat_summaries, metric_key=metric_key)
+    result = []
+    for item in ranking:
+        method_name = item["method"]
+        repeat_metric_summary = (
+            methods.get(method_name, {})
+            .get("repeat_metric_summary", {})
+            .get(metric_key)
+        )
+        result.append(
+            {
+                **item,
+                "worst": None
+                if repeat_metric_summary is None
+                else repeat_metric_summary.get("worst"),
+                "repeat_win_count": int(win_counts.get(method_name, 0)),
+            }
+        )
+    return result
+
+
+def _split_seed_summary(split_seeds: list[int]) -> str:
+    if not split_seeds:
+        return "none"
+    if len(split_seeds) <= 3:
+        return ", ".join(str(seed) for seed in split_seeds)
+    return f"{split_seeds[0]}..{split_seeds[-1]}"
+
+
 def _benchmark_summary(
     result: FamilyImputationBenchmarkResult,
 ) -> dict[str, Any]:
     summary = result.to_dict()
+    summary["repeat_count"] = result.repeat_count
+    summary["split_seeds"] = list(result.split_seeds)
+    repeat_summaries = list(summary.get("repeat_summaries", []))
     pre_reweight_ranking = sorted(
         (
             (method_name, method_payload.get("mean_component_total_relative_error"))
@@ -332,6 +400,12 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in pre_reweight_ranking
     ]
+    summary["pre_reweight_total_error_ranking"] = _augment_ranking_with_repeat_stats(
+        summary["pre_reweight_total_error_ranking"],
+        methods=summary["methods"],
+        metric_key="mean_component_total_relative_error",
+        repeat_summaries=repeat_summaries,
+    )
     pre_target_ranking = sorted(
         (
             (
@@ -346,6 +420,12 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in pre_target_ranking
     ]
+    summary["pre_target_total_error_ranking"] = _augment_ranking_with_repeat_stats(
+        summary["pre_target_total_error_ranking"],
+        methods=summary["methods"],
+        metric_key="pre_target_mean_component_total_relative_error",
+        repeat_summaries=repeat_summaries,
+    )
     post_reweight_ranking = sorted(
         (
             (method_name, method_payload.get("post_reweight_mean_component_total_relative_error"))
@@ -357,6 +437,12 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in post_reweight_ranking
     ]
+    summary["post_reweight_total_error_ranking"] = _augment_ranking_with_repeat_stats(
+        summary["post_reweight_total_error_ranking"],
+        methods=summary["methods"],
+        metric_key="post_reweight_mean_component_total_relative_error",
+        repeat_summaries=repeat_summaries,
+    )
     lift_ranking = sorted(
         (
             (
@@ -371,6 +457,12 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_error_lift": score}
         for method, score in lift_ranking
     ]
+    summary["post_reweight_total_error_lift_ranking"] = _augment_ranking_with_repeat_stats(
+        summary["post_reweight_total_error_lift_ranking"],
+        methods=summary["methods"],
+        metric_key="post_reweight_mean_component_total_error_lift",
+        repeat_summaries=repeat_summaries,
+    )
     excess_over_oracle_ranking = sorted(
         (
             (
@@ -387,6 +479,12 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_error_excess_over_oracle": score}
         for method, score in excess_over_oracle_ranking
     ]
+    summary["post_reweight_excess_over_oracle_ranking"] = _augment_ranking_with_repeat_stats(
+        summary["post_reweight_excess_over_oracle_ranking"],
+        methods=summary["methods"],
+        metric_key="post_reweight_mean_component_total_error_excess_over_oracle",
+        repeat_summaries=repeat_summaries,
+    )
     oracle_pre_scores = [
         method_payload.get("oracle_pre_target_mean_component_total_relative_error")
         for method_payload in summary["methods"].values()
@@ -456,6 +554,13 @@ def write_benchmark_artifacts(
         for reweight_mode, mode_payload in mode_payloads.items():
             lines.append(f"#### {reweight_mode}")
             lines.append("")
+            repeat_count = int(mode_payload.get("repeat_count", 1))
+            split_seeds = mode_payload.get("split_seeds", [])
+            if repeat_count > 1:
+                lines.append(
+                    f"Repeated triplets: {repeat_count} (split seeds: {_split_seed_summary(split_seeds)})"
+                )
+                lines.append("")
             methods = mode_payload.get("methods", {})
             pre_ranking = mode_payload.get("pre_reweight_total_error_ranking")
             if pre_ranking is None:
@@ -479,18 +584,30 @@ def write_benchmark_artifacts(
                 lines.append("Pre-reweight mean component total relative error ranking:")
                 lines.append("")
                 for item in pre_ranking:
-                    lines.append(
-                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
-                    )
+                    score = item["mean_component_total_relative_error"]
+                    worst = item.get("worst")
+                    repeat_win_count = item.get("repeat_win_count")
+                    if repeat_count > 1 and worst is not None:
+                        lines.append(
+                            f"- {item['method']}: median={score:.6f}, worst={worst:.6f}, wins={repeat_win_count}/{repeat_count}"
+                        )
+                    else:
+                        lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
             pre_target_ranking = mode_payload.get("pre_target_total_error_ranking")
             if pre_target_ranking:
                 lines.append("Pre-target mean component total relative error ranking:")
                 lines.append("")
                 for item in pre_target_ranking:
-                    lines.append(
-                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
-                    )
+                    score = item["mean_component_total_relative_error"]
+                    worst = item.get("worst")
+                    repeat_win_count = item.get("repeat_win_count")
+                    if repeat_count > 1 and worst is not None:
+                        lines.append(
+                            f"- {item['method']}: median={score:.6f}, worst={worst:.6f}, wins={repeat_win_count}/{repeat_count}"
+                        )
+                    else:
+                        lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
             ranking = mode_payload.get("post_reweight_total_error_ranking")
             if ranking is None:
@@ -514,9 +631,15 @@ def write_benchmark_artifacts(
                 lines.append("Post-reweight mean component total relative error ranking:")
                 lines.append("")
                 for item in ranking:
-                    lines.append(
-                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
-                    )
+                    score = item["mean_component_total_relative_error"]
+                    worst = item.get("worst")
+                    repeat_win_count = item.get("repeat_win_count")
+                    if repeat_count > 1 and worst is not None:
+                        lines.append(
+                            f"- {item['method']}: median={score:.6f}, worst={worst:.6f}, wins={repeat_win_count}/{repeat_count}"
+                        )
+                    else:
+                        lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
             oracle_pre_score = mode_payload.get(
                 "oracle_pre_target_mean_component_total_relative_error"
@@ -563,7 +686,14 @@ def write_benchmark_artifacts(
                 lines.append("")
                 for item in lift_ranking:
                     score = item["mean_component_total_error_lift"]
-                    lines.append(f"- {item['method']}: {score:.6f}")
+                    worst = item.get("worst")
+                    repeat_win_count = item.get("repeat_win_count")
+                    if repeat_count > 1 and worst is not None:
+                        lines.append(
+                            f"- {item['method']}: median={score:.6f}, worst={worst:.6f}, wins={repeat_win_count}/{repeat_count}"
+                        )
+                    else:
+                        lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
             excess_ranking = mode_payload.get(
                 "post_reweight_excess_over_oracle_ranking"
@@ -573,7 +703,14 @@ def write_benchmark_artifacts(
                 lines.append("")
                 for item in excess_ranking:
                     score = item["mean_component_total_error_excess_over_oracle"]
-                    lines.append(f"- {item['method']}: {score:.6f}")
+                    worst = item.get("worst")
+                    repeat_win_count = item.get("repeat_win_count")
+                    if repeat_count > 1 and worst is not None:
+                        lines.append(
+                            f"- {item['method']}: median={score:.6f}, worst={worst:.6f}, wins={repeat_win_count}/{repeat_count}"
+                        )
+                    else:
+                        lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
     summary_path.write_text("\n".join(lines).rstrip() + "\n")
     return results_path, summary_path
@@ -603,6 +740,8 @@ def run_benchmark(
                 train_frac=config.train_frac,
                 target_frac=config.target_frac,
                 random_seed=config.seed,
+                repeat_count=config.repeat_count,
+                repeat_seed_step=config.repeat_seed_step,
             )
             mode_payload = _benchmark_summary(result)
             mode_payload["reweight_initial_weight_mode"] = reweight_mode

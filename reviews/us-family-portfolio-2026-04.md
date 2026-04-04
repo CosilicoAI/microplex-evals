@@ -33,6 +33,11 @@ Rules:
   - oracle post-target error `<= 1.0`
   - mean abs relative weight change `>= 0.01`
 
+Current source artifacts come from repeated family benchmarks with:
+
+- `10` split seeds each
+- median family metrics at the portfolio boundary
+
 ## Artifacts
 
 - `/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-portfolio-2026-04/plan.json`
@@ -54,12 +59,12 @@ Shortlists:
 Cross-family winners by axis:
 
 - Record realism:
-  - `social_security`: `qrf`
+  - `social_security`: `forest_share`
   - `dividends`: `forest_share`
   - `interest`: `forest_share`
 - Observed-start excess-over-oracle:
-  - `social_security`: `qrf`
-  - `dividends`: `forest_share`
+  - `social_security`: `forest_share`
+  - `dividends`: `qrf`
   - `interest`: `forest_share`
 - Uniform-start excess-over-oracle:
   - admissible only for `social_security`
@@ -69,21 +74,21 @@ Cross-family winners by axis:
 Portfolio median-score rankings:
 
 - Record realism:
-  - `forest_share`: median `0.0230`, worst `0.0838`
-  - `qrf`: median `0.0634`, worst `0.0753`
-  - `grouped_share`: median `0.2011`, worst `0.5429`
+  - `forest_share`: median `0.0316`, worst `0.0824`
+  - `qrf`: median `0.0712`, worst `0.1400`
+  - `grouped_share`: median `0.1961`, worst `0.5411`
 - Observed-start excess-over-oracle:
-  - `forest_share`: median `0.0130`, worst `0.0310`
-  - `qrf`: median `0.0244`, worst `0.0348`
-  - `grouped_share`: median `0.0619`, worst `0.4541`
+  - `forest_share`: median `0.0006`, worst `0.0128`
+  - `qrf`: median `0.0230`, worst `0.0278`
+  - `grouped_share`: median `0.0354`, worst `0.4855`
 
 ## Read
 
 - This is the first benchmark artifact that makes the promotion rule explicit
   instead of leaving it as a manual read across three summaries.
-- Under the current one-split evidence:
+- Under repeated-split evidence:
   - `forest_share` clears the record-realism screen against `qrf`
-  - `forest_share` also clears the observed-start downstream screen against
+  - `forest_share` still clears the observed-start downstream screen against
     `qrf`
   - uniform-start is still not promotion-usable because only one family is
     admissible
@@ -95,6 +100,9 @@ Portfolio median-score rankings:
 
 ## Next step
 
-Use the current portfolio artifact as the decision layer, then upgrade the
-underlying family benchmarks from single splits to repeated `train / eval /
-target` triplets before making any binding runtime change.
+Use the current portfolio artifact as the decision layer. The next upgrade
+should be either:
+
+- a support-realism gate inside the family benchmark contract, or
+- a new challenger method evaluated against the same repeated-split portfolio
+  rule.
