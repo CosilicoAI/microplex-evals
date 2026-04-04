@@ -25,6 +25,8 @@ PUF-backed dividend split.
 - Reweight starts:
   - `uniform`
   - `observed`
+- Split:
+  - `train / eval / target`
 
 ## Why this benchmark
 
@@ -57,32 +59,50 @@ uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_famil
   - `212,848`
 - Uniform start:
   - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0203`
-    - `qrf`: `0.0496`
-    - `grouped_share`: `0.5244`
+    - `forest_share`: `0.0010`
+    - `qrf`: `0.0753`
+    - `grouped_share`: `0.5429`
+  - oracle:
+    - pre-target: `0.9058`
+    - post-target: `11.2277`
+    - lift: `10.3219`
   - post-reweight mean component total relative error:
-    - `grouped_share`: `10.6355`
-    - `qrf`: `12.6071`
-    - `forest_share`: `12.8645`
+    - `grouped_share`: `9.7131`
+    - `qrf`: `11.2048`
+    - `forest_share`: `11.5541`
+  - excess-over-oracle:
+    - `grouped_share`: `-1.5145`
+    - `qrf`: `-0.0228`
+    - `forest_share`: `0.3264`
 - Observed start:
   - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0203`
-    - `qrf`: `0.0496`
-    - `grouped_share`: `0.5244`
+    - `forest_share`: `0.0010`
+    - `qrf`: `0.0753`
+    - `grouped_share`: `0.5429`
+  - oracle:
+    - pre-target: `0.0615`
+    - post-target: `0.0566`
+    - lift: `-0.0049`
   - post-reweight mean component total relative error:
-    - identical to pre-reweight for all methods
+    - `forest_share`: `0.0563`
+    - `qrf`: `0.0810`
+    - `grouped_share`: `0.5107`
+  - excess-over-oracle:
+    - `forest_share`: `-0.0003`
+    - `qrf`: `0.0244`
+    - `grouped_share`: `0.4541`
 
 ## Read
 
 - The third family reinforces the same contract split we already saw on
   dividends.
 - On a structurally simple, source-backed PUF interest family:
-  - `observed` start is stable and effectively a no-op on the configured
-    demographic reweight surface
-  - `uniform` start catastrophically distorts the family for all methods
-- The interest result is even stronger than dividends because:
-  - the pre-reweight ranking is very sharp
-  - the post-uniform reweight ranking both explodes and partially reverses
+  - `uniform` remains a severely surface-limited cold-start scenario
+  - `observed` is a meaningful stability test rather than a trivial no-op
+- The interest result is especially useful because:
+  - `forest_share` is clearly best on pre-reweight realism
+  - `forest_share` is essentially at oracle on observed-start excess-over-oracle
+  - the uniform-start scenario still shows the surface dominating the result
 - Current conclusion:
   - the current family benchmark is now clearly measuring three different
     things:
@@ -90,5 +110,4 @@ uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_famil
     - observed-start downstream stability
     - uniform-start recoverability
   - those should not be collapsed into one headline method score
-  - this is now a credible point for a conceptual contract review before more
-    family-specific benchmark proliferation
+  - this family reinforces the need to rank methods by excess-over-oracle, not by raw post-reweight error alone

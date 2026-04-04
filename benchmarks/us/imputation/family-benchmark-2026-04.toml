@@ -7,7 +7,7 @@ default_families = ["social_security"]
 assumptions = [
   "Family-imputation benchmarks should separate record realism from post-reweight aggregate fidelity.",
   "The initial benchmark can focus on CPS-backed Social Security component labels while the scaffold stays generic for other decomposable families.",
-  "Post-reweight comparisons should start from uniform weights so the reweight stage is informative.",
+  "The Social Security benchmark should report both observed-start downstream stability and uniform-start recoverability because they answer different questions.",
 ]
 
 open_questions = [
@@ -22,12 +22,14 @@ year = 2023
 
 [benchmark]
 train_frac = 0.8
+target_frac = 0.1
 seed = 42
 qrf_n_estimators = 100
 forest_n_estimators = 200
 forest_min_samples_leaf = 5
 reweight_method = "ipf"
 reweight_initial_weight_mode = "uniform"
+reweight_initial_weight_modes = ["uniform", "observed"]
 
 [families.social_security]
 description = "Source-backed four-way Social Security split using CPS reason-code labels."

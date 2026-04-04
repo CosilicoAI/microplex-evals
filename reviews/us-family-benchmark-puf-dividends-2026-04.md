@@ -25,6 +25,8 @@ config.
 - Reweight starts:
   - `uniform`
   - `observed`
+- Split:
+  - `train / eval / target`
 
 ## Why this benchmark
 
@@ -55,42 +57,52 @@ uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_famil
   - `171,572`
 - Uniform start:
   - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0276`
-    - `qrf`: `0.0431`
-    - `grouped_share`: `0.0672`
+    - `forest_share`: `0.0230`
+    - `qrf`: `0.0634`
+    - `grouped_share`: `0.0685`
+  - oracle:
+    - pre-target: `0.8897`
+    - post-target: `9.9814`
+    - lift: `9.0917`
   - post-reweight mean component total relative error:
-    - `forest_share`: `10.3310`
-    - `qrf`: `10.5327`
-    - `grouped_share`: `11.4146`
+    - `forest_share`: `10.1393`
+    - `qrf`: `10.1613`
+    - `grouped_share`: `11.1730`
+  - excess-over-oracle:
+    - `forest_share`: `0.1579`
+    - `qrf`: `0.1798`
+    - `grouped_share`: `1.1915`
 - Observed start:
   - pre-reweight mean component total relative error:
-    - `forest_share`: `0.0276`
-    - `qrf`: `0.0431`
-    - `grouped_share`: `0.0672`
+    - `forest_share`: `0.0230`
+    - `qrf`: `0.0634`
+    - `grouped_share`: `0.0685`
+  - oracle:
+    - pre-target: `0.0092`
+    - post-target: `0.0409`
+    - lift: `0.0317`
   - post-reweight mean component total relative error:
-    - identical to pre-reweight for all methods
-  - IPF converged in `1` iteration from observed weights, so the configured
-    reweight surface was effectively already satisfied
+    - `forest_share`: `0.0539`
+    - `qrf`: `0.0757`
+    - `grouped_share`: `0.0809`
+  - excess-over-oracle:
+    - `forest_share`: `0.0130`
+    - `qrf`: `0.0348`
+    - `grouped_share`: `0.0400`
 
 ## Read
 
 - This benchmark now answers both of the questions that had previously been
   split across two configs.
-- The uniform-start pass still shows the same blow-up:
-  - good pre-reweight fit
-  - catastrophic post-reweight fit
-- The observed-start pass shows that the family itself is well-behaved when the
-  downstream weights already satisfy the demographic reweight surface.
+- Under the revised same-target contract:
+  - `uniform` remains a surface-limited cold-start scenario
+  - `observed` is no longer a pure no-op; it produces small but real weight movement and a meaningful excess-over-oracle ranking
 - Current conclusion:
   - the family benchmark is now doing useful cross-family work
-  - the current uniform-to-demographics post-reweight contract is not portable
-    across families
-  - observed-start stability and uniform-start recoverability should be treated
-    as separate benchmark questions
-  - do not select a general family-imputation winner from Social Security alone
-    or from the dividend family under one reweight start alone
-  - the next benchmark revision should make the post-reweight surface more
-    family-appropriate instead of assuming one generic surface works everywhere
+  - the current uniform-to-demographics post-reweight contract is not portable across families
+  - observed-start stability and uniform-start recoverability should be treated as separate benchmark questions
+  - `forest_share` is currently best on observed-start excess-over-oracle for dividends
+  - the uniform-start scenario is still useful mainly as a surface-adequacy diagnostic
 
 ## Decision rule
 

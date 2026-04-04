@@ -476,3 +476,37 @@ Append-only notes for agents working in `microplex-evals`.
   - `record realism`, `observed-start downstream stability`, and
     `uniform-start recoverability` should be treated as distinct benchmark axes
     rather than one pooled headline score
+
+## 2026-04-04 family benchmark v2.1 reruns
+
+- Reran the three current family benchmarks under the revised same-target contract:
+  - `social_security`
+  - `dividends`
+  - `interest`
+- The benchmark now reports:
+  - pre-reweight realism on `eval`
+  - pre-target error
+  - post-target error
+  - oracle pre-target error
+  - oracle post-target error
+  - lift
+  - excess-over-oracle
+  - simple weight-movement statistics
+- High-level read across families:
+  - `uniform` remains a cold-start / surface-adequacy diagnostic more than a clean method selector on the PUF families
+  - `observed` is now a meaningful downstream stability regime on all three families
+  - current observed-start excess-over-oracle winners:
+    - `social_security`: `qrf`
+    - `dividends`: `forest_share`
+    - `interest`: `forest_share`
+  - current pre-reweight realism winners:
+    - `social_security`: `qrf`
+    - `dividends`: `forest_share`
+    - `interest`: `forest_share`
+- Current conclusion:
+  - the benchmark-v2.1 contract is informative enough to guide the next method discussion
+  - the next step should be a first cross-family readout on:
+    - record realism
+    - observed-start excess-over-oracle
+    - uniform-start excess-over-oracle
+  - before adding more families or more modeling variants

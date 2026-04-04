@@ -6,6 +6,10 @@
   "selected_families": [
     "social_security"
   ],
+  "reweight_initial_weight_modes": [
+    "uniform",
+    "observed"
+  ],
   "families": [
     {
       "spec": {
@@ -49,194 +53,1284 @@
         "reweight_initial_weight_mode": "uniform"
       },
       "row_count": 24238,
-      "train_row_count": 19418,
-      "test_row_count": 4820,
+      "train_row_count": 19390,
+      "eval_row_count": 2425,
+      "target_row_count": 2423,
       "methods": {
         "grouped_share": {
           "component_total_relative_error": {
-            "social_security_retirement": 0.0013025524667856492,
-            "social_security_disability": 0.1225207537443609,
-            "social_security_survivors": 0.1127350974893385,
-            "social_security_dependents": 0.5389408129983785
+            "social_security_retirement": 0.008269394270703053,
+            "social_security_disability": 0.1735136986899783,
+            "social_security_survivors": 0.02910930814673947,
+            "social_security_dependents": 0.5936777176768533
           },
           "component_support_relative_error": {
-            "social_security_retirement": 0.19173214157236357,
-            "social_security_disability": 7.522445922593634,
-            "social_security_survivors": 46.87537521205909,
-            "social_security_dependents": 73.3709326738673
+            "social_security_retirement": 0.1857300240028447,
+            "social_security_disability": 8.291133411663369,
+            "social_security_survivors": 44.835129214716034,
+            "social_security_dependents": 52.62218206054206
           },
           "component_group_sum_mare": {
-            "social_security_retirement": 0.2969197619729676,
-            "social_security_disability": 0.14204487989342984,
-            "social_security_survivors": 0.36781950805213537,
-            "social_security_dependents": 0.6891981451823419
+            "social_security_retirement": 0.38063107211565034,
+            "social_security_disability": 0.6812597842732586,
+            "social_security_survivors": 0.7085569964798499,
+            "social_security_dependents": 0.7092038702692695
           },
-          "mean_component_total_relative_error": 0.1938748041747159,
-          "mean_component_support_relative_error": 31.990121487523098,
-          "mean_component_group_sum_mare": 0.3739955737752187,
+          "mean_component_total_relative_error": 0.20114252969606852,
+          "mean_component_support_relative_error": 26.483543677731078,
+          "mean_component_group_sum_mare": 0.619912930784507,
+          "pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.999573709732438,
+            "social_security_disability": 0.9995464704304557,
+            "social_security_survivors": 0.9995458766091808,
+            "social_security_dependents": 0.9993690896213895
+          },
+          "pre_target_mean_component_total_relative_error": 0.9995087865983661,
           "post_reweight_component_total_relative_error": {
-            "social_security_retirement": 0.007639815058168869,
-            "social_security_disability": 0.10451689226178437,
-            "social_security_survivors": 0.09313620429900438,
-            "social_security_dependents": 0.5836841925091767
+            "social_security_retirement": 0.0014142817293166373,
+            "social_security_disability": 0.026708410594044454,
+            "social_security_survivors": 0.03278829674105746,
+            "social_security_dependents": 0.3349202818812382
           },
           "post_reweight_component_support_relative_error": {
-            "social_security_retirement": 0.19173214157236337,
-            "social_security_disability": 7.522445922593633,
-            "social_security_survivors": 46.875375212059076,
-            "social_security_dependents": 73.37093267386729
+            "social_security_retirement": 0.18996758624928387,
+            "social_security_disability": 7.443745972059015,
+            "social_security_survivors": 56.16349010452343,
+            "social_security_dependents": 80.75797340368663
           },
           "post_reweight_component_group_sum_mare": {
-            "social_security_retirement": 0.2973573928989256,
-            "social_security_disability": 0.2223176880911183,
-            "social_security_survivors": 0.37130681507920293,
-            "social_security_dependents": 0.8115780086191694
+            "social_security_retirement": 0.3331882275605769,
+            "social_security_disability": 0.3470617401396158,
+            "social_security_survivors": 0.6086892099472226,
+            "social_security_dependents": 2.8051646608275362
           },
-          "post_reweight_mean_component_total_relative_error": 0.1972442760320336,
-          "post_reweight_mean_component_support_relative_error": 31.99012148752309,
-          "post_reweight_mean_component_group_sum_mare": 0.42563997617210403,
+          "post_reweight_mean_component_total_relative_error": 0.09895781773641418,
+          "post_reweight_mean_component_support_relative_error": 36.13879426662959,
+          "post_reweight_mean_component_group_sum_mare": 1.023525959618738,
+          "post_reweight_total_error_lift": {
+            "social_security_retirement": -0.9981594280031213,
+            "social_security_disability": -0.9728380598364113,
+            "social_security_survivors": -0.9667575798681234,
+            "social_security_dependents": -0.6644488077401514
+          },
+          "post_reweight_mean_component_total_error_lift": -0.9005509688619517,
+          "oracle_pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.9995753580708296,
+            "social_security_disability": 0.9995869165472384,
+            "social_security_survivors": 0.9995011845656933,
+            "social_security_dependents": 0.9994733467486641
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+          "oracle_post_reweight_component_total_relative_error": {
+            "social_security_retirement": 0.006320808954197297,
+            "social_security_disability": 0.06296050290872246,
+            "social_security_survivors": 0.14829414240772074,
+            "social_security_dependents": 0.17720702648589232
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+          "oracle_post_reweight_total_error_lift": {
+            "social_security_retirement": -0.9932545491166324,
+            "social_security_disability": -0.936626413638516,
+            "social_security_survivors": -0.8512070421579725,
+            "social_security_dependents": -0.8222663202627718
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+          "post_reweight_excess_over_oracle_total_error": {
+            "social_security_retirement": -0.00490652722488066,
+            "social_security_disability": -0.036252092314678006,
+            "social_security_survivors": -0.11550584566666328,
+            "social_security_dependents": 0.15771325539534586
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.0002621975472809762,
           "reweighting_summary": {
             "converged": true,
-            "max_error": 1.599400641429698e-09,
-            "n_iterations": 3,
+            "max_error": 4.854322036426386e-10,
+            "n_iterations": 4,
             "target_count": 8,
             "target_columns": [
               "__reweight__age_bucket",
               "__reweight__sex"
             ],
             "method": "ipf",
-            "initial_weight_mode": "uniform"
+            "initial_weight_mode": "uniform",
+            "target_row_count": 2423,
+            "eval_row_count": 2425,
+            "initial_total_weight": 2425.0,
+            "final_total_weight": 5658681.91,
+            "mean_abs_relative_weight_change": 2332.4770762886596,
+            "max_abs_relative_weight_change": 2546.630026106296,
+            "share_rows_changed_gt_1pct": 1.0
           }
         },
         "forest_share": {
           "component_total_relative_error": {
-            "social_security_retirement": 0.01678325801633935,
-            "social_security_disability": 0.004263700994060134,
-            "social_security_survivors": 0.0968421653209965,
-            "social_security_dependents": 0.1386694309180147
+            "social_security_retirement": 0.008173123250312074,
+            "social_security_disability": 0.028027923103676872,
+            "social_security_survivors": 0.11442994067269932,
+            "social_security_dependents": 0.18464759673050096
           },
           "component_support_relative_error": {
-            "social_security_retirement": 0.19120514263211913,
-            "social_security_disability": 5.303392974981004,
-            "social_security_survivors": 26.918788139185164,
-            "social_security_dependents": 27.115820537137893
+            "social_security_retirement": 0.1828972663798501,
+            "social_security_disability": 6.097501601334296,
+            "social_security_survivors": 23.931683057053608,
+            "social_security_dependents": 19.16071997009515
           },
           "component_group_sum_mare": {
-            "social_security_retirement": 0.27582844547525814,
-            "social_security_disability": 0.23504896650792653,
-            "social_security_survivors": 0.38109621594597787,
-            "social_security_dependents": 0.3618185942824009
+            "social_security_retirement": 0.3276318230740222,
+            "social_security_disability": 0.3991597193784941,
+            "social_security_survivors": 1.627951614221316,
+            "social_security_dependents": 0.2258955202986851
           },
-          "mean_component_total_relative_error": 0.06413963881235267,
-          "mean_component_support_relative_error": 14.882301698484046,
-          "mean_component_group_sum_mare": 0.31344805555289085,
+          "mean_component_total_relative_error": 0.0838196459392973,
+          "mean_component_support_relative_error": 12.343200473715726,
+          "mean_component_group_sum_mare": 0.6451596692431293,
+          "pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.9995679690922552,
+            "social_security_disability": 0.9995917019069664,
+            "social_security_survivors": 0.9995267546743131,
+            "social_security_dependents": 0.9994757786321047
+          },
+          "pre_target_mean_component_total_relative_error": 0.9995405510764099,
           "post_reweight_component_total_relative_error": {
-            "social_security_retirement": 0.008707763795205667,
-            "social_security_disability": 0.005788536209688858,
-            "social_security_survivors": 0.08365141347400126,
-            "social_security_dependents": 0.18640501802413517
+            "social_security_retirement": 0.011102318085357754,
+            "social_security_disability": 0.07736769475410304,
+            "social_security_survivors": 0.08737254042959089,
+            "social_security_dependents": 0.13647935968830846
           },
           "post_reweight_component_support_relative_error": {
-            "social_security_retirement": 0.19134641749946976,
-            "social_security_disability": 5.342450037957968,
-            "social_security_survivors": 26.780303789582206,
-            "social_security_dependents": 26.645114704972233
+            "social_security_retirement": 0.18799463863253496,
+            "social_security_disability": 5.38262134619352,
+            "social_security_survivors": 30.359436211528347,
+            "social_security_dependents": 28.785496952825977
           },
           "post_reweight_component_group_sum_mare": {
-            "social_security_retirement": 0.27022940172830734,
-            "social_security_disability": 0.38140482270193266,
-            "social_security_survivors": 0.3502586019632752,
-            "social_security_dependents": 0.4668392630082825
+            "social_security_retirement": 0.29649253167222506,
+            "social_security_disability": 0.6407131407166938,
+            "social_security_survivors": 0.6191847055396571,
+            "social_security_dependents": 1.7576508663191024
           },
-          "post_reweight_mean_component_total_relative_error": 0.07113818287575774,
-          "post_reweight_mean_component_support_relative_error": 14.739803737502967,
-          "post_reweight_mean_component_group_sum_mare": 0.3671830223504494,
+          "post_reweight_mean_component_total_relative_error": 0.07808047823934003,
+          "post_reweight_mean_component_support_relative_error": 16.178887287295094,
+          "post_reweight_mean_component_group_sum_mare": 0.8285103110619196,
+          "post_reweight_total_error_lift": {
+            "social_security_retirement": -0.9884656510068974,
+            "social_security_disability": -0.9222240071528633,
+            "social_security_survivors": -0.9121542142447222,
+            "social_security_dependents": -0.8629964189437962
+          },
+          "post_reweight_mean_component_total_error_lift": -0.9214600728370699,
+          "oracle_pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.9995753580708296,
+            "social_security_disability": 0.9995869165472384,
+            "social_security_survivors": 0.9995011845656933,
+            "social_security_dependents": 0.9994733467486641
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+          "oracle_post_reweight_component_total_relative_error": {
+            "social_security_retirement": 0.006320808954197297,
+            "social_security_disability": 0.06296050290872246,
+            "social_security_survivors": 0.14829414240772074,
+            "social_security_dependents": 0.17720702648589232
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+          "oracle_post_reweight_total_error_lift": {
+            "social_security_retirement": -0.9932545491166324,
+            "social_security_disability": -0.936626413638516,
+            "social_security_survivors": -0.8512070421579725,
+            "social_security_dependents": -0.8222663202627718
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+          "post_reweight_excess_over_oracle_total_error": {
+            "social_security_retirement": 0.004781509131160456,
+            "social_security_disability": 0.014407191845380585,
+            "social_security_survivors": -0.06092160197812985,
+            "social_security_dependents": -0.040727666797583856
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.020615141949793164,
           "reweighting_summary": {
             "converged": true,
-            "max_error": 1.599400641429698e-09,
-            "n_iterations": 3,
+            "max_error": 4.854322036426386e-10,
+            "n_iterations": 4,
             "target_count": 8,
             "target_columns": [
               "__reweight__age_bucket",
               "__reweight__sex"
             ],
             "method": "ipf",
-            "initial_weight_mode": "uniform"
+            "initial_weight_mode": "uniform",
+            "target_row_count": 2423,
+            "eval_row_count": 2425,
+            "initial_total_weight": 2425.0,
+            "final_total_weight": 5658681.91,
+            "mean_abs_relative_weight_change": 2332.4770762886596,
+            "max_abs_relative_weight_change": 2546.630026106296,
+            "share_rows_changed_gt_1pct": 1.0
           }
         },
         "qrf": {
           "component_total_relative_error": {
-            "social_security_retirement": 0.03633851658501286,
-            "social_security_disability": 0.09243399398621004,
-            "social_security_survivors": 0.36296577447728895,
-            "social_security_dependents": 0.20598799593899292
+            "social_security_retirement": 0.019829692859470106,
+            "social_security_disability": 0.04742194889339692,
+            "social_security_survivors": 0.025967117431002183,
+            "social_security_dependents": 0.0024092983920816235
           },
           "component_support_relative_error": {
-            "social_security_retirement": 0.08437275697610319,
-            "social_security_disability": 0.6851205105153627,
-            "social_security_survivors": 3.519972594945161,
-            "social_security_dependents": 5.8303240351785
+            "social_security_retirement": 0.07016931590227532,
+            "social_security_disability": 0.8587208196717196,
+            "social_security_survivors": 3.6754584409385815,
+            "social_security_dependents": 4.230490132343826
           },
           "component_group_sum_mare": {
-            "social_security_retirement": 0.398836498048959,
-            "social_security_disability": 0.15829265976380263,
-            "social_security_survivors": 0.5534367266529412,
-            "social_security_dependents": 0.3148653638441584
+            "social_security_retirement": 0.09134957558270816,
+            "social_security_disability": 0.2763197694832374,
+            "social_security_survivors": 2.102262595995889,
+            "social_security_dependents": 0.6578073815580762
           },
-          "mean_component_total_relative_error": 0.1744315702468762,
-          "mean_component_support_relative_error": 2.529947474403782,
-          "mean_component_group_sum_mare": 0.3563578120774653,
+          "mean_component_total_relative_error": 0.023907014393987708,
+          "mean_component_support_relative_error": 2.2087096772141006,
+          "mean_component_group_sum_mare": 0.7819348306549777,
+          "pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.9995650085709421,
+            "social_security_disability": 0.9996082381746666,
+            "social_security_survivors": 0.9995266052627004,
+            "social_security_dependents": 0.9995853888312021
+          },
+          "pre_target_mean_component_total_relative_error": 0.9995713102098778,
           "post_reweight_component_total_relative_error": {
-            "social_security_retirement": 0.026102740814030023,
-            "social_security_disability": 0.05231698052814867,
-            "social_security_survivors": 0.474046477252437,
-            "social_security_dependents": 0.1299322118372593
+            "social_security_retirement": 0.017521983288270104,
+            "social_security_disability": 0.1163690989373796,
+            "social_security_survivors": 0.09970934794869302,
+            "social_security_dependents": 0.09023000348613748
           },
           "post_reweight_component_support_relative_error": {
-            "social_security_retirement": 0.07897689126685922,
-            "social_security_disability": 0.7040411417328852,
-            "social_security_survivors": 3.3141029538973497,
-            "social_security_dependents": 5.710799779076207
+            "social_security_retirement": 0.07586846208963523,
+            "social_security_disability": 0.6847538456417163,
+            "social_security_survivors": 4.908712119274422,
+            "social_security_dependents": 6.795725109062966
           },
           "post_reweight_component_group_sum_mare": {
-            "social_security_retirement": 0.3288696148019567,
-            "social_security_disability": 1.2736725766949497,
-            "social_security_survivors": 0.5937351896787303,
-            "social_security_dependents": 0.39980353901292837
+            "social_security_retirement": 0.30325833247671125,
+            "social_security_disability": 0.8855698816736078,
+            "social_security_survivors": 0.5674484043091311,
+            "social_security_dependents": 1.03358367356827
           },
-          "post_reweight_mean_component_total_relative_error": 0.17059960260796875,
-          "post_reweight_mean_component_support_relative_error": 2.451980191493325,
-          "post_reweight_mean_component_group_sum_mare": 0.6490202300471413,
+          "post_reweight_mean_component_total_relative_error": 0.08095760841512005,
+          "post_reweight_mean_component_support_relative_error": 3.116264884017185,
+          "post_reweight_mean_component_group_sum_mare": 0.6974650730069301,
+          "post_reweight_total_error_lift": {
+            "social_security_retirement": -0.982043025282672,
+            "social_security_disability": -0.883239139237287,
+            "social_security_survivors": -0.8998172573140074,
+            "social_security_dependents": -0.9093553853450645
+          },
+          "post_reweight_mean_component_total_error_lift": -0.9186137017947578,
+          "oracle_pre_target_component_total_relative_error": {
+            "social_security_retirement": 0.9995753580708296,
+            "social_security_disability": 0.9995869165472384,
+            "social_security_survivors": 0.9995011845656933,
+            "social_security_dependents": 0.9994733467486641
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+          "oracle_post_reweight_component_total_relative_error": {
+            "social_security_retirement": 0.006320808954197297,
+            "social_security_disability": 0.06296050290872246,
+            "social_security_survivors": 0.14829414240772074,
+            "social_security_dependents": 0.17720702648589232
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+          "oracle_post_reweight_total_error_lift": {
+            "social_security_retirement": -0.9932545491166324,
+            "social_security_disability": -0.936626413638516,
+            "social_security_survivors": -0.8512070421579725,
+            "social_security_dependents": -0.8222663202627718
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+          "post_reweight_excess_over_oracle_total_error": {
+            "social_security_retirement": 0.011201174334072805,
+            "social_security_disability": 0.053408596028657135,
+            "social_security_survivors": -0.04858479445902772,
+            "social_security_dependents": -0.08697702299975484
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.017738011774013154,
           "reweighting_summary": {
             "converged": true,
-            "max_error": 1.599400641429698e-09,
-            "n_iterations": 3,
+            "max_error": 4.854322036426386e-10,
+            "n_iterations": 4,
             "target_count": 8,
             "target_columns": [
               "__reweight__age_bucket",
               "__reweight__sex"
             ],
             "method": "ipf",
-            "initial_weight_mode": "uniform"
+            "initial_weight_mode": "uniform",
+            "target_row_count": 2423,
+            "eval_row_count": 2425,
+            "initial_total_weight": 2425.0,
+            "final_total_weight": 5658681.91,
+            "mean_abs_relative_weight_change": 2332.4770762886596,
+            "max_abs_relative_weight_change": 2546.630026106296,
+            "share_rows_changed_gt_1pct": 1.0
           }
         }
       },
-      "post_reweight_total_error_ranking": [
-        {
-          "method": "forest_share",
-          "mean_component_total_relative_error": 0.07113818287575774
-        },
+      "pre_reweight_total_error_ranking": [
         {
           "method": "qrf",
-          "mean_component_total_relative_error": 0.17059960260796875
+          "mean_component_total_relative_error": 0.023907014393987708
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.0838196459392973
         },
         {
           "method": "grouped_share",
-          "mean_component_total_relative_error": 0.1972442760320336
+          "mean_component_total_relative_error": 0.20114252969606852
         }
       ],
-      "family_id": "social_security"
+      "pre_target_total_error_ranking": [
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.9995087865983661
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.9995405510764099
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.9995713102098778
+        }
+      ],
+      "post_reweight_total_error_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.07808047823934003
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.08095760841512005
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.09895781773641418
+        }
+      ],
+      "post_reweight_total_error_lift_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_error_lift": -0.9214600728370699
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_error_lift": -0.9186137017947578
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_lift": -0.9005509688619517
+        }
+      ],
+      "post_reweight_excess_over_oracle_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_error_excess_over_oracle": -0.020615141949793164
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_error_excess_over_oracle": -0.017738011774013154
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_excess_over_oracle": 0.0002621975472809762
+        }
+      ],
+      "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+      "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+      "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+      "mean_abs_relative_weight_change": 2332.4770762886596,
+      "share_rows_changed_gt_1pct": 1.0,
+      "reweight_initial_weight_mode": "uniform",
+      "family_id": "social_security",
+      "reweight_mode_results": {
+        "uniform": {
+          "spec": {
+            "total_column": "social_security",
+            "component_columns": [
+              "social_security_retirement",
+              "social_security_disability",
+              "social_security_survivors",
+              "social_security_dependents"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "sex",
+              "social_security"
+            ],
+            "implicit_component_column": "social_security_dependents",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "sex"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "uniform"
+          },
+          "row_count": 24238,
+          "train_row_count": 19390,
+          "eval_row_count": 2425,
+          "target_row_count": 2423,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.008269394270703053,
+                "social_security_disability": 0.1735136986899783,
+                "social_security_survivors": 0.02910930814673947,
+                "social_security_dependents": 0.5936777176768533
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.1857300240028447,
+                "social_security_disability": 8.291133411663369,
+                "social_security_survivors": 44.835129214716034,
+                "social_security_dependents": 52.62218206054206
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.38063107211565034,
+                "social_security_disability": 0.6812597842732586,
+                "social_security_survivors": 0.7085569964798499,
+                "social_security_dependents": 0.7092038702692695
+              },
+              "mean_component_total_relative_error": 0.20114252969606852,
+              "mean_component_support_relative_error": 26.483543677731078,
+              "mean_component_group_sum_mare": 0.619912930784507,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.999573709732438,
+                "social_security_disability": 0.9995464704304557,
+                "social_security_survivors": 0.9995458766091808,
+                "social_security_dependents": 0.9993690896213895
+              },
+              "pre_target_mean_component_total_relative_error": 0.9995087865983661,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.0014142817293166373,
+                "social_security_disability": 0.026708410594044454,
+                "social_security_survivors": 0.03278829674105746,
+                "social_security_dependents": 0.3349202818812382
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.18996758624928387,
+                "social_security_disability": 7.443745972059015,
+                "social_security_survivors": 56.16349010452343,
+                "social_security_dependents": 80.75797340368663
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.3331882275605769,
+                "social_security_disability": 0.3470617401396158,
+                "social_security_survivors": 0.6086892099472226,
+                "social_security_dependents": 2.8051646608275362
+              },
+              "post_reweight_mean_component_total_relative_error": 0.09895781773641418,
+              "post_reweight_mean_component_support_relative_error": 36.13879426662959,
+              "post_reweight_mean_component_group_sum_mare": 1.023525959618738,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": -0.9981594280031213,
+                "social_security_disability": -0.9728380598364113,
+                "social_security_survivors": -0.9667575798681234,
+                "social_security_dependents": -0.6644488077401514
+              },
+              "post_reweight_mean_component_total_error_lift": -0.9005509688619517,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.9995753580708296,
+                "social_security_disability": 0.9995869165472384,
+                "social_security_survivors": 0.9995011845656933,
+                "social_security_dependents": 0.9994733467486641
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.006320808954197297,
+                "social_security_disability": 0.06296050290872246,
+                "social_security_survivors": 0.14829414240772074,
+                "social_security_dependents": 0.17720702648589232
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.9932545491166324,
+                "social_security_disability": -0.936626413638516,
+                "social_security_survivors": -0.8512070421579725,
+                "social_security_dependents": -0.8222663202627718
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": -0.00490652722488066,
+                "social_security_disability": -0.036252092314678006,
+                "social_security_survivors": -0.11550584566666328,
+                "social_security_dependents": 0.15771325539534586
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.0002621975472809762,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.854322036426386e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 2425.0,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 2332.4770762886596,
+                "max_abs_relative_weight_change": 2546.630026106296,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.008173123250312074,
+                "social_security_disability": 0.028027923103676872,
+                "social_security_survivors": 0.11442994067269932,
+                "social_security_dependents": 0.18464759673050096
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.1828972663798501,
+                "social_security_disability": 6.097501601334296,
+                "social_security_survivors": 23.931683057053608,
+                "social_security_dependents": 19.16071997009515
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.3276318230740222,
+                "social_security_disability": 0.3991597193784941,
+                "social_security_survivors": 1.627951614221316,
+                "social_security_dependents": 0.2258955202986851
+              },
+              "mean_component_total_relative_error": 0.0838196459392973,
+              "mean_component_support_relative_error": 12.343200473715726,
+              "mean_component_group_sum_mare": 0.6451596692431293,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.9995679690922552,
+                "social_security_disability": 0.9995917019069664,
+                "social_security_survivors": 0.9995267546743131,
+                "social_security_dependents": 0.9994757786321047
+              },
+              "pre_target_mean_component_total_relative_error": 0.9995405510764099,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.011102318085357754,
+                "social_security_disability": 0.07736769475410304,
+                "social_security_survivors": 0.08737254042959089,
+                "social_security_dependents": 0.13647935968830846
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.18799463863253496,
+                "social_security_disability": 5.38262134619352,
+                "social_security_survivors": 30.359436211528347,
+                "social_security_dependents": 28.785496952825977
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.29649253167222506,
+                "social_security_disability": 0.6407131407166938,
+                "social_security_survivors": 0.6191847055396571,
+                "social_security_dependents": 1.7576508663191024
+              },
+              "post_reweight_mean_component_total_relative_error": 0.07808047823934003,
+              "post_reweight_mean_component_support_relative_error": 16.178887287295094,
+              "post_reweight_mean_component_group_sum_mare": 0.8285103110619196,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": -0.9884656510068974,
+                "social_security_disability": -0.9222240071528633,
+                "social_security_survivors": -0.9121542142447222,
+                "social_security_dependents": -0.8629964189437962
+              },
+              "post_reweight_mean_component_total_error_lift": -0.9214600728370699,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.9995753580708296,
+                "social_security_disability": 0.9995869165472384,
+                "social_security_survivors": 0.9995011845656933,
+                "social_security_dependents": 0.9994733467486641
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.006320808954197297,
+                "social_security_disability": 0.06296050290872246,
+                "social_security_survivors": 0.14829414240772074,
+                "social_security_dependents": 0.17720702648589232
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.9932545491166324,
+                "social_security_disability": -0.936626413638516,
+                "social_security_survivors": -0.8512070421579725,
+                "social_security_dependents": -0.8222663202627718
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": 0.004781509131160456,
+                "social_security_disability": 0.014407191845380585,
+                "social_security_survivors": -0.06092160197812985,
+                "social_security_dependents": -0.040727666797583856
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.020615141949793164,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.854322036426386e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 2425.0,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 2332.4770762886596,
+                "max_abs_relative_weight_change": 2546.630026106296,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.019829692859470106,
+                "social_security_disability": 0.04742194889339692,
+                "social_security_survivors": 0.025967117431002183,
+                "social_security_dependents": 0.0024092983920816235
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.07016931590227532,
+                "social_security_disability": 0.8587208196717196,
+                "social_security_survivors": 3.6754584409385815,
+                "social_security_dependents": 4.230490132343826
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.09134957558270816,
+                "social_security_disability": 0.2763197694832374,
+                "social_security_survivors": 2.102262595995889,
+                "social_security_dependents": 0.6578073815580762
+              },
+              "mean_component_total_relative_error": 0.023907014393987708,
+              "mean_component_support_relative_error": 2.2087096772141006,
+              "mean_component_group_sum_mare": 0.7819348306549777,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.9995650085709421,
+                "social_security_disability": 0.9996082381746666,
+                "social_security_survivors": 0.9995266052627004,
+                "social_security_dependents": 0.9995853888312021
+              },
+              "pre_target_mean_component_total_relative_error": 0.9995713102098778,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.017521983288270104,
+                "social_security_disability": 0.1163690989373796,
+                "social_security_survivors": 0.09970934794869302,
+                "social_security_dependents": 0.09023000348613748
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.07586846208963523,
+                "social_security_disability": 0.6847538456417163,
+                "social_security_survivors": 4.908712119274422,
+                "social_security_dependents": 6.795725109062966
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.30325833247671125,
+                "social_security_disability": 0.8855698816736078,
+                "social_security_survivors": 0.5674484043091311,
+                "social_security_dependents": 1.03358367356827
+              },
+              "post_reweight_mean_component_total_relative_error": 0.08095760841512005,
+              "post_reweight_mean_component_support_relative_error": 3.116264884017185,
+              "post_reweight_mean_component_group_sum_mare": 0.6974650730069301,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": -0.982043025282672,
+                "social_security_disability": -0.883239139237287,
+                "social_security_survivors": -0.8998172573140074,
+                "social_security_dependents": -0.9093553853450645
+              },
+              "post_reweight_mean_component_total_error_lift": -0.9186137017947578,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.9995753580708296,
+                "social_security_disability": 0.9995869165472384,
+                "social_security_survivors": 0.9995011845656933,
+                "social_security_dependents": 0.9994733467486641
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.006320808954197297,
+                "social_security_disability": 0.06296050290872246,
+                "social_security_survivors": 0.14829414240772074,
+                "social_security_dependents": 0.17720702648589232
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.9932545491166324,
+                "social_security_disability": -0.936626413638516,
+                "social_security_survivors": -0.8512070421579725,
+                "social_security_dependents": -0.8222663202627718
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": 0.011201174334072805,
+                "social_security_disability": 0.053408596028657135,
+                "social_security_survivors": -0.04858479445902772,
+                "social_security_dependents": -0.08697702299975484
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.017738011774013154,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.854322036426386e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "uniform",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 2425.0,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 2332.4770762886596,
+                "max_abs_relative_weight_change": 2546.630026106296,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            }
+          },
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.023907014393987708
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.0838196459392973
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.20114252969606852
+            }
+          ],
+          "pre_target_total_error_ranking": [
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.9995087865983661
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.9995405510764099
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.9995713102098778
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.07808047823934003
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.08095760841512005
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.09895781773641418
+            }
+          ],
+          "post_reweight_total_error_lift_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_error_lift": -0.9214600728370699
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_error_lift": -0.9186137017947578
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_lift": -0.9005509688619517
+            }
+          ],
+          "post_reweight_excess_over_oracle_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_error_excess_over_oracle": -0.020615141949793164
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_error_excess_over_oracle": -0.017738011774013154
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_excess_over_oracle": 0.0002621975472809762
+            }
+          ],
+          "oracle_pre_target_mean_component_total_relative_error": 0.9995342014831063,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.0986956201891332,
+          "oracle_post_reweight_mean_component_total_error_lift": -0.9008385812939732,
+          "mean_abs_relative_weight_change": 2332.4770762886596,
+          "share_rows_changed_gt_1pct": 1.0,
+          "reweight_initial_weight_mode": "uniform"
+        },
+        "observed": {
+          "spec": {
+            "total_column": "social_security",
+            "component_columns": [
+              "social_security_retirement",
+              "social_security_disability",
+              "social_security_survivors",
+              "social_security_dependents"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "sex",
+              "social_security"
+            ],
+            "implicit_component_column": "social_security_dependents",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "sex"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "observed"
+          },
+          "row_count": 24238,
+          "train_row_count": 19390,
+          "eval_row_count": 2425,
+          "target_row_count": 2423,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.008269394270703053,
+                "social_security_disability": 0.1735136986899783,
+                "social_security_survivors": 0.02910930814673947,
+                "social_security_dependents": 0.5936777176768533
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.1857300240028447,
+                "social_security_disability": 8.291133411663369,
+                "social_security_survivors": 44.835129214716034,
+                "social_security_dependents": 52.62218206054206
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.38063107211565034,
+                "social_security_disability": 0.6812597842732586,
+                "social_security_survivors": 0.7085569964798499,
+                "social_security_dependents": 0.7092038702692695
+              },
+              "mean_component_total_relative_error": 0.20114252969606852,
+              "mean_component_support_relative_error": 26.483543677731078,
+              "mean_component_group_sum_mare": 0.619912930784507,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.011390543389482316,
+                "social_security_disability": 0.10648750501790444,
+                "social_security_survivors": 0.041316099983466255,
+                "social_security_dependents": 0.586762144937536
+              },
+              "pre_target_mean_component_total_relative_error": 0.18648907333209724,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.0007101005416224714,
+                "social_security_disability": 0.0536069045760855,
+                "social_security_survivors": 0.0338341437798127,
+                "social_security_dependents": 0.3984442291936475
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.18996758624928387,
+                "social_security_disability": 7.443745972059015,
+                "social_security_survivors": 56.16349010452343,
+                "social_security_dependents": 80.75797340368663
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.2848509622148914,
+                "social_security_disability": 0.34119773670254555,
+                "social_security_survivors": 0.5794983756094686,
+                "social_security_dependents": 3.2761590737616513
+              },
+              "post_reweight_mean_component_total_relative_error": 0.12164884452279205,
+              "post_reweight_mean_component_support_relative_error": 36.13879426662959,
+              "post_reweight_mean_component_group_sum_mare": 1.1204265370721394,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": -0.010680442847859845,
+                "social_security_disability": -0.052880600441818935,
+                "social_security_survivors": -0.007481956203653557,
+                "social_security_dependents": -0.18831791574388845
+              },
+              "post_reweight_mean_component_total_error_lift": -0.0648402288093052,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.003147174344270677,
+                "social_security_disability": 0.05711581700912124,
+                "social_security_survivors": 0.07253690731731699,
+                "social_security_dependents": 0.004339379701812188
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.034284819593130275,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.002823929205069873,
+                "social_security_disability": 0.08574949418494975,
+                "social_security_survivors": 0.11265124141646067,
+                "social_security_dependents": 0.03784804259001683
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.0003232451392008039,
+                "social_security_disability": 0.028633677175828508,
+                "social_security_survivors": 0.04011433409914368,
+                "social_security_dependents": 0.03350866288820464
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.02548335725599401,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": -0.002113828663447402,
+                "social_security_disability": -0.03214258960886424,
+                "social_security_survivors": -0.07881709763664797,
+                "social_security_dependents": 0.3605961866036307
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.06188066767366777,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.772941050318467e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 5624574.92,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 0.0652433137200642,
+                "max_abs_relative_weight_change": 0.36215578250418945,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.008173123250312074,
+                "social_security_disability": 0.028027923103676872,
+                "social_security_survivors": 0.1144299406726992,
+                "social_security_dependents": 0.18464759673050096
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.1828972663798501,
+                "social_security_disability": 6.097501601334296,
+                "social_security_survivors": 23.931683057053608,
+                "social_security_dependents": 19.16071997009515
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.3276318230740222,
+                "social_security_disability": 0.3991597193784941,
+                "social_security_survivors": 1.6279516142213153,
+                "social_security_dependents": 0.22589552029868495
+              },
+              "mean_component_total_relative_error": 0.08381964593929728,
+              "mean_component_support_relative_error": 12.343200473715726,
+              "mean_component_group_sum_mare": 0.6451596692431292,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.005000226662235452,
+                "social_security_disability": 0.030688731632579694,
+                "social_security_survivors": 0.19526724199091786,
+                "social_security_dependents": 0.17950696099544805
+              },
+              "pre_target_mean_component_total_relative_error": 0.10261579032029526,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.013522232450448207,
+                "social_security_disability": 0.07207346975794338,
+                "social_security_survivors": 0.173589038035283,
+                "social_security_dependents": 0.10393784100226007
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.1872440953879987,
+                "social_security_disability": 5.41026400146873,
+                "social_security_survivors": 30.157566347074663,
+                "social_security_dependents": 29.389136526207654
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.2798976003979035,
+                "social_security_disability": 0.49306000674212386,
+                "social_security_survivors": 0.5832631184497578,
+                "social_security_dependents": 1.9543799607632824
+              },
+              "post_reweight_mean_component_total_relative_error": 0.09078064531148365,
+              "post_reweight_mean_component_support_relative_error": 16.28605274253476,
+              "post_reweight_mean_component_group_sum_mare": 0.8276501715882669,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": 0.008522005788212755,
+                "social_security_disability": 0.04138473812536368,
+                "social_security_survivors": -0.021678203955634856,
+                "social_security_dependents": -0.07556911999318798
+              },
+              "post_reweight_mean_component_total_error_lift": -0.011835145008811599,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.003147174344270677,
+                "social_security_disability": 0.05711581700912124,
+                "social_security_survivors": 0.07253690731731699,
+                "social_security_dependents": 0.004339379701812188
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.034284819593130275,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.002823929205069873,
+                "social_security_disability": 0.08574949418494975,
+                "social_security_survivors": 0.11265124141646067,
+                "social_security_dependents": 0.03784804259001683
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.0003232451392008039,
+                "social_security_disability": 0.028633677175828508,
+                "social_security_survivors": 0.04011433409914368,
+                "social_security_dependents": 0.03350866288820464
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.02548335725599401,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": 0.010698303245378333,
+                "social_security_disability": -0.01367602442700637,
+                "social_security_survivors": 0.06093779661882233,
+                "social_security_dependents": 0.06608979841224324
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.031012468462359385,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.772941050318467e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 5624574.92,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 0.0652433137200642,
+                "max_abs_relative_weight_change": 0.36215578250418945,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "social_security_retirement": 0.019829692859470106,
+                "social_security_disability": 0.04742194889339692,
+                "social_security_survivors": 0.025967117431002183,
+                "social_security_dependents": 0.0024092983920816235
+              },
+              "component_support_relative_error": {
+                "social_security_retirement": 0.07016931590227532,
+                "social_security_disability": 0.8587208196717196,
+                "social_security_survivors": 3.6754584409385815,
+                "social_security_dependents": 4.230490132343826
+              },
+              "component_group_sum_mare": {
+                "social_security_retirement": 0.09134957558270816,
+                "social_security_disability": 0.2763197694832374,
+                "social_security_survivors": 2.102262595995889,
+                "social_security_dependents": 0.6578073815580762
+              },
+              "mean_component_total_relative_error": 0.023907014393987708,
+              "mean_component_support_relative_error": 2.2087096772141006,
+              "mean_component_group_sum_mare": 0.7819348306549777,
+              "pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.016620111014577336,
+                "social_security_disability": 0.101829222547307,
+                "social_security_survivors": 0.10038759913870966,
+                "social_security_dependents": 0.0019405361702687723
+              },
+              "pre_target_mean_component_total_relative_error": 0.055194367217715694,
+              "post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.023141586203140902,
+                "social_security_disability": 0.13425065586278973,
+                "social_security_survivors": 0.10096726376668541,
+                "social_security_dependents": 0.022195901534726992
+              },
+              "post_reweight_component_support_relative_error": {
+                "social_security_retirement": 0.078259946494233,
+                "social_security_disability": 0.6175407869789457,
+                "social_security_survivors": 4.701079807423899,
+                "social_security_dependents": 6.715055663780489
+              },
+              "post_reweight_component_group_sum_mare": {
+                "social_security_retirement": 0.49785388741795017,
+                "social_security_disability": 0.2516614859925283,
+                "social_security_survivors": 0.6352152097979736,
+                "social_security_dependents": 1.2359086006642201
+              },
+              "post_reweight_mean_component_total_relative_error": 0.07013885184183576,
+              "post_reweight_mean_component_support_relative_error": 3.0279840511693914,
+              "post_reweight_mean_component_group_sum_mare": 0.6551597959681681,
+              "post_reweight_total_error_lift": {
+                "social_security_retirement": 0.006521475188563566,
+                "social_security_disability": 0.03242143331548272,
+                "social_security_survivors": 0.0005796646279757484,
+                "social_security_dependents": 0.02025536536445822
+              },
+              "post_reweight_mean_component_total_error_lift": 0.014944484624120066,
+              "oracle_pre_target_component_total_relative_error": {
+                "social_security_retirement": 0.003147174344270677,
+                "social_security_disability": 0.05711581700912124,
+                "social_security_survivors": 0.07253690731731699,
+                "social_security_dependents": 0.004339379701812188
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.034284819593130275,
+              "oracle_post_reweight_component_total_relative_error": {
+                "social_security_retirement": 0.002823929205069873,
+                "social_security_disability": 0.08574949418494975,
+                "social_security_survivors": 0.11265124141646067,
+                "social_security_dependents": 0.03784804259001683
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
+              "oracle_post_reweight_total_error_lift": {
+                "social_security_retirement": -0.0003232451392008039,
+                "social_security_disability": 0.028633677175828508,
+                "social_security_survivors": 0.04011433409914368,
+                "social_security_dependents": 0.03350866288820464
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.02548335725599401,
+              "post_reweight_excess_over_oracle_total_error": {
+                "social_security_retirement": 0.02031765699807103,
+                "social_security_disability": 0.04850116167783998,
+                "social_security_survivors": -0.01168397764977526,
+                "social_security_dependents": -0.01565214105528984
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.010370674992711479,
+              "reweighting_summary": {
+                "converged": true,
+                "max_error": 4.772941050318467e-10,
+                "n_iterations": 4,
+                "target_count": 8,
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__sex"
+                ],
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_row_count": 2423,
+                "eval_row_count": 2425,
+                "initial_total_weight": 5624574.92,
+                "final_total_weight": 5658681.91,
+                "mean_abs_relative_weight_change": 0.0652433137200642,
+                "max_abs_relative_weight_change": 0.36215578250418945,
+                "share_rows_changed_gt_1pct": 1.0
+              }
+            }
+          },
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.023907014393987708
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.08381964593929728
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.20114252969606852
+            }
+          ],
+          "pre_target_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.055194367217715694
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.10261579032029526
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.18648907333209724
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.07013885184183576
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.09078064531148365
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.12164884452279205
+            }
+          ],
+          "post_reweight_total_error_lift_ranking": [
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_lift": -0.0648402288093052
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_error_lift": -0.011835145008811599
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_error_lift": 0.014944484624120066
+            }
+          ],
+          "post_reweight_excess_over_oracle_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_error_excess_over_oracle": 0.010370674992711479
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.031012468462359385
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_excess_over_oracle": 0.06188066767366777
+            }
+          ],
+          "oracle_pre_target_mean_component_total_relative_error": 0.034284819593130275,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.05976817684912428,
+          "oracle_post_reweight_mean_component_total_error_lift": 0.02548335725599401,
+          "mean_abs_relative_weight_change": 0.0652433137200642,
+          "share_rows_changed_gt_1pct": 1.0,
+          "reweight_initial_weight_mode": "observed"
+        }
+      }
     }
   ],
-  "generated_at": "2026-04-04T01:34:31+00:00"
+  "generated_at": "2026-04-04T17:32:16+00:00"
 }
