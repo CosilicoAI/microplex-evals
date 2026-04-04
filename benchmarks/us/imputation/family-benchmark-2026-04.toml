@@ -1,0 +1,45 @@
+benchmark_id = "us-family-benchmark-2026-04"
+question = "Which family-imputation methods best preserve decomposable-family record realism and post-reweight aggregate fidelity on source-backed US holdouts?"
+artifact_root = "artifacts/us/imputation/family-benchmark-2026-04"
+review_doc = "reviews/us-family-benchmark-2026-04.md"
+default_families = ["social_security"]
+
+assumptions = [
+  "Family-imputation benchmarks should separate record realism from post-reweight aggregate fidelity.",
+  "The initial benchmark can focus on CPS-backed Social Security component labels while the scaffold stays generic for other decomposable families.",
+  "Post-reweight comparisons should start from uniform weights so the reweight stage is informative.",
+]
+
+open_questions = [
+  "Which additional decomposable families can be added without inventing source signal that does not exist?",
+  "Whether a support-gated forest-share model can close the support realism gap to QRF while preserving its aggregate advantage.",
+  "When to move the generic family benchmark contract into microplex rather than keeping it eval-defined.",
+]
+
+[source]
+name = "cps_asec"
+year = 2023
+
+[benchmark]
+train_frac = 0.8
+seed = 42
+qrf_n_estimators = 100
+forest_n_estimators = 200
+forest_min_samples_leaf = 5
+reweight_method = "ipf"
+reweight_initial_weight_mode = "uniform"
+
+[families.social_security]
+description = "Source-backed four-way Social Security split using CPS reason-code labels."
+total_column = "social_security"
+component_columns = [
+  "social_security_retirement",
+  "social_security_disability",
+  "social_security_survivors",
+  "social_security_dependents",
+]
+grouped_feature_sets = [["age_bucket"]]
+qrf_condition_vars = ["age", "sex", "social_security"]
+implicit_component_column = "social_security_dependents"
+group_eval_columns = ["age_bucket"]
+reweight_feature_sets = [["age_bucket"], ["sex"]]

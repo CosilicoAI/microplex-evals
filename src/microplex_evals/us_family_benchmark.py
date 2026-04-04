@@ -1,0 +1,394 @@
+"""US family-imputation benchmark scaffold."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+from microplex_us.data_sources.cps import load_cps_asec
+from microplex_us.data_sources.family_imputation_benchmark import (
+    DecomposableFamilyBenchmarkSpec,
+    FamilyImputationBenchmarkResult,
+    benchmark_decomposable_family_imputers,
+)
+from microplex_us.data_sources.puf import (
+    SOCIAL_SECURITY_SHARE_AGE_BINS,
+    SOCIAL_SECURITY_SHARE_AGE_LABELS,
+)
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # pragma: no cover
+    import tomli as tomllib
+
+
+DEFAULT_CONFIG = "benchmarks/us/imputation/family-benchmark-2026-04.toml"
+
+
+@dataclass(frozen=True)
+class FamilyBenchmarkFamilyConfig:
+    family_id: str
+    description: str
+    total_column: str
+    component_columns: tuple[str, ...]
+    grouped_feature_sets: tuple[tuple[str, ...], ...]
+    qrf_condition_vars: tuple[str, ...]
+    implicit_component_column: str | None = None
+    group_eval_columns: tuple[str, ...] = ()
+    reweight_feature_sets: tuple[tuple[str, ...], ...] = ()
+
+
+@dataclass(frozen=True)
+class FamilyBenchmarkConfig:
+    path: Path
+    repo_root: Path
+    benchmark_id: str
+    question: str
+    source_name: str
+    source_year: int
+    artifact_root: Path
+    review_doc: Path
+    assumptions: list[str]
+    open_questions: list[str]
+    default_families: list[str]
+    families: dict[str, FamilyBenchmarkFamilyConfig]
+    train_frac: float
+    seed: int
+    qrf_n_estimators: int
+    forest_n_estimators: int
+    forest_min_samples_leaf: int
+    reweight_method: str
+    reweight_initial_weight_mode: str
+
+
+FrameLoader = Callable[[FamilyBenchmarkConfig], pd.DataFrame]
+
+
+def _find_repo_root(config_path: Path) -> Path:
+    for candidate in [config_path.parent, *config_path.parents]:
+        if (candidate / "pyproject.toml").exists():
+            return candidate
+    raise FileNotFoundError(f"Could not locate repo root for {config_path}")
+
+
+def _resolve_repo_relative(repo_root: Path, value: str) -> Path:
+    path = Path(value)
+    if path.is_absolute():
+        return path
+    return (repo_root / path).resolve()
+
+
+def _load_toml(path: Path) -> dict[str, Any]:
+    with path.open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConfig:
+    config_path = Path(config_path).resolve()
+    payload = _load_toml(config_path)
+    repo_root = _find_repo_root(config_path)
+    benchmark_payload = payload["benchmark"]
+    families_payload = payload["families"]
+    families: dict[str, FamilyBenchmarkFamilyConfig] = {}
+    for family_id, family_payload in families_payload.items():
+        families[family_id] = FamilyBenchmarkFamilyConfig(
+            family_id=family_id,
+            description=str(family_payload.get("description", "")).strip(),
+            total_column=str(family_payload["total_column"]),
+            component_columns=tuple(str(value) for value in family_payload["component_columns"]),
+            grouped_feature_sets=tuple(
+                tuple(str(value) for value in feature_set)
+                for feature_set in family_payload.get("grouped_feature_sets", [])
+            ),
+            qrf_condition_vars=tuple(str(value) for value in family_payload["qrf_condition_vars"]),
+            implicit_component_column=family_payload.get("implicit_component_column"),
+            group_eval_columns=tuple(str(value) for value in family_payload.get("group_eval_columns", [])),
+            reweight_feature_sets=tuple(
+                tuple(str(value) for value in feature_set)
+                for feature_set in family_payload.get("reweight_feature_sets", [])
+            ),
+        )
+    return FamilyBenchmarkConfig(
+        path=config_path,
+        repo_root=repo_root,
+        benchmark_id=str(payload["benchmark_id"]),
+        question=str(payload["question"]),
+        source_name=str(payload["source"]["name"]),
+        source_year=int(payload["source"]["year"]),
+        artifact_root=_resolve_repo_relative(repo_root, payload["artifact_root"]),
+        review_doc=_resolve_repo_relative(repo_root, payload["review_doc"]),
+        assumptions=list(payload.get("assumptions", [])),
+        open_questions=list(payload.get("open_questions", [])),
+        default_families=list(payload.get("default_families", list(families))),
+        families=families,
+        train_frac=float(benchmark_payload.get("train_frac", 0.8)),
+        seed=int(benchmark_payload.get("seed", 42)),
+        qrf_n_estimators=int(benchmark_payload.get("qrf_n_estimators", 100)),
+        forest_n_estimators=int(benchmark_payload.get("forest_n_estimators", 200)),
+        forest_min_samples_leaf=int(benchmark_payload.get("forest_min_samples_leaf", 5)),
+        reweight_method=str(benchmark_payload.get("reweight_method", "ipf")),
+        reweight_initial_weight_mode=str(
+            benchmark_payload.get("reweight_initial_weight_mode", "uniform")
+        ),
+    )
+
+
+def load_source_frame(
+    config: FamilyBenchmarkConfig,
+    *,
+    frame_loader: FrameLoader | None = None,
+) -> pd.DataFrame:
+    if frame_loader is not None:
+        frame = frame_loader(config).copy()
+    elif config.source_name == "cps_asec":
+        dataset = load_cps_asec(config.source_year)
+        frame = dataset.persons.to_pandas().copy()
+    else:
+        raise ValueError(f"Unsupported source {config.source_name}")
+
+    if "age_bucket" not in frame.columns and any(
+        "age_bucket" in family.grouped_feature_sets[0]
+        or "age_bucket" in family.group_eval_columns
+        or any("age_bucket" in feature_set for feature_set in family.reweight_feature_sets)
+        for family in config.families.values()
+        if family.grouped_feature_sets or family.group_eval_columns or family.reweight_feature_sets
+    ):
+        frame["age_bucket"] = pd.cut(
+            pd.to_numeric(frame["age"], errors="coerce"),
+            bins=SOCIAL_SECURITY_SHARE_AGE_BINS,
+            labels=SOCIAL_SECURITY_SHARE_AGE_LABELS,
+            right=False,
+            include_lowest=True,
+        )
+    return frame
+
+
+def build_plan(
+    config: FamilyBenchmarkConfig,
+    *,
+    frame_loader: FrameLoader | None = None,
+) -> dict[str, Any]:
+    frame = load_source_frame(config, frame_loader=frame_loader)
+    family_summaries = []
+    for family_id in config.default_families:
+        family = config.families[family_id]
+        positive_rows = int((pd.to_numeric(frame[family.total_column], errors="coerce").fillna(0.0) > 0).sum())
+        family_summaries.append(
+            {
+                "family_id": family.family_id,
+                "description": family.description,
+                "total_column": family.total_column,
+                "component_columns": list(family.component_columns),
+                "positive_rows": positive_rows,
+                "grouped_feature_sets": [list(values) for values in family.grouped_feature_sets],
+                "qrf_condition_vars": list(family.qrf_condition_vars),
+                "reweight_feature_sets": [list(values) for values in family.reweight_feature_sets],
+            }
+        )
+    return {
+        "benchmark_id": config.benchmark_id,
+        "question": config.question,
+        "source_name": config.source_name,
+        "source_year": config.source_year,
+        "artifact_root": str(config.artifact_root),
+        "review_doc": str(config.review_doc),
+        "train_frac": config.train_frac,
+        "seed": config.seed,
+        "default_families": list(config.default_families),
+        "families": family_summaries,
+        "assumptions": list(config.assumptions),
+        "open_questions": list(config.open_questions),
+        "generated_at": _now_iso(),
+    }
+
+
+def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) -> tuple[Path, Path]:
+    config.artifact_root.mkdir(parents=True, exist_ok=True)
+    plan_json = config.artifact_root / "plan.json"
+    plan_md = config.artifact_root / "plan.md"
+    plan_json.write_text(json.dumps(plan, indent=2) + "\n")
+    lines = [
+        f"# {config.benchmark_id}",
+        "",
+        config.question,
+        "",
+        "## Source",
+        "",
+        f"- Source: {config.source_name}",
+        f"- Year: {config.source_year}",
+        f"- Train fraction: {config.train_frac}",
+        f"- Seed: {config.seed}",
+        "",
+        "## Families",
+        "",
+    ]
+    for family in plan["families"]:
+        lines.extend(
+            [
+                f"### {family['family_id']}",
+                "",
+                family["description"] or "No description.",
+                "",
+                f"- Positive rows: {family['positive_rows']}",
+                f"- Total column: {family['total_column']}",
+                f"- Components: {', '.join(family['component_columns'])}",
+                f"- QRF conditions: {', '.join(family['qrf_condition_vars'])}",
+                "",
+            ]
+        )
+    plan_md.write_text("\n".join(lines).rstrip() + "\n")
+    return plan_json, plan_md
+
+
+def _family_spec(
+    config: FamilyBenchmarkConfig,
+    family: FamilyBenchmarkFamilyConfig,
+) -> DecomposableFamilyBenchmarkSpec:
+    return DecomposableFamilyBenchmarkSpec(
+        total_column=family.total_column,
+        component_columns=family.component_columns,
+        grouped_feature_sets=family.grouped_feature_sets,
+        qrf_condition_vars=family.qrf_condition_vars,
+        implicit_component_column=family.implicit_component_column,
+        group_eval_columns=family.group_eval_columns,
+        qrf_n_estimators=config.qrf_n_estimators,
+        forest_n_estimators=config.forest_n_estimators,
+        forest_min_samples_leaf=config.forest_min_samples_leaf,
+        reweight_feature_sets=family.reweight_feature_sets,
+        reweight_method=config.reweight_method,
+        reweight_initial_weight_mode=config.reweight_initial_weight_mode,
+    )
+
+
+def _benchmark_summary(
+    result: FamilyImputationBenchmarkResult,
+) -> dict[str, Any]:
+    summary = result.to_dict()
+    post_reweight_ranking = sorted(
+        (
+            (method_name, method_payload.get("post_reweight_mean_component_total_relative_error"))
+            for method_name, method_payload in summary["methods"].items()
+        ),
+        key=lambda item: float("inf") if item[1] is None else item[1],
+    )
+    summary["post_reweight_total_error_ranking"] = [
+        {"method": method, "mean_component_total_relative_error": score}
+        for method, score in post_reweight_ranking
+    ]
+    return summary
+
+
+def write_benchmark_artifacts(
+    payload: dict[str, Any],
+    config: FamilyBenchmarkConfig,
+) -> tuple[Path, Path]:
+    config.artifact_root.mkdir(parents=True, exist_ok=True)
+    results_path = config.artifact_root / "results.json"
+    summary_path = config.artifact_root / "summary.md"
+    results_path.write_text(json.dumps(payload, indent=2) + "\n")
+
+    lines = [
+        f"# {config.benchmark_id}",
+        "",
+        config.question,
+        "",
+        "## Family Results",
+        "",
+    ]
+    for family in payload["families"]:
+        lines.append(f"### {family['family_id']}")
+        lines.append("")
+        ranking = family.get("post_reweight_total_error_ranking", [])
+        if ranking:
+            lines.append("Post-reweight mean component total relative error ranking:")
+            lines.append("")
+            for item in ranking:
+                lines.append(
+                    f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+                )
+            lines.append("")
+    summary_path.write_text("\n".join(lines).rstrip() + "\n")
+    return results_path, summary_path
+
+
+def run_benchmark(
+    config_path: str | Path = DEFAULT_CONFIG,
+    *,
+    families: list[str] | None = None,
+    frame_loader: FrameLoader | None = None,
+) -> dict[str, Any]:
+    config = load_config(config_path)
+    frame = load_source_frame(config, frame_loader=frame_loader)
+    selected_families = families or config.default_families
+    family_payloads = []
+    for family_id in selected_families:
+        family = config.families[family_id]
+        result = benchmark_decomposable_family_imputers(
+            frame,
+            spec=_family_spec(config, family),
+            train_frac=config.train_frac,
+            random_seed=config.seed,
+        )
+        family_payload = _benchmark_summary(result)
+        family_payload["family_id"] = family_id
+        family_payloads.append(family_payload)
+    payload = {
+        "benchmark_id": config.benchmark_id,
+        "question": config.question,
+        "source_name": config.source_name,
+        "source_year": config.source_year,
+        "selected_families": selected_families,
+        "families": family_payloads,
+        "generated_at": _now_iso(),
+    }
+    write_benchmark_artifacts(payload, config)
+    return payload
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="US family benchmark")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    plan_parser = subparsers.add_parser("plan", help="write plan artifacts only")
+    plan_parser.add_argument("--config", default=DEFAULT_CONFIG)
+
+    run_parser = subparsers.add_parser("run", help="run configured families")
+    run_parser.add_argument("--config", default=DEFAULT_CONFIG)
+    run_parser.add_argument("--families", nargs="+", default=None)
+
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.command == "plan":
+        config = load_config(args.config)
+        plan = build_plan(config)
+        write_plan_artifacts(plan, config)
+        return 0
+    if args.command == "run":
+        run_benchmark(args.config, families=args.families)
+        return 0
+    raise ValueError(f"Unknown command {args.command}")
+
+
+def main_plan() -> int:
+    return main(["plan"])
+
+
+def main_run() -> int:
+    return main(["run"])
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

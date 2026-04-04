@@ -1,0 +1,131 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from microplex_evals.us_family_benchmark import (
+    build_plan,
+    load_config,
+    run_benchmark,
+)
+
+
+def _toy_family_frame() -> pd.DataFrame:
+    rows: list[dict[str, float | str]] = []
+    for _ in range(12):
+        rows.append(
+            {
+                "age_bucket": "under_18",
+                "age": 12.0,
+                "sex": "female",
+                "weight": 1.0,
+                "social_security": 100.0,
+                "social_security_retirement": 0.0,
+                "social_security_disability": 0.0,
+                "social_security_survivors": 0.0,
+                "social_security_dependents": 100.0,
+            }
+        )
+        rows.append(
+            {
+                "age_bucket": "45_to_61",
+                "age": 45.0,
+                "sex": "male",
+                "weight": 1.0,
+                "social_security": 100.0,
+                "social_security_retirement": 0.0,
+                "social_security_disability": 100.0,
+                "social_security_survivors": 0.0,
+                "social_security_dependents": 0.0,
+            }
+        )
+        rows.append(
+            {
+                "age_bucket": "62_to_74",
+                "age": 70.0,
+                "sex": "female",
+                "weight": 1.0,
+                "social_security": 100.0,
+                "social_security_retirement": 100.0,
+                "social_security_disability": 0.0,
+                "social_security_survivors": 0.0,
+                "social_security_dependents": 0.0,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
+    repo_root = tmp_path / "repo"
+    repo_root.mkdir()
+    (repo_root / "pyproject.toml").write_text("[project]\nname='tmp'\nversion='0.0.0'\n")
+    config_path = repo_root / "family.toml"
+    config_path.write_text(
+        "\n".join(
+            [
+                'benchmark_id = "toy-family-benchmark"',
+                'question = "toy family benchmark"',
+                'artifact_root = "artifacts/toy-family"',
+                'review_doc = "reviews/toy-family.md"',
+                'default_families = ["social_security"]',
+                'assumptions = ["toy"]',
+                'open_questions = ["toy"]',
+                "",
+                "[source]",
+                'name = "cps_asec"',
+                "year = 2023",
+                "",
+                "[benchmark]",
+                "train_frac = 0.75",
+                "seed = 7",
+                "qrf_n_estimators = 20",
+                "forest_n_estimators = 40",
+                "forest_min_samples_leaf = 2",
+                'reweight_method = "ipf"',
+                'reweight_initial_weight_mode = "uniform"',
+                "",
+                "[families.social_security]",
+                'description = "toy social security family"',
+                'total_column = "social_security"',
+                'component_columns = ["social_security_retirement", "social_security_disability", "social_security_survivors", "social_security_dependents"]',
+                'grouped_feature_sets = [["age_bucket"]]',
+                'qrf_condition_vars = ["age", "sex", "social_security"]',
+                'implicit_component_column = "social_security_dependents"',
+                'group_eval_columns = ["age_bucket"]',
+                'reweight_feature_sets = [["age_bucket"], ["sex"]]',
+            ]
+        )
+        + "\n"
+    )
+    return repo_root, config_path
+
+
+def test_load_config_and_plan(tmp_path: Path):
+    _, config_path = _write_test_repo(tmp_path)
+    config = load_config(config_path)
+    assert config.benchmark_id == "toy-family-benchmark"
+    plan = build_plan(config, frame_loader=lambda _config: _toy_family_frame())
+    assert plan["default_families"] == ["social_security"]
+    assert plan["families"][0]["positive_rows"] == len(_toy_family_frame())
+
+
+def test_run_benchmark_writes_artifacts(tmp_path: Path):
+    repo_root, config_path = _write_test_repo(tmp_path)
+    payload = run_benchmark(
+        config_path,
+        frame_loader=lambda _config: _toy_family_frame(),
+    )
+    assert payload["selected_families"] == ["social_security"]
+    family_result = payload["families"][0]
+    assert family_result["family_id"] == "social_security"
+    assert "forest_share" in family_result["methods"]
+    assert "qrf" in family_result["methods"]
+    results_path = repo_root / "artifacts" / "toy-family" / "results.json"
+    summary_path = repo_root / "artifacts" / "toy-family" / "summary.md"
+    assert results_path.exists()
+    assert summary_path.exists()
+    saved = json.loads(results_path.read_text())
+    assert saved["benchmark_id"] == "toy-family-benchmark"
+    assert saved["families"][0]["family_id"] == "social_security"
