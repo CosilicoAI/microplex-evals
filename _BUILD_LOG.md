@@ -391,3 +391,26 @@ Append-only notes for agents working in `microplex-evals`.
     across families
   - Social Security alone is not a safe selector for general family-imputation
     method choice
+
+## 2026-04-04 PUF dividends observed-start A/B
+
+- Added a paired observed-start config:
+  - `benchmarks/us/imputation/family-benchmark-puf-dividends-observed-2026-04.toml`
+- Added review handoff:
+  - `reviews/us-family-benchmark-puf-dividends-observed-2026-04.md`
+- Current result:
+  - pre-reweight ranking:
+    - `forest_share`: `0.0276`
+    - `qrf`: `0.0431`
+    - `grouped_share`: `0.0672`
+  - post-reweight ranking:
+    - identical to pre-reweight for all methods
+  - IPF converged in `1` iteration from observed weights, so the configured
+    reweight surface was effectively already satisfied
+- Current read:
+  - the dividend blow-up came from the uniform-start contract, not from a
+    fundamental family-imputation failure
+  - the family benchmark should distinguish:
+    - record realism
+    - observed-start downstream stability
+    - uniform-start recoverability

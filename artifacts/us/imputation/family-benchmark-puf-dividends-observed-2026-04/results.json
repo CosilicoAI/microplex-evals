@@ -1,0 +1,218 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-dividends-observed-2026-04",
+  "question": "How much of the PUF dividend family benchmark blow-up comes from the uniform-weight initialization rather than the family-imputation methods themselves?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "selected_families": [
+    "dividends"
+  ],
+  "families": [
+    {
+      "spec": {
+        "total_column": "dividend_income",
+        "component_columns": [
+          "qualified_dividend_income",
+          "non_qualified_dividend_income"
+        ],
+        "grouped_feature_sets": [
+          [
+            "age_bucket"
+          ]
+        ],
+        "qrf_condition_vars": [
+          "age",
+          "is_male",
+          "dividend_income"
+        ],
+        "implicit_component_column": "non_qualified_dividend_income",
+        "weight_column": "weight",
+        "group_eval_columns": [
+          "age_bucket"
+        ],
+        "qrf_n_estimators": 100,
+        "forest_condition_vars": [],
+        "forest_n_estimators": 200,
+        "forest_min_samples_leaf": 5,
+        "reweight_feature_sets": [
+          [
+            "age_bucket"
+          ],
+          [
+            "is_male"
+          ]
+        ],
+        "reweight_method": "ipf",
+        "reweight_max_iter": 100,
+        "reweight_tol": 1e-06,
+        "reweight_initial_weight_mode": "observed"
+      },
+      "row_count": 171572,
+      "train_row_count": 137285,
+      "test_row_count": 34287,
+      "methods": {
+        "grouped_share": {
+          "component_total_relative_error": {
+            "qualified_dividend_income": 0.03012924394777998,
+            "non_qualified_dividend_income": 0.10421225992011429
+          },
+          "component_support_relative_error": {
+            "qualified_dividend_income": 0.0652621247460538,
+            "non_qualified_dividend_income": 0.718799274647413
+          },
+          "component_group_sum_mare": {
+            "qualified_dividend_income": 0.027329547945185412,
+            "non_qualified_dividend_income": 0.09527292622903911
+          },
+          "mean_component_total_relative_error": 0.06717075193394714,
+          "mean_component_support_relative_error": 0.39203069969673343,
+          "mean_component_group_sum_mare": 0.06130123708711226,
+          "post_reweight_component_total_relative_error": {
+            "qualified_dividend_income": 0.03012924394777998,
+            "non_qualified_dividend_income": 0.10421225992011429
+          },
+          "post_reweight_component_support_relative_error": {
+            "qualified_dividend_income": 0.06526212474605357,
+            "non_qualified_dividend_income": 0.7187992746474126
+          },
+          "post_reweight_component_group_sum_mare": {
+            "qualified_dividend_income": 0.027329547945185374,
+            "non_qualified_dividend_income": 0.09527292622903911
+          },
+          "post_reweight_mean_component_total_relative_error": 0.06717075193394714,
+          "post_reweight_mean_component_support_relative_error": 0.39203069969673304,
+          "post_reweight_mean_component_group_sum_mare": 0.06130123708711224,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 1.5173577752051889e-16,
+            "n_iterations": 1,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "observed"
+          }
+        },
+        "forest_share": {
+          "component_total_relative_error": {
+            "qualified_dividend_income": 0.012366674190024447,
+            "non_qualified_dividend_income": 0.042774357938482374
+          },
+          "component_support_relative_error": {
+            "qualified_dividend_income": 0.0652621247460538,
+            "non_qualified_dividend_income": 0.7153777653277412
+          },
+          "component_group_sum_mare": {
+            "qualified_dividend_income": 0.02338859466022594,
+            "non_qualified_dividend_income": 0.07275469494198099
+          },
+          "mean_component_total_relative_error": 0.02757051606425341,
+          "mean_component_support_relative_error": 0.3903199450368975,
+          "mean_component_group_sum_mare": 0.048071644801103465,
+          "post_reweight_component_total_relative_error": {
+            "qualified_dividend_income": 0.012366674190024447,
+            "non_qualified_dividend_income": 0.042774357938482145
+          },
+          "post_reweight_component_support_relative_error": {
+            "qualified_dividend_income": 0.06526212474605357,
+            "non_qualified_dividend_income": 0.7153777653277412
+          },
+          "post_reweight_component_group_sum_mare": {
+            "qualified_dividend_income": 0.02338859466022594,
+            "non_qualified_dividend_income": 0.07275469494198089
+          },
+          "post_reweight_mean_component_total_relative_error": 0.027570516064253297,
+          "post_reweight_mean_component_support_relative_error": 0.3903199450368974,
+          "post_reweight_mean_component_group_sum_mare": 0.048071644801103416,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 1.5173577752051889e-16,
+            "n_iterations": 1,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "observed"
+          }
+        },
+        "qrf": {
+          "component_total_relative_error": {
+            "qualified_dividend_income": 0.019341922407458943,
+            "non_qualified_dividend_income": 0.06690063145209835
+          },
+          "component_support_relative_error": {
+            "qualified_dividend_income": 0.023086668781491796,
+            "non_qualified_dividend_income": 0.09106447430017471
+          },
+          "component_group_sum_mare": {
+            "qualified_dividend_income": 0.02361497049241736,
+            "non_qualified_dividend_income": 0.07448418610433803
+          },
+          "mean_component_total_relative_error": 0.04312127692977864,
+          "mean_component_support_relative_error": 0.05707557154083325,
+          "mean_component_group_sum_mare": 0.049049578298377694,
+          "post_reweight_component_total_relative_error": {
+            "qualified_dividend_income": 0.019341922407458943,
+            "non_qualified_dividend_income": 0.06690063145209835
+          },
+          "post_reweight_component_support_relative_error": {
+            "qualified_dividend_income": 0.023086668781491796,
+            "non_qualified_dividend_income": 0.09106447430017471
+          },
+          "post_reweight_component_group_sum_mare": {
+            "qualified_dividend_income": 0.023614970492417453,
+            "non_qualified_dividend_income": 0.07448418610433796
+          },
+          "post_reweight_mean_component_total_relative_error": 0.04312127692977864,
+          "post_reweight_mean_component_support_relative_error": 0.05707557154083325,
+          "post_reweight_mean_component_group_sum_mare": 0.04904957829837771,
+          "reweighting_summary": {
+            "converged": true,
+            "max_error": 1.5173577752051889e-16,
+            "n_iterations": 1,
+            "target_count": 7,
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "method": "ipf",
+            "initial_weight_mode": "observed"
+          }
+        }
+      },
+      "pre_reweight_total_error_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.02757051606425341
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.04312127692977864
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.06717075193394714
+        }
+      ],
+      "post_reweight_total_error_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.027570516064253297
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.04312127692977864
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.06717075193394714
+        }
+      ],
+      "family_id": "dividends"
+    }
+  ],
+  "generated_at": "2026-04-04T14:01:13+00:00"
+}

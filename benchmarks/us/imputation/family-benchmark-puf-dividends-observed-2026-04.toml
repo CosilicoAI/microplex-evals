@@ -1,0 +1,43 @@
+benchmark_id = "us-family-benchmark-puf-dividends-observed-2026-04"
+question = "How much of the PUF dividend family benchmark blow-up comes from the uniform-weight initialization rather than the family-imputation methods themselves?"
+artifact_root = "artifacts/us/imputation/family-benchmark-puf-dividends-observed-2026-04"
+review_doc = "reviews/us-family-benchmark-puf-dividends-observed-2026-04.md"
+default_families = ["dividends"]
+
+assumptions = [
+  "The same PUF-backed dividend family is the right A/B to isolate reweight-initialization effects because the family definition is already fixed.",
+  "Observed-weight initialization is a valid downstream check even if it makes reweighting less interventionist than the uniform benchmark.",
+  "If the observed-weight variant stays close to the strong pre-reweight fit, the earlier blow-up should be interpreted as a contract problem rather than a family-imputation failure.",
+]
+
+open_questions = [
+  "Whether the dividend blow-up is mostly caused by uniform initialization rather than the age-plus-sex IPF surface itself.",
+  "Whether a family benchmark should report both observed-start and uniform-start post-reweight results by default.",
+  "Whether a future family-appropriate reweight surface should be selected per family rather than forced globally.",
+]
+
+[source]
+name = "puf"
+year = 2024
+
+[benchmark]
+train_frac = 0.8
+seed = 42
+qrf_n_estimators = 100
+forest_n_estimators = 200
+forest_min_samples_leaf = 5
+reweight_method = "ipf"
+reweight_initial_weight_mode = "observed"
+
+[families.dividends]
+description = "PUF-backed two-way dividend split using qualified and non-qualified components."
+total_column = "dividend_income"
+component_columns = [
+  "qualified_dividend_income",
+  "non_qualified_dividend_income",
+]
+grouped_feature_sets = [["age_bucket"]]
+qrf_condition_vars = ["age", "is_male", "dividend_income"]
+implicit_component_column = "non_qualified_dividend_income"
+group_eval_columns = ["age_bucket"]
+reweight_feature_sets = [["age_bucket"], ["is_male"]]
