@@ -414,3 +414,35 @@ Append-only notes for agents working in `microplex-evals`.
     - record realism
     - observed-start downstream stability
     - uniform-start recoverability
+
+## 2026-04-04 dividend benchmark multi-mode cleanup
+
+- Generalized `us_family_benchmark.py` so one config can run multiple
+  `reweight_initial_weight_modes` side by side and write them into the same
+  saved result payload.
+- Updated the main dividend benchmark config to report:
+  - `uniform`
+  - `observed`
+- Reran the main dividend benchmark and rewrote:
+  - `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/results.json`
+  - `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/summary.md`
+  - `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/plan.json`
+  - `artifacts/us/imputation/family-benchmark-puf-dividends-2026-04/plan.md`
+- Current two-mode read from the unified artifact:
+  - `uniform` still blows up post-reweight:
+    - `forest_share`: `10.3310`
+    - `qrf`: `10.5327`
+    - `grouped_share`: `11.4146`
+  - `observed` remains stable:
+    - pre and post are identical for all methods
+- Removed the now-redundant standalone observed-start dividend benchmark:
+  - `benchmarks/us/imputation/family-benchmark-puf-dividends-observed-2026-04.toml`
+  - `reviews/us-family-benchmark-puf-dividends-observed-2026-04.md`
+  - `artifacts/us/imputation/family-benchmark-puf-dividends-observed-2026-04/`
+- Current read:
+  - family benchmarks should distinguish:
+    - record realism
+    - observed-start downstream stability
+    - uniform-start recoverability
+  - but they should do so inside one contract when the family definition is the
+    same, instead of duplicating configs and artifacts

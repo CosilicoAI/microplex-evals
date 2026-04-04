@@ -8,6 +8,7 @@ Which decomposable-family imputers best preserve record realism and post-reweigh
 - Year: 2024
 - Train fraction: 0.8
 - Seed: 42
+- Reweight starts: uniform, observed
 
 ## Families
 

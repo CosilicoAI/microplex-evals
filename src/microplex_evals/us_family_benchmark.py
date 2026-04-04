@@ -66,6 +66,7 @@ class FamilyBenchmarkConfig:
     forest_min_samples_leaf: int
     reweight_method: str
     reweight_initial_weight_mode: str
+    reweight_initial_weight_modes: tuple[str, ...]
 
 
 FrameLoader = Callable[[FamilyBenchmarkConfig], pd.DataFrame]
@@ -119,6 +120,16 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConf
                 for feature_set in family_payload.get("reweight_feature_sets", [])
             ),
         )
+    reweight_initial_weight_mode = str(
+        benchmark_payload.get("reweight_initial_weight_mode", "uniform")
+    )
+    reweight_initial_weight_modes = tuple(
+        str(value)
+        for value in benchmark_payload.get(
+            "reweight_initial_weight_modes",
+            [reweight_initial_weight_mode],
+        )
+    )
     return FamilyBenchmarkConfig(
         path=config_path,
         repo_root=repo_root,
@@ -138,9 +149,8 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConf
         forest_n_estimators=int(benchmark_payload.get("forest_n_estimators", 200)),
         forest_min_samples_leaf=int(benchmark_payload.get("forest_min_samples_leaf", 5)),
         reweight_method=str(benchmark_payload.get("reweight_method", "ipf")),
-        reweight_initial_weight_mode=str(
-            benchmark_payload.get("reweight_initial_weight_mode", "uniform")
-        ),
+        reweight_initial_weight_mode=reweight_initial_weight_mode,
+        reweight_initial_weight_modes=reweight_initial_weight_modes,
     )
 
 
@@ -208,6 +218,7 @@ def build_plan(
         "train_frac": config.train_frac,
         "seed": config.seed,
         "default_families": list(config.default_families),
+        "reweight_initial_weight_modes": list(config.reweight_initial_weight_modes),
         "families": family_summaries,
         "assumptions": list(config.assumptions),
         "open_questions": list(config.open_questions),
@@ -231,6 +242,7 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
         f"- Year: {config.source_year}",
         f"- Train fraction: {config.train_frac}",
         f"- Seed: {config.seed}",
+        f"- Reweight starts: {', '.join(plan['reweight_initial_weight_modes'])}",
         "",
         "## Families",
         "",
@@ -256,6 +268,8 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
 def _family_spec(
     config: FamilyBenchmarkConfig,
     family: FamilyBenchmarkFamilyConfig,
+    *,
+    reweight_initial_weight_mode: str,
 ) -> DecomposableFamilyBenchmarkSpec:
     return DecomposableFamilyBenchmarkSpec(
         total_column=family.total_column,
@@ -269,7 +283,7 @@ def _family_spec(
         forest_min_samples_leaf=config.forest_min_samples_leaf,
         reweight_feature_sets=family.reweight_feature_sets,
         reweight_method=config.reweight_method,
-        reweight_initial_weight_mode=config.reweight_initial_weight_mode,
+        reweight_initial_weight_mode=reweight_initial_weight_mode,
     )
 
 
@@ -316,65 +330,75 @@ def write_benchmark_artifacts(
         "",
         config.question,
         "",
+        f"Reweight starts: {', '.join(payload.get('reweight_initial_weight_modes', [])) or config.reweight_initial_weight_mode}",
+        "",
         "## Family Results",
         "",
     ]
     for family in payload["families"]:
         lines.append(f"### {family['family_id']}")
         lines.append("")
-        methods = family.get("methods", {})
-        pre_ranking = family.get("pre_reweight_total_error_ranking")
-        if pre_ranking is None:
-            pre_ranking = [
-                {
-                    "method": method,
-                    "mean_component_total_relative_error": metrics.get(
-                        "mean_component_total_relative_error"
-                    ),
-                }
-                for method, metrics in methods.items()
-            ]
-            pre_ranking.sort(
-                key=lambda item: (
-                    float("inf")
-                    if item["mean_component_total_relative_error"] is None
-                    else item["mean_component_total_relative_error"]
-                )
-            )
-        if pre_ranking:
-            lines.append("Pre-reweight mean component total relative error ranking:")
+        mode_payloads = family.get("reweight_mode_results")
+        if mode_payloads is None:
+            mode_payloads = {
+                family.get("reweight_initial_weight_mode", config.reweight_initial_weight_mode): family
+            }
+        for reweight_mode, mode_payload in mode_payloads.items():
+            lines.append(f"#### {reweight_mode}")
             lines.append("")
-            for item in pre_ranking:
-                lines.append(
-                    f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+            methods = mode_payload.get("methods", {})
+            pre_ranking = mode_payload.get("pre_reweight_total_error_ranking")
+            if pre_ranking is None:
+                pre_ranking = [
+                    {
+                        "method": method,
+                        "mean_component_total_relative_error": metrics.get(
+                            "mean_component_total_relative_error"
+                        ),
+                    }
+                    for method, metrics in methods.items()
+                ]
+                pre_ranking.sort(
+                    key=lambda item: (
+                        float("inf")
+                        if item["mean_component_total_relative_error"] is None
+                        else item["mean_component_total_relative_error"]
+                    )
                 )
-            lines.append("")
-        ranking = family.get("post_reweight_total_error_ranking")
-        if ranking is None:
-            ranking = [
-                {
-                    "method": method,
-                    "mean_component_total_relative_error": metrics.get(
-                        "post_reweight_mean_component_total_relative_error"
-                    ),
-                }
-                for method, metrics in methods.items()
-            ]
-            ranking.sort(
-                key=lambda item: (
-                    float("inf")
-                    if item["mean_component_total_relative_error"] is None
-                    else item["mean_component_total_relative_error"]
+            if pre_ranking:
+                lines.append("Pre-reweight mean component total relative error ranking:")
+                lines.append("")
+                for item in pre_ranking:
+                    lines.append(
+                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+                    )
+                lines.append("")
+            ranking = mode_payload.get("post_reweight_total_error_ranking")
+            if ranking is None:
+                ranking = [
+                    {
+                        "method": method,
+                        "mean_component_total_relative_error": metrics.get(
+                            "post_reweight_mean_component_total_relative_error"
+                        ),
+                    }
+                    for method, metrics in methods.items()
+                ]
+                ranking.sort(
+                    key=lambda item: (
+                        float("inf")
+                        if item["mean_component_total_relative_error"] is None
+                        else item["mean_component_total_relative_error"]
+                    )
                 )
-            )
-        if ranking:
-            lines.append("Post-reweight mean component total relative error ranking:")
-            lines.append("")
-            for item in ranking:
-                lines.append(
-                    f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
-                )
-            lines.append("")
+            if ranking:
+                lines.append("Post-reweight mean component total relative error ranking:")
+                lines.append("")
+                for item in ranking:
+                    lines.append(
+                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+                    )
+                lines.append("")
     summary_path.write_text("\n".join(lines).rstrip() + "\n")
     return results_path, summary_path
 
@@ -391,14 +415,27 @@ def run_benchmark(
     family_payloads = []
     for family_id in selected_families:
         family = config.families[family_id]
-        result = benchmark_decomposable_family_imputers(
-            frame,
-            spec=_family_spec(config, family),
-            train_frac=config.train_frac,
-            random_seed=config.seed,
-        )
-        family_payload = _benchmark_summary(result)
-        family_payload["family_id"] = family_id
+        mode_results: dict[str, dict[str, Any]] = {}
+        for reweight_mode in config.reweight_initial_weight_modes:
+            result = benchmark_decomposable_family_imputers(
+                frame,
+                spec=_family_spec(
+                    config,
+                    family,
+                    reweight_initial_weight_mode=reweight_mode,
+                ),
+                train_frac=config.train_frac,
+                random_seed=config.seed,
+            )
+            mode_payload = _benchmark_summary(result)
+            mode_payload["reweight_initial_weight_mode"] = reweight_mode
+            mode_results[reweight_mode] = mode_payload
+        primary_mode = config.reweight_initial_weight_modes[0]
+        family_payload = {
+            **mode_results[primary_mode],
+            "family_id": family_id,
+            "reweight_mode_results": mode_results,
+        }
         family_payloads.append(family_payload)
     payload = {
         "benchmark_id": config.benchmark_id,
@@ -406,6 +443,7 @@ def run_benchmark(
         "source_name": config.source_name,
         "source_year": config.source_year,
         "selected_families": selected_families,
+        "reweight_initial_weight_modes": list(config.reweight_initial_weight_modes),
         "families": family_payloads,
         "generated_at": _now_iso(),
     }

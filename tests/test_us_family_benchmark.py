@@ -86,6 +86,7 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
                 "forest_min_samples_leaf = 2",
                 'reweight_method = "ipf"',
                 'reweight_initial_weight_mode = "uniform"',
+                'reweight_initial_weight_modes = ["uniform", "observed"]',
                 "",
                 "[families.social_security]",
                 'description = "toy social security family"',
@@ -107,8 +108,10 @@ def test_load_config_and_plan(tmp_path: Path):
     _, config_path = _write_test_repo(tmp_path)
     config = load_config(config_path)
     assert config.benchmark_id == "toy-family-benchmark"
+    assert config.reweight_initial_weight_modes == ("uniform", "observed")
     plan = build_plan(config, frame_loader=lambda _config: _toy_family_frame())
     assert plan["default_families"] == ["social_security"]
+    assert plan["reweight_initial_weight_modes"] == ["uniform", "observed"]
     assert plan["families"][0]["positive_rows"] == len(_toy_family_frame())
 
 
@@ -119,10 +122,12 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
         frame_loader=lambda _config: _toy_family_frame(),
     )
     assert payload["selected_families"] == ["social_security"]
+    assert payload["reweight_initial_weight_modes"] == ["uniform", "observed"]
     family_result = payload["families"][0]
     assert family_result["family_id"] == "social_security"
     assert "forest_share" in family_result["methods"]
     assert "qrf" in family_result["methods"]
+    assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
     results_path = repo_root / "artifacts" / "toy-family" / "results.json"
     summary_path = repo_root / "artifacts" / "toy-family" / "summary.md"
     assert results_path.exists()
@@ -131,6 +136,8 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert saved["benchmark_id"] == "toy-family-benchmark"
     assert saved["families"][0]["family_id"] == "social_security"
     summary_text = summary_path.read_text()
+    assert "#### uniform" in summary_text
+    assert "#### observed" in summary_text
     assert "Pre-reweight mean component total relative error ranking" in summary_text
     assert "Post-reweight mean component total relative error ranking" in summary_text
 

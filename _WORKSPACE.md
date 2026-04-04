@@ -55,6 +55,7 @@ This repo should not own yet:
 12. The clean method benchmark should support named scale profiles on the same mission-shaped contract, so row-count and width stress stay in the main evaluation loop rather than splitting into a separate benchmark family.
 13. On the current stacked survey source, the usable max-row SIPP slice is capped well below raw source rows once the full predictor surface is enforced; row-scale claims should use post-dropna usable rows, not raw file counts.
 14. Decomposable-family imputation screening belongs in `microplex-evals` even when the underlying runtime helpers live in `microplex-us`; this repo owns the benchmark contract and artifactized comparison.
+15. Family benchmarks may need to report multiple downstream reweight starts side by side when those starts answer meaningfully different questions, rather than cloning whole configs for each start mode.
 
 ## Known open questions
 
@@ -69,6 +70,7 @@ This repo should not own yet:
 9. Is a heavier boosted tree library still worth testing after the `zi_gbdt` baseline lost badly to `zi_qrf`, or should effort shift directly to zero-head ablations and target-coupled `zi_qrf` work?
 10. Given that `gbdt_head` won the isolated head benchmark but lost the full transfer check, what head properties actually transfer to full-method gains on the widened mission surface?
 11. How quickly does the current forest-per-target design become operationally unacceptable as the benchmark moves from `~275k` train rows toward million-row mission surfaces?
+12. Which family-specific reweight surfaces are worth benchmarking once a generic demographic IPF surface clearly behaves differently across families and start modes?
 
 ## High-signal files
 

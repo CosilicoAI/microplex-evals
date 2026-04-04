@@ -10,6 +10,10 @@
   "default_families": [
     "dividends"
   ],
+  "reweight_initial_weight_modes": [
+    "uniform",
+    "observed"
+  ],
   "families": [
     {
       "family_id": "dividends",
@@ -43,12 +47,13 @@
   "assumptions": [
     "PUF dividend component columns are source-backed enough to serve as a second decomposable-family benchmark after Social Security.",
     "A PUF-backed dividend benchmark is a useful cross-check on whether family-imputation method rankings generalize beyond the CPS-backed Social Security example.",
-    "Post-reweight comparisons should again start from uniform weights so the reweight stage remains informative."
+    "The dividend family benchmark should report both uniform-start recoverability and observed-start downstream stability because they answer different questions."
   ],
   "open_questions": [
-    "Whether the post-reweight aggregate winner on Social Security also wins on a simpler two-component family.",
+    "Whether the post-reweight aggregate winner on Social Security also wins on a simpler two-component family under both reweight starts.",
     "Whether QRF retains its support-realism edge on qualified-vs-non-qualified dividends.",
-    "Whether age-plus-sex is already enough for the dividend split or if richer PUF-shared features are needed."
+    "Whether age-plus-sex is already enough for the dividend split or if richer PUF-shared features are needed.",
+    "Whether the dividend family needs a family-specific reweight surface instead of the current demographic IPF surface."
   ],
-  "generated_at": "2026-04-04T13:30:00+00:00"
+  "generated_at": "2026-04-04T15:00:15+00:00"
 }
