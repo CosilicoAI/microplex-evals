@@ -1,0 +1,49 @@
+benchmark_id = "us-family-benchmark-puf-dividends-sampled-2026-04"
+question = "Does the new support-aware forest challenger survive a cheap observed-start directional screen on the PUF-backed qualified-vs-non-qualified dividend split?"
+artifact_root = "artifacts/us/imputation/family-benchmark-puf-dividends-sampled-2026-04"
+review_doc = "reviews/us-family-benchmark-puf-dividends-sampled-2026-04.md"
+default_families = ["dividends"]
+
+assumptions = [
+  "A sampled observed-start directional screen is sufficient to decide whether a new family-imputation challenger merits the full repeated PUF dividend benchmark.",
+  "Using a fixed sample of positive-family PUF rows is acceptable for a reproducible gating run so long as the artifact records both source-positive and benchmark-used row counts.",
+  "Observed-start is the right first screen because uniform-start is still mostly a surface-adequacy diagnostic on the PUF families.",
+]
+
+open_questions = [
+  "Whether qrf_augmented_sparse_forest_share preserves its Social Security gains on a sampled PUF dividend family screen.",
+  "Whether the new challenger can materially improve aggregate realism without losing too much support realism relative to qrf on dividends.",
+  "Whether a 2,000-row positive-family sample is already stable enough to justify or reject a full rerun.",
+]
+
+[source]
+name = "puf"
+year = 2024
+
+[benchmark]
+train_frac = 0.8
+target_frac = 0.1
+repeat_count = 1
+repeat_seed_step = 1
+seed = 42
+max_positive_rows = 2000
+positive_row_sample_seed = 20260404
+qrf_n_estimators = 100
+forest_n_estimators = 200
+forest_min_samples_leaf = 5
+reweight_method = "ipf"
+reweight_initial_weight_mode = "observed"
+reweight_initial_weight_modes = ["observed"]
+
+[families.dividends]
+description = "Sampled PUF-backed two-way dividend split using qualified and non-qualified components."
+total_column = "dividend_income"
+component_columns = [
+  "qualified_dividend_income",
+  "non_qualified_dividend_income",
+]
+grouped_feature_sets = [["age_bucket"]]
+qrf_condition_vars = ["age", "is_male", "dividend_income"]
+implicit_component_column = "non_qualified_dividend_income"
+group_eval_columns = ["age_bucket"]
+reweight_feature_sets = [["age_bucket"], ["is_male"]]

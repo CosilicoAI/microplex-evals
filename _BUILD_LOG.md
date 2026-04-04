@@ -647,6 +647,34 @@ Append-only notes for agents working in `microplex-evals`.
   - `qrf_support_masked_forest_share` is the strongest support-aware method on
     the current field, but it is too brittle on aggregate/downstream behavior
     to beat incumbent `qrf`
-  - another benchmark-contract redesign is not justified yet
-  - the next high-signal step is another model iteration, not another scoring
-    rewrite
+- another benchmark-contract redesign is not justified yet
+- the next high-signal step is another model iteration, not another scoring
+  rewrite
+
+## 2026-04-04 sampled PUF challenger gate
+
+- Added two cheap observed-start sampled configs to gate new challengers before
+  paying for the full repeated PUF reruns:
+  - `family-benchmark-puf-dividends-sampled-2026-04.toml`
+  - `family-benchmark-puf-interest-sampled-2026-04.toml`
+- Each screen uses:
+  - `repeat_count = 1`
+  - `reweight_initial_weight_modes = ["observed"]`
+  - `max_positive_rows = 2000`
+- Result:
+  - the new `qrf_augmented_sparse_forest_share` challenger does not survive the
+    PUF gate
+  - on sampled dividends:
+    - `qrf_augmented_sparse_forest_share` keeps strong pre-reweight aggregate
+      realism
+    - but it remains far behind `qrf` on support and
+      observed-start excess-over-oracle
+  - on sampled interest:
+    - `qrf_augmented_sparse_forest_share` again keeps strong aggregate realism
+    - but still loses clearly to `qrf` on support and
+      observed-start excess-over-oracle
+- Current read:
+  - the Social Security directional gain was real but does not generalize well
+    enough to justify a full PUF rerun for this challenger
+  - the next model iteration should continue from the aggregate/support
+    frontier, not from more benchmark-contract work

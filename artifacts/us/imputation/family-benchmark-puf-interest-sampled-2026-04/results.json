@@ -1,0 +1,2756 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-interest-sampled-2026-04",
+  "question": "Does the new support-aware forest challenger survive a cheap observed-start directional screen on the PUF-backed taxable-vs-tax-exempt interest split?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "selected_families": [
+    "interest"
+  ],
+  "reweight_initial_weight_modes": [
+    "observed"
+  ],
+  "families": [
+    {
+      "spec": {
+        "total_column": "interest_family_income",
+        "component_columns": [
+          "taxable_interest_income",
+          "tax_exempt_interest_income"
+        ],
+        "grouped_feature_sets": [
+          [
+            "age_bucket"
+          ]
+        ],
+        "qrf_condition_vars": [
+          "age",
+          "is_male",
+          "interest_family_income"
+        ],
+        "implicit_component_column": "tax_exempt_interest_income",
+        "weight_column": "weight",
+        "group_eval_columns": [
+          "age_bucket"
+        ],
+        "qrf_n_estimators": 100,
+        "forest_condition_vars": [],
+        "forest_n_estimators": 200,
+        "forest_min_samples_leaf": 5,
+        "support_gate_probability_threshold": 0.2,
+        "forest_share_min_component_share": 0.05,
+        "qrf_support_augmentation_max_extra_components": 1,
+        "reweight_feature_sets": [
+          [
+            "age_bucket"
+          ],
+          [
+            "is_male"
+          ]
+        ],
+        "reweight_method": "ipf",
+        "reweight_max_iter": 100,
+        "reweight_tol": 1e-06,
+        "reweight_initial_weight_mode": "observed"
+      },
+      "row_count": 2000,
+      "train_row_count": 1600,
+      "eval_row_count": 200,
+      "target_row_count": 200,
+      "methods": {
+        "grouped_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.7266549616778972,
+            "taxable_interest_income": 0.46319299160605115
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 4.285935385656295,
+            "taxable_interest_income": 0.00036159216325346754
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.6256073429410677,
+            "taxable_interest_income": 0.2905902659961343
+          },
+          "mean_component_total_relative_error": 0.5949239766419742,
+          "mean_component_support_relative_error": 2.143148488909774,
+          "mean_component_group_sum_mare": 0.45809880446860096,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.4420685034340679,
+            "taxable_interest_income": 0.143236901290344
+          },
+          "pre_target_mean_component_total_relative_error": 0.292652702362206,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.65848236464128,
+            "taxable_interest_income": 0.3126176374893626
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 5.670140166840432,
+            "taxable_interest_income": 0.0008313817283182822
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.49925267909338517,
+            "taxable_interest_income": 0.3574836020389695
+          },
+          "post_reweight_mean_component_total_relative_error": 0.4855500010653213,
+          "post_reweight_mean_component_support_relative_error": 2.835485774284375,
+          "post_reweight_mean_component_group_sum_mare": 0.42836814056617734,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": 0.21641386120721207,
+            "taxable_interest_income": 0.1693807361990186
+          },
+          "post_reweight_mean_component_total_error_lift": 0.19289729870311534,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.4107125684890044,
+            "taxable_interest_income": -0.22113003226147238
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.09479126811376601,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.5949239766419742,
+              "worst": 0.5949239766419742
+            },
+            "mean_component_support_relative_error": {
+              "median": 2.143148488909774,
+              "worst": 2.143148488909774
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.45809880446860096,
+              "worst": 0.45809880446860096
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.292652702362206,
+              "worst": 0.292652702362206
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.4855500010653213,
+              "worst": 0.4855500010653213
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 2.835485774284375,
+              "worst": 2.835485774284375
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.42836814056617734,
+              "worst": 0.42836814056617734
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.19289729870311534,
+              "worst": 0.19289729870311534
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.09479126811376601,
+              "worst": 0.09479126811376601
+            }
+          }
+        },
+        "forest_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.00874105270709891,
+            "taxable_interest_income": 0.005571825098170754
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 3.4584221357690588,
+            "taxable_interest_income": 0.00036159216325346754
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.3292891384027765,
+            "taxable_interest_income": 0.10947911974159581
+          },
+          "mean_component_total_relative_error": 0.0071564389026348325,
+          "mean_component_support_relative_error": 1.729391863966156,
+          "mean_component_group_sum_mare": 0.21938412907218616,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0589669695089419,
+            "taxable_interest_income": 0.22302321583517493
+          },
+          "pre_target_mean_component_total_relative_error": 0.6409950926720585,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.26265720225290623,
+            "taxable_interest_income": 0.537380270845479
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 4.758939516052963,
+            "taxable_interest_income": 0.0008313817283182822
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 1.2037004850400574,
+            "taxable_interest_income": 0.4775719815112233
+          },
+          "post_reweight_mean_component_total_relative_error": 0.4000187365491926,
+          "post_reweight_mean_component_support_relative_error": 2.3798854488906405,
+          "post_reweight_mean_component_group_sum_mare": 0.8406362332756404,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7963097672560356,
+            "taxable_interest_income": 0.3143570550103041
+          },
+          "post_reweight_mean_component_total_error_lift": -0.24097635612286578,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.014887406100630635,
+            "taxable_interest_income": 0.003632601094644028
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.009260003597637331,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.0071564389026348325,
+              "worst": 0.0071564389026348325
+            },
+            "mean_component_support_relative_error": {
+              "median": 1.729391863966156,
+              "worst": 1.729391863966156
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.21938412907218616,
+              "worst": 0.21938412907218616
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.6409950926720585,
+              "worst": 0.6409950926720585
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.4000187365491926,
+              "worst": 0.4000187365491926
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 2.3798854488906405,
+              "worst": 2.3798854488906405
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.8406362332756404,
+              "worst": 0.8406362332756404
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": -0.24097635612286578,
+              "worst": -0.24097635612286578
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.009260003597637331,
+              "worst": 0.009260003597637331
+            }
+          }
+        },
+        "sparse_forest_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.008084027297624051,
+            "taxable_interest_income": 0.005153016198451509
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 1.7392816869643668,
+            "taxable_interest_income": 0.00036159216325346754
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.3289706025093326,
+            "taxable_interest_income": 0.1093764880989354
+          },
+          "mean_component_total_relative_error": 0.00661852174803778,
+          "mean_component_support_relative_error": 0.8698216395638101,
+          "mean_component_group_sum_mare": 0.219173545304134,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0576258982671138,
+            "taxable_interest_income": 0.22269598778563218
+          },
+          "pre_target_mean_component_total_relative_error": 0.640160943026373,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.26182074775276065,
+            "taxable_interest_income": 0.5371761717893834
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 2.2001528495553115,
+            "taxable_interest_income": 0.0008313817283182822
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 1.2030347154766554,
+            "taxable_interest_income": 0.4774378702758751
+          },
+          "post_reweight_mean_component_total_relative_error": 0.399498459771072,
+          "post_reweight_mean_component_support_relative_error": 1.1004921156418148,
+          "post_reweight_mean_component_group_sum_mare": 0.8402362928762652,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7958051505143532,
+            "taxable_interest_income": 0.3144801840037512
+          },
+          "post_reweight_mean_component_total_error_lift": -0.24066248325530099,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.014050951600485057,
+            "taxable_interest_income": 0.0034285020385483866
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.008739726819516722,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.00661852174803778,
+              "worst": 0.00661852174803778
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.8698216395638101,
+              "worst": 0.8698216395638101
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.219173545304134,
+              "worst": 0.219173545304134
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.640160943026373,
+              "worst": 0.640160943026373
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.399498459771072,
+              "worst": 0.399498459771072
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 1.1004921156418148,
+              "worst": 1.1004921156418148
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.8402362928762652,
+              "worst": 0.8402362928762652
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": -0.24066248325530099,
+              "worst": -0.24066248325530099
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.008739726819516722,
+              "worst": 0.008739726819516722
+            }
+          }
+        },
+        "support_gated_forest_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.0032106718020762214,
+            "taxable_interest_income": 0.00204658435639773
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 0.9932432622913854,
+            "taxable_interest_income": 0.00036159216325346754
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.1566120459839724,
+            "taxable_interest_income": 0.09785217981951809
+          },
+          "mean_component_total_relative_error": 0.0026286280792369755,
+          "mean_component_support_relative_error": 0.49680242722731943,
+          "mean_component_group_sum_mare": 0.12723211290174524,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0476787686553268,
+            "taxable_interest_income": 0.22026883871264413
+          },
+          "pre_target_mean_component_total_relative_error": 0.6339738036839855,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2559610292723184,
+            "taxable_interest_income": 0.5357463713511824
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 1.4945561609840585,
+            "taxable_interest_income": 0.0008313817283182822
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 1.0336653521359465,
+            "taxable_interest_income": 0.47554032735870194
+          },
+          "post_reweight_mean_component_total_relative_error": 0.3958537003117504,
+          "post_reweight_mean_component_support_relative_error": 0.7476937713561884,
+          "post_reweight_mean_component_group_sum_mare": 0.7546028397473242,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7917177393830084,
+            "taxable_interest_income": 0.3154775326385383
+          },
+          "post_reweight_mean_component_total_error_lift": -0.23812010337223505,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.008191233120042801,
+            "taxable_interest_income": 0.00199870160034743
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.005094967360195116,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.0026286280792369755,
+              "worst": 0.0026286280792369755
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.49680242722731943,
+              "worst": 0.49680242722731943
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.12723211290174524,
+              "worst": 0.12723211290174524
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.6339738036839855,
+              "worst": 0.6339738036839855
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.3958537003117504,
+              "worst": 0.3958537003117504
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.7476937713561884,
+              "worst": 0.7476937713561884
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.7546028397473242,
+              "worst": 0.7546028397473242
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": -0.23812010337223505,
+              "worst": -0.23812010337223505
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.005094967360195116,
+              "worst": 0.005094967360195116
+            }
+          }
+        },
+        "qrf_support_masked_forest_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.4506598422821405,
+            "taxable_interest_income": 0.2872649215266828
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 0.262473218313036,
+            "taxable_interest_income": 0.0001891323081865288
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.5021515937435429,
+            "taxable_interest_income": 0.21644089661318358
+          },
+          "mean_component_total_relative_error": 0.36896238190441166,
+          "mean_component_support_relative_error": 0.13133117531061125,
+          "mean_component_group_sum_mare": 0.3592962451783632,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.12127214088344153,
+            "taxable_interest_income": 0.005778983680471463
+          },
+          "pre_target_mean_component_total_relative_error": 0.0635255622819565,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.3846450883996375,
+            "taxable_interest_income": 0.37943529415203425
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 0.3125589076051678,
+            "taxable_interest_income": 0.00014756168839511868
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.4718775548507477,
+            "taxable_interest_income": 0.3719062350267448
+          },
+          "post_reweight_mean_component_total_relative_error": 0.3820401912758359,
+          "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+          "post_reweight_mean_component_group_sum_mare": 0.42189189493874624,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": 0.263372947516196,
+            "taxable_interest_income": 0.3736563104715628
+          },
+          "post_reweight_mean_component_total_error_lift": 0.3185146289938794,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.13687529224736192,
+            "taxable_interest_income": -0.15431237559880073
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.008718541675719407,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.36896238190441166,
+              "worst": 0.36896238190441166
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.13133117531061125,
+              "worst": 0.13133117531061125
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.3592962451783632,
+              "worst": 0.3592962451783632
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.0635255622819565,
+              "worst": 0.0635255622819565
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.3820401912758359,
+              "worst": 0.3820401912758359
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.15635323464678147,
+              "worst": 0.15635323464678147
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.42189189493874624,
+              "worst": 0.42189189493874624
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.3185146289938794,
+              "worst": 0.3185146289938794
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": -0.008718541675719407,
+              "worst": -0.008718541675719407
+            }
+          }
+        },
+        "qrf_augmented_sparse_forest_share": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.008371289611009533,
+            "taxable_interest_income": 0.005336126336453534
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 1.9401267196662166,
+            "taxable_interest_income": 0.00036159216325346754
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.3289977001538054,
+            "taxable_interest_income": 0.10936525553070116
+          },
+          "mean_component_total_relative_error": 0.0068537079737315335,
+          "mean_component_support_relative_error": 0.970244155914735,
+          "mean_component_group_sum_mare": 0.21918147784225328,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0582122366671007,
+            "taxable_interest_income": 0.22283905726994846
+          },
+          "pre_target_mean_component_total_relative_error": 0.6405256469685245,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2621609058634912,
+            "taxable_interest_income": 0.5372591720593458
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 2.4214265500148255,
+            "taxable_interest_income": 0.0008313817283182822
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 1.2033802765171613,
+            "taxable_interest_income": 0.4774911375198428
+          },
+          "post_reweight_mean_component_total_relative_error": 0.39971003896141855,
+          "post_reweight_mean_component_support_relative_error": 1.2111289658715718,
+          "post_reweight_mean_component_group_sum_mare": 0.840435707018502,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7960513308036095,
+            "taxable_interest_income": 0.31442011478939735
+          },
+          "post_reweight_mean_component_total_error_lift": -0.24081560800710605,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": 0.014391109711215627,
+            "taxable_interest_income": 0.0035115023085108277
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.008951306009863227,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.0068537079737315335,
+              "worst": 0.0068537079737315335
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.970244155914735,
+              "worst": 0.970244155914735
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.21918147784225328,
+              "worst": 0.21918147784225328
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.6405256469685245,
+              "worst": 0.6405256469685245
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.39971003896141855,
+              "worst": 0.39971003896141855
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 1.2111289658715718,
+              "worst": 1.2111289658715718
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.840435707018502,
+              "worst": 0.840435707018502
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": -0.24081560800710605,
+              "worst": -0.24081560800710605
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.008951306009863227,
+              "worst": 0.008951306009863227
+            }
+          }
+        },
+        "qrf": {
+          "component_total_relative_error": {
+            "tax_exempt_interest_income": 0.25839073958857933,
+            "taxable_interest_income": 0.16470647829469676
+          },
+          "component_support_relative_error": {
+            "tax_exempt_interest_income": 0.262473218313036,
+            "taxable_interest_income": 0.0001891323081865288
+          },
+          "component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.48224168184826616,
+            "taxable_interest_income": 0.22824209749585447
+          },
+          "mean_component_total_relative_error": 0.21154860894163804,
+          "mean_component_support_relative_error": 0.13133117531061125,
+          "mean_component_group_sum_mare": 0.35524188967206033,
+          "pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.5137174871304062,
+            "taxable_interest_income": 0.0899796316705432
+          },
+          "pre_target_mean_component_total_relative_error": 0.3018485594004747,
+          "post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.13416903481717501,
+            "taxable_interest_income": 0.4405526963559818
+          },
+          "post_reweight_component_support_relative_error": {
+            "tax_exempt_interest_income": 0.3125589076051678,
+            "taxable_interest_income": 0.00014756168839511868
+          },
+          "post_reweight_component_group_sum_mare": {
+            "tax_exempt_interest_income": 0.5858108357718207,
+            "taxable_interest_income": 0.43488963908029454
+          },
+          "post_reweight_mean_component_total_relative_error": 0.2873608655865784,
+          "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+          "post_reweight_mean_component_group_sum_mare": 0.5103502374260576,
+          "post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.3795484523132312,
+            "taxable_interest_income": 0.35057306468543864
+          },
+          "post_reweight_mean_component_total_error_lift": -0.01448769381389628,
+          "oracle_pre_target_component_total_relative_error": {
+            "tax_exempt_interest_income": 1.0411253849374065,
+            "taxable_interest_income": 0.21866978050825153
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_component_total_relative_error": {
+            "tax_exempt_interest_income": 0.2477697961522756,
+            "taxable_interest_income": 0.533747669750835
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_total_error_lift": {
+            "tax_exempt_interest_income": -0.7933555887851309,
+            "taxable_interest_income": 0.31507788924258345
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "post_reweight_excess_over_oracle_total_error": {
+            "tax_exempt_interest_income": -0.11360076133510058,
+            "taxable_interest_income": -0.09319497339485316
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.10339786736497687,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 3.293330463704706e-08,
+            "max_error_worst": 3.293330463704706e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 75001.08000000002,
+            "initial_total_weight_worst": 75001.08000000002,
+            "final_total_weight": 49838.020000000004,
+            "final_total_weight_worst": 49838.020000000004,
+            "mean_abs_relative_weight_change": 0.3737064744934011,
+            "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+            "max_abs_relative_weight_change": 0.9886384058808163,
+            "max_abs_relative_weight_change_worst": 0.9886384058808163,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.21154860894163804,
+              "worst": 0.21154860894163804
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.13133117531061125,
+              "worst": 0.13133117531061125
+            },
+            "mean_component_group_sum_mare": {
+              "median": 0.35524188967206033,
+              "worst": 0.35524188967206033
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.3018485594004747,
+              "worst": 0.3018485594004747
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.2873608655865784,
+              "worst": 0.2873608655865784
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.15635323464678147,
+              "worst": 0.15635323464678147
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 0.5103502374260576,
+              "worst": 0.5103502374260576
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": -0.01448769381389628,
+              "worst": -0.01448769381389628
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.629897582722829,
+              "worst": 0.629897582722829
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 0.3907587329515553,
+              "worst": 0.3907587329515553
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": -0.23913884977127373,
+              "worst": -0.23913884977127373
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": -0.10339786736497687,
+              "worst": -0.10339786736497687
+            }
+          }
+        }
+      },
+      "repeat_count": 1,
+      "split_seeds": [
+        42
+      ],
+      "repeat_summaries": [
+        {
+          "repeat_index": 0,
+          "split_seed": 42,
+          "train_row_count": 1600,
+          "eval_row_count": 200,
+          "target_row_count": 200,
+          "methods": {
+            "grouped_share": {
+              "mean_component_total_relative_error": 0.5949239766419742,
+              "mean_component_support_relative_error": 2.143148488909774,
+              "mean_component_group_sum_mare": 0.45809880446860096,
+              "pre_target_mean_component_total_relative_error": 0.292652702362206,
+              "post_reweight_mean_component_total_relative_error": 0.4855500010653213,
+              "post_reweight_mean_component_support_relative_error": 2.835485774284375,
+              "post_reweight_mean_component_group_sum_mare": 0.42836814056617734,
+              "post_reweight_mean_component_total_error_lift": 0.19289729870311534,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.09479126811376601
+            },
+            "forest_share": {
+              "mean_component_total_relative_error": 0.0071564389026348325,
+              "mean_component_support_relative_error": 1.729391863966156,
+              "mean_component_group_sum_mare": 0.21938412907218616,
+              "pre_target_mean_component_total_relative_error": 0.6409950926720585,
+              "post_reweight_mean_component_total_relative_error": 0.4000187365491926,
+              "post_reweight_mean_component_support_relative_error": 2.3798854488906405,
+              "post_reweight_mean_component_group_sum_mare": 0.8406362332756404,
+              "post_reweight_mean_component_total_error_lift": -0.24097635612286578,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.009260003597637331
+            },
+            "sparse_forest_share": {
+              "mean_component_total_relative_error": 0.00661852174803778,
+              "mean_component_support_relative_error": 0.8698216395638101,
+              "mean_component_group_sum_mare": 0.219173545304134,
+              "pre_target_mean_component_total_relative_error": 0.640160943026373,
+              "post_reweight_mean_component_total_relative_error": 0.399498459771072,
+              "post_reweight_mean_component_support_relative_error": 1.1004921156418148,
+              "post_reweight_mean_component_group_sum_mare": 0.8402362928762652,
+              "post_reweight_mean_component_total_error_lift": -0.24066248325530099,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.008739726819516722
+            },
+            "support_gated_forest_share": {
+              "mean_component_total_relative_error": 0.0026286280792369755,
+              "mean_component_support_relative_error": 0.49680242722731943,
+              "mean_component_group_sum_mare": 0.12723211290174524,
+              "pre_target_mean_component_total_relative_error": 0.6339738036839855,
+              "post_reweight_mean_component_total_relative_error": 0.3958537003117504,
+              "post_reweight_mean_component_support_relative_error": 0.7476937713561884,
+              "post_reweight_mean_component_group_sum_mare": 0.7546028397473242,
+              "post_reweight_mean_component_total_error_lift": -0.23812010337223505,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.005094967360195116
+            },
+            "qrf_support_masked_forest_share": {
+              "mean_component_total_relative_error": 0.36896238190441166,
+              "mean_component_support_relative_error": 0.13133117531061125,
+              "mean_component_group_sum_mare": 0.3592962451783632,
+              "pre_target_mean_component_total_relative_error": 0.0635255622819565,
+              "post_reweight_mean_component_total_relative_error": 0.3820401912758359,
+              "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+              "post_reweight_mean_component_group_sum_mare": 0.42189189493874624,
+              "post_reweight_mean_component_total_error_lift": 0.3185146289938794,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.008718541675719407
+            },
+            "qrf_augmented_sparse_forest_share": {
+              "mean_component_total_relative_error": 0.0068537079737315335,
+              "mean_component_support_relative_error": 0.970244155914735,
+              "mean_component_group_sum_mare": 0.21918147784225328,
+              "pre_target_mean_component_total_relative_error": 0.6405256469685245,
+              "post_reweight_mean_component_total_relative_error": 0.39971003896141855,
+              "post_reweight_mean_component_support_relative_error": 1.2111289658715718,
+              "post_reweight_mean_component_group_sum_mare": 0.840435707018502,
+              "post_reweight_mean_component_total_error_lift": -0.24081560800710605,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.008951306009863227
+            },
+            "qrf": {
+              "mean_component_total_relative_error": 0.21154860894163804,
+              "mean_component_support_relative_error": 0.13133117531061125,
+              "mean_component_group_sum_mare": 0.35524188967206033,
+              "pre_target_mean_component_total_relative_error": 0.3018485594004747,
+              "post_reweight_mean_component_total_relative_error": 0.2873608655865784,
+              "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+              "post_reweight_mean_component_group_sum_mare": 0.5103502374260576,
+              "post_reweight_mean_component_total_error_lift": -0.01448769381389628,
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.10339786736497687
+            }
+          }
+        }
+      ],
+      "pre_reweight_total_error_ranking": [
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 0.0026286280792369755,
+          "worst": 0.0026286280792369755,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 0.00661852174803778,
+          "worst": 0.00661852174803778,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 0.0068537079737315335,
+          "worst": 0.0068537079737315335,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.0071564389026348325,
+          "worst": 0.0071564389026348325,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.21154860894163804,
+          "worst": 0.21154860894163804,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 0.36896238190441166,
+          "worst": 0.36896238190441166,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.5949239766419742,
+          "worst": 0.5949239766419742,
+          "repeat_win_count": 0
+        }
+      ],
+      "pre_target_total_error_ranking": [
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 0.0635255622819565,
+          "worst": 0.0635255622819565,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.292652702362206,
+          "worst": 0.292652702362206,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.3018485594004747,
+          "worst": 0.3018485594004747,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 0.6339738036839855,
+          "worst": 0.6339738036839855,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 0.640160943026373,
+          "worst": 0.640160943026373,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 0.6405256469685245,
+          "worst": 0.6405256469685245,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.6409950926720585,
+          "worst": 0.6409950926720585,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_total_error_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.2873608655865784,
+          "worst": 0.2873608655865784,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 0.3820401912758359,
+          "worst": 0.3820401912758359,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 0.3958537003117504,
+          "worst": 0.3958537003117504,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 0.399498459771072,
+          "worst": 0.399498459771072,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 0.39971003896141855,
+          "worst": 0.39971003896141855,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.4000187365491926,
+          "worst": 0.4000187365491926,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.4855500010653213,
+          "worst": 0.4855500010653213,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_total_error_lift_ranking": [
+        {
+          "method": "forest_share",
+          "mean_component_total_error_lift": -0.24097635612286578,
+          "worst": -0.24097635612286578,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_error_lift": -0.24081560800710605,
+          "worst": -0.24081560800710605,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_error_lift": -0.24066248325530099,
+          "worst": -0.24066248325530099,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_error_lift": -0.23812010337223505,
+          "worst": -0.23812010337223505,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_error_lift": -0.01448769381389628,
+          "worst": -0.01448769381389628,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_lift": 0.19289729870311534,
+          "worst": 0.19289729870311534,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_error_lift": 0.3185146289938794,
+          "worst": 0.3185146289938794,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_excess_over_oracle_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_error_excess_over_oracle": -0.10339786736497687,
+          "worst": -0.10339786736497687,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_error_excess_over_oracle": -0.008718541675719407,
+          "worst": -0.008718541675719407,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.005094967360195116,
+          "worst": 0.005094967360195116,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.008739726819516722,
+          "worst": 0.008739726819516722,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.008951306009863227,
+          "worst": 0.008951306009863227,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.009260003597637331,
+          "worst": 0.009260003597637331,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_excess_over_oracle": 0.09479126811376601,
+          "worst": 0.09479126811376601,
+          "repeat_win_count": 0
+        }
+      ],
+      "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+      "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+      "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+      "mean_abs_relative_weight_change": 0.3737064744934011,
+      "share_rows_changed_gt_1pct": 1.0,
+      "reweight_initial_weight_mode": "observed",
+      "family_id": "interest",
+      "source_positive_row_count": 212848,
+      "benchmark_positive_row_count": 2000,
+      "reweight_mode_results": {
+        "observed": {
+          "spec": {
+            "total_column": "interest_family_income",
+            "component_columns": [
+              "taxable_interest_income",
+              "tax_exempt_interest_income"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "is_male",
+              "interest_family_income"
+            ],
+            "implicit_component_column": "tax_exempt_interest_income",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "support_gate_probability_threshold": 0.2,
+            "forest_share_min_component_share": 0.05,
+            "qrf_support_augmentation_max_extra_components": 1,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "is_male"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "observed"
+          },
+          "row_count": 2000,
+          "train_row_count": 1600,
+          "eval_row_count": 200,
+          "target_row_count": 200,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.7266549616778972,
+                "taxable_interest_income": 0.46319299160605115
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 4.285935385656295,
+                "taxable_interest_income": 0.00036159216325346754
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.6256073429410677,
+                "taxable_interest_income": 0.2905902659961343
+              },
+              "mean_component_total_relative_error": 0.5949239766419742,
+              "mean_component_support_relative_error": 2.143148488909774,
+              "mean_component_group_sum_mare": 0.45809880446860096,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.4420685034340679,
+                "taxable_interest_income": 0.143236901290344
+              },
+              "pre_target_mean_component_total_relative_error": 0.292652702362206,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.65848236464128,
+                "taxable_interest_income": 0.3126176374893626
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 5.670140166840432,
+                "taxable_interest_income": 0.0008313817283182822
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.49925267909338517,
+                "taxable_interest_income": 0.3574836020389695
+              },
+              "post_reweight_mean_component_total_relative_error": 0.4855500010653213,
+              "post_reweight_mean_component_support_relative_error": 2.835485774284375,
+              "post_reweight_mean_component_group_sum_mare": 0.42836814056617734,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": 0.21641386120721207,
+                "taxable_interest_income": 0.1693807361990186
+              },
+              "post_reweight_mean_component_total_error_lift": 0.19289729870311534,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.4107125684890044,
+                "taxable_interest_income": -0.22113003226147238
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.09479126811376601,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.5949239766419742,
+                  "worst": 0.5949239766419742
+                },
+                "mean_component_support_relative_error": {
+                  "median": 2.143148488909774,
+                  "worst": 2.143148488909774
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.45809880446860096,
+                  "worst": 0.45809880446860096
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.292652702362206,
+                  "worst": 0.292652702362206
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.4855500010653213,
+                  "worst": 0.4855500010653213
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 2.835485774284375,
+                  "worst": 2.835485774284375
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.42836814056617734,
+                  "worst": 0.42836814056617734
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.19289729870311534,
+                  "worst": 0.19289729870311534
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.09479126811376601,
+                  "worst": 0.09479126811376601
+                }
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.00874105270709891,
+                "taxable_interest_income": 0.005571825098170754
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 3.4584221357690588,
+                "taxable_interest_income": 0.00036159216325346754
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.3292891384027765,
+                "taxable_interest_income": 0.10947911974159581
+              },
+              "mean_component_total_relative_error": 0.0071564389026348325,
+              "mean_component_support_relative_error": 1.729391863966156,
+              "mean_component_group_sum_mare": 0.21938412907218616,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0589669695089419,
+                "taxable_interest_income": 0.22302321583517493
+              },
+              "pre_target_mean_component_total_relative_error": 0.6409950926720585,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.26265720225290623,
+                "taxable_interest_income": 0.537380270845479
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 4.758939516052963,
+                "taxable_interest_income": 0.0008313817283182822
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 1.2037004850400574,
+                "taxable_interest_income": 0.4775719815112233
+              },
+              "post_reweight_mean_component_total_relative_error": 0.4000187365491926,
+              "post_reweight_mean_component_support_relative_error": 2.3798854488906405,
+              "post_reweight_mean_component_group_sum_mare": 0.8406362332756404,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7963097672560356,
+                "taxable_interest_income": 0.3143570550103041
+              },
+              "post_reweight_mean_component_total_error_lift": -0.24097635612286578,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.014887406100630635,
+                "taxable_interest_income": 0.003632601094644028
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.009260003597637331,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.0071564389026348325,
+                  "worst": 0.0071564389026348325
+                },
+                "mean_component_support_relative_error": {
+                  "median": 1.729391863966156,
+                  "worst": 1.729391863966156
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.21938412907218616,
+                  "worst": 0.21938412907218616
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.6409950926720585,
+                  "worst": 0.6409950926720585
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.4000187365491926,
+                  "worst": 0.4000187365491926
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 2.3798854488906405,
+                  "worst": 2.3798854488906405
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.8406362332756404,
+                  "worst": 0.8406362332756404
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": -0.24097635612286578,
+                  "worst": -0.24097635612286578
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.009260003597637331,
+                  "worst": 0.009260003597637331
+                }
+              }
+            },
+            "sparse_forest_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.008084027297624051,
+                "taxable_interest_income": 0.005153016198451509
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 1.7392816869643668,
+                "taxable_interest_income": 0.00036159216325346754
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.3289706025093326,
+                "taxable_interest_income": 0.1093764880989354
+              },
+              "mean_component_total_relative_error": 0.00661852174803778,
+              "mean_component_support_relative_error": 0.8698216395638101,
+              "mean_component_group_sum_mare": 0.219173545304134,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0576258982671138,
+                "taxable_interest_income": 0.22269598778563218
+              },
+              "pre_target_mean_component_total_relative_error": 0.640160943026373,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.26182074775276065,
+                "taxable_interest_income": 0.5371761717893834
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 2.2001528495553115,
+                "taxable_interest_income": 0.0008313817283182822
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 1.2030347154766554,
+                "taxable_interest_income": 0.4774378702758751
+              },
+              "post_reweight_mean_component_total_relative_error": 0.399498459771072,
+              "post_reweight_mean_component_support_relative_error": 1.1004921156418148,
+              "post_reweight_mean_component_group_sum_mare": 0.8402362928762652,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7958051505143532,
+                "taxable_interest_income": 0.3144801840037512
+              },
+              "post_reweight_mean_component_total_error_lift": -0.24066248325530099,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.014050951600485057,
+                "taxable_interest_income": 0.0034285020385483866
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.008739726819516722,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.00661852174803778,
+                  "worst": 0.00661852174803778
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.8698216395638101,
+                  "worst": 0.8698216395638101
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.219173545304134,
+                  "worst": 0.219173545304134
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.640160943026373,
+                  "worst": 0.640160943026373
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.399498459771072,
+                  "worst": 0.399498459771072
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 1.1004921156418148,
+                  "worst": 1.1004921156418148
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.8402362928762652,
+                  "worst": 0.8402362928762652
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": -0.24066248325530099,
+                  "worst": -0.24066248325530099
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.008739726819516722,
+                  "worst": 0.008739726819516722
+                }
+              }
+            },
+            "support_gated_forest_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.0032106718020762214,
+                "taxable_interest_income": 0.00204658435639773
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 0.9932432622913854,
+                "taxable_interest_income": 0.00036159216325346754
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.1566120459839724,
+                "taxable_interest_income": 0.09785217981951809
+              },
+              "mean_component_total_relative_error": 0.0026286280792369755,
+              "mean_component_support_relative_error": 0.49680242722731943,
+              "mean_component_group_sum_mare": 0.12723211290174524,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0476787686553268,
+                "taxable_interest_income": 0.22026883871264413
+              },
+              "pre_target_mean_component_total_relative_error": 0.6339738036839855,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2559610292723184,
+                "taxable_interest_income": 0.5357463713511824
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 1.4945561609840585,
+                "taxable_interest_income": 0.0008313817283182822
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 1.0336653521359465,
+                "taxable_interest_income": 0.47554032735870194
+              },
+              "post_reweight_mean_component_total_relative_error": 0.3958537003117504,
+              "post_reweight_mean_component_support_relative_error": 0.7476937713561884,
+              "post_reweight_mean_component_group_sum_mare": 0.7546028397473242,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7917177393830084,
+                "taxable_interest_income": 0.3154775326385383
+              },
+              "post_reweight_mean_component_total_error_lift": -0.23812010337223505,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.008191233120042801,
+                "taxable_interest_income": 0.00199870160034743
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.005094967360195116,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.0026286280792369755,
+                  "worst": 0.0026286280792369755
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.49680242722731943,
+                  "worst": 0.49680242722731943
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.12723211290174524,
+                  "worst": 0.12723211290174524
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.6339738036839855,
+                  "worst": 0.6339738036839855
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3958537003117504,
+                  "worst": 0.3958537003117504
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.7476937713561884,
+                  "worst": 0.7476937713561884
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.7546028397473242,
+                  "worst": 0.7546028397473242
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23812010337223505,
+                  "worst": -0.23812010337223505
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.005094967360195116,
+                  "worst": 0.005094967360195116
+                }
+              }
+            },
+            "qrf_support_masked_forest_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.4506598422821405,
+                "taxable_interest_income": 0.2872649215266828
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 0.262473218313036,
+                "taxable_interest_income": 0.0001891323081865288
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.5021515937435429,
+                "taxable_interest_income": 0.21644089661318358
+              },
+              "mean_component_total_relative_error": 0.36896238190441166,
+              "mean_component_support_relative_error": 0.13133117531061125,
+              "mean_component_group_sum_mare": 0.3592962451783632,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.12127214088344153,
+                "taxable_interest_income": 0.005778983680471463
+              },
+              "pre_target_mean_component_total_relative_error": 0.0635255622819565,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.3846450883996375,
+                "taxable_interest_income": 0.37943529415203425
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 0.3125589076051678,
+                "taxable_interest_income": 0.00014756168839511868
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.4718775548507477,
+                "taxable_interest_income": 0.3719062350267448
+              },
+              "post_reweight_mean_component_total_relative_error": 0.3820401912758359,
+              "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+              "post_reweight_mean_component_group_sum_mare": 0.42189189493874624,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": 0.263372947516196,
+                "taxable_interest_income": 0.3736563104715628
+              },
+              "post_reweight_mean_component_total_error_lift": 0.3185146289938794,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.13687529224736192,
+                "taxable_interest_income": -0.15431237559880073
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.008718541675719407,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.36896238190441166,
+                  "worst": 0.36896238190441166
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.13133117531061125,
+                  "worst": 0.13133117531061125
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.3592962451783632,
+                  "worst": 0.3592962451783632
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.0635255622819565,
+                  "worst": 0.0635255622819565
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3820401912758359,
+                  "worst": 0.3820401912758359
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.15635323464678147,
+                  "worst": 0.15635323464678147
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.42189189493874624,
+                  "worst": 0.42189189493874624
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.3185146289938794,
+                  "worst": 0.3185146289938794
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": -0.008718541675719407,
+                  "worst": -0.008718541675719407
+                }
+              }
+            },
+            "qrf_augmented_sparse_forest_share": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.008371289611009533,
+                "taxable_interest_income": 0.005336126336453534
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 1.9401267196662166,
+                "taxable_interest_income": 0.00036159216325346754
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.3289977001538054,
+                "taxable_interest_income": 0.10936525553070116
+              },
+              "mean_component_total_relative_error": 0.0068537079737315335,
+              "mean_component_support_relative_error": 0.970244155914735,
+              "mean_component_group_sum_mare": 0.21918147784225328,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0582122366671007,
+                "taxable_interest_income": 0.22283905726994846
+              },
+              "pre_target_mean_component_total_relative_error": 0.6405256469685245,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2621609058634912,
+                "taxable_interest_income": 0.5372591720593458
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 2.4214265500148255,
+                "taxable_interest_income": 0.0008313817283182822
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 1.2033802765171613,
+                "taxable_interest_income": 0.4774911375198428
+              },
+              "post_reweight_mean_component_total_relative_error": 0.39971003896141855,
+              "post_reweight_mean_component_support_relative_error": 1.2111289658715718,
+              "post_reweight_mean_component_group_sum_mare": 0.840435707018502,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7960513308036095,
+                "taxable_interest_income": 0.31442011478939735
+              },
+              "post_reweight_mean_component_total_error_lift": -0.24081560800710605,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": 0.014391109711215627,
+                "taxable_interest_income": 0.0035115023085108277
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.008951306009863227,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.0068537079737315335,
+                  "worst": 0.0068537079737315335
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.970244155914735,
+                  "worst": 0.970244155914735
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.21918147784225328,
+                  "worst": 0.21918147784225328
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.6405256469685245,
+                  "worst": 0.6405256469685245
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.39971003896141855,
+                  "worst": 0.39971003896141855
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 1.2111289658715718,
+                  "worst": 1.2111289658715718
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.840435707018502,
+                  "worst": 0.840435707018502
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": -0.24081560800710605,
+                  "worst": -0.24081560800710605
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.008951306009863227,
+                  "worst": 0.008951306009863227
+                }
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "tax_exempt_interest_income": 0.25839073958857933,
+                "taxable_interest_income": 0.16470647829469676
+              },
+              "component_support_relative_error": {
+                "tax_exempt_interest_income": 0.262473218313036,
+                "taxable_interest_income": 0.0001891323081865288
+              },
+              "component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.48224168184826616,
+                "taxable_interest_income": 0.22824209749585447
+              },
+              "mean_component_total_relative_error": 0.21154860894163804,
+              "mean_component_support_relative_error": 0.13133117531061125,
+              "mean_component_group_sum_mare": 0.35524188967206033,
+              "pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.5137174871304062,
+                "taxable_interest_income": 0.0899796316705432
+              },
+              "pre_target_mean_component_total_relative_error": 0.3018485594004747,
+              "post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.13416903481717501,
+                "taxable_interest_income": 0.4405526963559818
+              },
+              "post_reweight_component_support_relative_error": {
+                "tax_exempt_interest_income": 0.3125589076051678,
+                "taxable_interest_income": 0.00014756168839511868
+              },
+              "post_reweight_component_group_sum_mare": {
+                "tax_exempt_interest_income": 0.5858108357718207,
+                "taxable_interest_income": 0.43488963908029454
+              },
+              "post_reweight_mean_component_total_relative_error": 0.2873608655865784,
+              "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+              "post_reweight_mean_component_group_sum_mare": 0.5103502374260576,
+              "post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.3795484523132312,
+                "taxable_interest_income": 0.35057306468543864
+              },
+              "post_reweight_mean_component_total_error_lift": -0.01448769381389628,
+              "oracle_pre_target_component_total_relative_error": {
+                "tax_exempt_interest_income": 1.0411253849374065,
+                "taxable_interest_income": 0.21866978050825153
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+              "oracle_post_reweight_component_total_relative_error": {
+                "tax_exempt_interest_income": 0.2477697961522756,
+                "taxable_interest_income": 0.533747669750835
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+              "oracle_post_reweight_total_error_lift": {
+                "tax_exempt_interest_income": -0.7933555887851309,
+                "taxable_interest_income": 0.31507788924258345
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+              "post_reweight_excess_over_oracle_total_error": {
+                "tax_exempt_interest_income": -0.11360076133510058,
+                "taxable_interest_income": -0.09319497339485316
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.10339786736497687,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 3.293330463704706e-08,
+                "max_error_worst": 3.293330463704706e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 75001.08000000002,
+                "initial_total_weight_worst": 75001.08000000002,
+                "final_total_weight": 49838.020000000004,
+                "final_total_weight_worst": 49838.020000000004,
+                "mean_abs_relative_weight_change": 0.3737064744934011,
+                "mean_abs_relative_weight_change_worst": 0.3737064744934011,
+                "max_abs_relative_weight_change": 0.9886384058808163,
+                "max_abs_relative_weight_change_worst": 0.9886384058808163,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.21154860894163804,
+                  "worst": 0.21154860894163804
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.13133117531061125,
+                  "worst": 0.13133117531061125
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 0.35524188967206033,
+                  "worst": 0.35524188967206033
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.3018485594004747,
+                  "worst": 0.3018485594004747
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.2873608655865784,
+                  "worst": 0.2873608655865784
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.15635323464678147,
+                  "worst": 0.15635323464678147
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 0.5103502374260576,
+                  "worst": 0.5103502374260576
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": -0.01448769381389628,
+                  "worst": -0.01448769381389628
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.629897582722829,
+                  "worst": 0.629897582722829
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 0.3907587329515553,
+                  "worst": 0.3907587329515553
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": -0.23913884977127373,
+                  "worst": -0.23913884977127373
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": -0.10339786736497687,
+                  "worst": -0.10339786736497687
+                }
+              }
+            }
+          },
+          "repeat_count": 1,
+          "split_seeds": [
+            42
+          ],
+          "repeat_summaries": [
+            {
+              "repeat_index": 0,
+              "split_seed": 42,
+              "train_row_count": 1600,
+              "eval_row_count": 200,
+              "target_row_count": 200,
+              "methods": {
+                "grouped_share": {
+                  "mean_component_total_relative_error": 0.5949239766419742,
+                  "mean_component_support_relative_error": 2.143148488909774,
+                  "mean_component_group_sum_mare": 0.45809880446860096,
+                  "pre_target_mean_component_total_relative_error": 0.292652702362206,
+                  "post_reweight_mean_component_total_relative_error": 0.4855500010653213,
+                  "post_reweight_mean_component_support_relative_error": 2.835485774284375,
+                  "post_reweight_mean_component_group_sum_mare": 0.42836814056617734,
+                  "post_reweight_mean_component_total_error_lift": 0.19289729870311534,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.09479126811376601
+                },
+                "forest_share": {
+                  "mean_component_total_relative_error": 0.0071564389026348325,
+                  "mean_component_support_relative_error": 1.729391863966156,
+                  "mean_component_group_sum_mare": 0.21938412907218616,
+                  "pre_target_mean_component_total_relative_error": 0.6409950926720585,
+                  "post_reweight_mean_component_total_relative_error": 0.4000187365491926,
+                  "post_reweight_mean_component_support_relative_error": 2.3798854488906405,
+                  "post_reweight_mean_component_group_sum_mare": 0.8406362332756404,
+                  "post_reweight_mean_component_total_error_lift": -0.24097635612286578,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.009260003597637331
+                },
+                "sparse_forest_share": {
+                  "mean_component_total_relative_error": 0.00661852174803778,
+                  "mean_component_support_relative_error": 0.8698216395638101,
+                  "mean_component_group_sum_mare": 0.219173545304134,
+                  "pre_target_mean_component_total_relative_error": 0.640160943026373,
+                  "post_reweight_mean_component_total_relative_error": 0.399498459771072,
+                  "post_reweight_mean_component_support_relative_error": 1.1004921156418148,
+                  "post_reweight_mean_component_group_sum_mare": 0.8402362928762652,
+                  "post_reweight_mean_component_total_error_lift": -0.24066248325530099,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.008739726819516722
+                },
+                "support_gated_forest_share": {
+                  "mean_component_total_relative_error": 0.0026286280792369755,
+                  "mean_component_support_relative_error": 0.49680242722731943,
+                  "mean_component_group_sum_mare": 0.12723211290174524,
+                  "pre_target_mean_component_total_relative_error": 0.6339738036839855,
+                  "post_reweight_mean_component_total_relative_error": 0.3958537003117504,
+                  "post_reweight_mean_component_support_relative_error": 0.7476937713561884,
+                  "post_reweight_mean_component_group_sum_mare": 0.7546028397473242,
+                  "post_reweight_mean_component_total_error_lift": -0.23812010337223505,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.005094967360195116
+                },
+                "qrf_support_masked_forest_share": {
+                  "mean_component_total_relative_error": 0.36896238190441166,
+                  "mean_component_support_relative_error": 0.13133117531061125,
+                  "mean_component_group_sum_mare": 0.3592962451783632,
+                  "pre_target_mean_component_total_relative_error": 0.0635255622819565,
+                  "post_reweight_mean_component_total_relative_error": 0.3820401912758359,
+                  "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+                  "post_reweight_mean_component_group_sum_mare": 0.42189189493874624,
+                  "post_reweight_mean_component_total_error_lift": 0.3185146289938794,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": -0.008718541675719407
+                },
+                "qrf_augmented_sparse_forest_share": {
+                  "mean_component_total_relative_error": 0.0068537079737315335,
+                  "mean_component_support_relative_error": 0.970244155914735,
+                  "mean_component_group_sum_mare": 0.21918147784225328,
+                  "pre_target_mean_component_total_relative_error": 0.6405256469685245,
+                  "post_reweight_mean_component_total_relative_error": 0.39971003896141855,
+                  "post_reweight_mean_component_support_relative_error": 1.2111289658715718,
+                  "post_reweight_mean_component_group_sum_mare": 0.840435707018502,
+                  "post_reweight_mean_component_total_error_lift": -0.24081560800710605,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.008951306009863227
+                },
+                "qrf": {
+                  "mean_component_total_relative_error": 0.21154860894163804,
+                  "mean_component_support_relative_error": 0.13133117531061125,
+                  "mean_component_group_sum_mare": 0.35524188967206033,
+                  "pre_target_mean_component_total_relative_error": 0.3018485594004747,
+                  "post_reweight_mean_component_total_relative_error": 0.2873608655865784,
+                  "post_reweight_mean_component_support_relative_error": 0.15635323464678147,
+                  "post_reweight_mean_component_group_sum_mare": 0.5103502374260576,
+                  "post_reweight_mean_component_total_error_lift": -0.01448769381389628,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+                  "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+                  "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": -0.10339786736497687
+                }
+              }
+            }
+          ],
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 0.0026286280792369755,
+              "worst": 0.0026286280792369755,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 0.00661852174803778,
+              "worst": 0.00661852174803778,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 0.0068537079737315335,
+              "worst": 0.0068537079737315335,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.0071564389026348325,
+              "worst": 0.0071564389026348325,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.21154860894163804,
+              "worst": 0.21154860894163804,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 0.36896238190441166,
+              "worst": 0.36896238190441166,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.5949239766419742,
+              "worst": 0.5949239766419742,
+              "repeat_win_count": 0
+            }
+          ],
+          "pre_target_total_error_ranking": [
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 0.0635255622819565,
+              "worst": 0.0635255622819565,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.292652702362206,
+              "worst": 0.292652702362206,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.3018485594004747,
+              "worst": 0.3018485594004747,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 0.6339738036839855,
+              "worst": 0.6339738036839855,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 0.640160943026373,
+              "worst": 0.640160943026373,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 0.6405256469685245,
+              "worst": 0.6405256469685245,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.6409950926720585,
+              "worst": 0.6409950926720585,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.2873608655865784,
+              "worst": 0.2873608655865784,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 0.3820401912758359,
+              "worst": 0.3820401912758359,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 0.3958537003117504,
+              "worst": 0.3958537003117504,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 0.399498459771072,
+              "worst": 0.399498459771072,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 0.39971003896141855,
+              "worst": 0.39971003896141855,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.4000187365491926,
+              "worst": 0.4000187365491926,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.4855500010653213,
+              "worst": 0.4855500010653213,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_total_error_lift_ranking": [
+            {
+              "method": "forest_share",
+              "mean_component_total_error_lift": -0.24097635612286578,
+              "worst": -0.24097635612286578,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_error_lift": -0.24081560800710605,
+              "worst": -0.24081560800710605,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_error_lift": -0.24066248325530099,
+              "worst": -0.24066248325530099,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_error_lift": -0.23812010337223505,
+              "worst": -0.23812010337223505,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_error_lift": -0.01448769381389628,
+              "worst": -0.01448769381389628,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_lift": 0.19289729870311534,
+              "worst": 0.19289729870311534,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_error_lift": 0.3185146289938794,
+              "worst": 0.3185146289938794,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_excess_over_oracle_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_error_excess_over_oracle": -0.10339786736497687,
+              "worst": -0.10339786736497687,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_error_excess_over_oracle": -0.008718541675719407,
+              "worst": -0.008718541675719407,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.005094967360195116,
+              "worst": 0.005094967360195116,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.008739726819516722,
+              "worst": 0.008739726819516722,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.008951306009863227,
+              "worst": 0.008951306009863227,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.009260003597637331,
+              "worst": 0.009260003597637331,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_excess_over_oracle": 0.09479126811376601,
+              "worst": 0.09479126811376601,
+              "repeat_win_count": 0
+            }
+          ],
+          "oracle_pre_target_mean_component_total_relative_error": 0.629897582722829,
+          "oracle_post_reweight_mean_component_total_relative_error": 0.3907587329515553,
+          "oracle_post_reweight_mean_component_total_error_lift": -0.23913884977127373,
+          "mean_abs_relative_weight_change": 0.3737064744934011,
+          "share_rows_changed_gt_1pct": 1.0,
+          "reweight_initial_weight_mode": "observed"
+        }
+      }
+    }
+  ],
+  "generated_at": "2026-04-04T23:29:30+00:00"
+}

@@ -1,0 +1,2756 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-dividends-sampled-2026-04",
+  "question": "Does the new support-aware forest challenger survive a cheap observed-start directional screen on the PUF-backed qualified-vs-non-qualified dividend split?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "selected_families": [
+    "dividends"
+  ],
+  "reweight_initial_weight_modes": [
+    "observed"
+  ],
+  "families": [
+    {
+      "spec": {
+        "total_column": "dividend_income",
+        "component_columns": [
+          "qualified_dividend_income",
+          "non_qualified_dividend_income"
+        ],
+        "grouped_feature_sets": [
+          [
+            "age_bucket"
+          ]
+        ],
+        "qrf_condition_vars": [
+          "age",
+          "is_male",
+          "dividend_income"
+        ],
+        "implicit_component_column": "non_qualified_dividend_income",
+        "weight_column": "weight",
+        "group_eval_columns": [
+          "age_bucket"
+        ],
+        "qrf_n_estimators": 100,
+        "forest_condition_vars": [],
+        "forest_n_estimators": 200,
+        "forest_min_samples_leaf": 5,
+        "support_gate_probability_threshold": 0.2,
+        "forest_share_min_component_share": 0.05,
+        "qrf_support_augmentation_max_extra_components": 1,
+        "reweight_feature_sets": [
+          [
+            "age_bucket"
+          ],
+          [
+            "is_male"
+          ]
+        ],
+        "reweight_method": "ipf",
+        "reweight_max_iter": 100,
+        "reweight_tol": 1e-06,
+        "reweight_initial_weight_mode": "observed"
+      },
+      "row_count": 2000,
+      "train_row_count": 1600,
+      "eval_row_count": 200,
+      "target_row_count": 200,
+      "methods": {
+        "grouped_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.04507921683619125,
+            "qualified_dividend_income": 0.015412107031268545
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.5924455767517967,
+            "qualified_dividend_income": 0.09429646018202945
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 5.324811703857303,
+            "qualified_dividend_income": 0.12223957434997873
+          },
+          "mean_component_total_relative_error": 0.030245661933729896,
+          "mean_component_support_relative_error": 0.34337101846691304,
+          "mean_component_group_sum_mare": 2.7235256391036406,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.1620866741720285,
+            "qualified_dividend_income": 0.25406608500433836
+          },
+          "pre_target_mean_component_total_relative_error": 0.20807637958818342,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.5609191914618818,
+            "qualified_dividend_income": 0.7119236680991783
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.6694550568716002,
+            "qualified_dividend_income": 0.09583305814289582
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 1.25733026600599,
+            "qualified_dividend_income": 1.4309597895962722
+          },
+          "post_reweight_mean_component_total_relative_error": 1.1364214297805302,
+          "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+          "post_reweight_mean_component_group_sum_mare": 1.344145027801131,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3988325172898533,
+            "qualified_dividend_income": 0.4578575830948399
+          },
+          "post_reweight_mean_component_total_error_lift": 0.9283450501923466,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": -0.055079572618500716,
+            "qualified_dividend_income": 0.011367450096060439
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.02185606126122014,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.030245661933729896,
+              "worst": 0.030245661933729896
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.34337101846691304,
+              "worst": 0.34337101846691304
+            },
+            "mean_component_group_sum_mare": {
+              "median": 2.7235256391036406,
+              "worst": 2.7235256391036406
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.20807637958818342,
+              "worst": 0.20807637958818342
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.1364214297805302,
+              "worst": 1.1364214297805302
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.382644057507248,
+              "worst": 0.382644057507248
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.344145027801131,
+              "worst": 1.344145027801131
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.9283450501923466,
+              "worst": 0.9283450501923466
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": -0.02185606126122014,
+              "worst": -0.02185606126122014
+            }
+          }
+        },
+        "forest_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.042882984011697496,
+            "qualified_dividend_income": 0.014661238277721266
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.5924455767517967,
+            "qualified_dividend_income": 0.09429646018202945
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 9.205351155002933,
+            "qualified_dividend_income": 0.1440833473141437
+          },
+          "mean_component_total_relative_error": 0.02877211114470938,
+          "mean_component_support_relative_error": 0.34337101846691304,
+          "mean_component_group_sum_mare": 4.674717251158539,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.26913189010868915,
+            "qualified_dividend_income": 0.2761583252366684
+          },
+          "pre_target_mean_component_total_relative_error": 0.2726451076726788,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.832230553793261,
+            "qualified_dividend_income": 0.6559297991351305
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.6694550568716002,
+            "qualified_dividend_income": 0.09583305814289582
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 1.1732460321013523,
+            "qualified_dividend_income": 1.6499112739548822
+          },
+          "post_reweight_mean_component_total_relative_error": 1.2440801764641958,
+          "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+          "post_reweight_mean_component_group_sum_mare": 1.4115786530281174,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.5630986636845718,
+            "qualified_dividend_income": 0.3797714738984621
+          },
+          "post_reweight_mean_component_total_error_lift": 0.971435068791517,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": 0.21623178971287849,
+            "qualified_dividend_income": -0.04462641886798735
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.08580268542244557,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.02877211114470938,
+              "worst": 0.02877211114470938
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.34337101846691304,
+              "worst": 0.34337101846691304
+            },
+            "mean_component_group_sum_mare": {
+              "median": 4.674717251158539,
+              "worst": 4.674717251158539
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.2726451076726788,
+              "worst": 0.2726451076726788
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.2440801764641958,
+              "worst": 1.2440801764641958
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.382644057507248,
+              "worst": 0.382644057507248
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.4115786530281174,
+              "worst": 1.4115786530281174
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.971435068791517,
+              "worst": 0.971435068791517
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.08580268542244557,
+              "worst": 0.08580268542244557
+            }
+          }
+        },
+        "sparse_forest_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.0428781265399953,
+            "qualified_dividend_income": 0.014659577559566848
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.5863530727645562,
+            "qualified_dividend_income": 0.09429646018202945
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 9.205347226247033,
+            "qualified_dividend_income": 0.1440824346883964
+          },
+          "mean_component_total_relative_error": 0.028768852049781073,
+          "mean_component_support_relative_error": 0.3403247664732928,
+          "mean_component_group_sum_mare": 4.674714830467715,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.2691259788297278,
+            "qualified_dividend_income": 0.2761571052531897
+          },
+          "pre_target_mean_component_total_relative_error": 0.27264154204145874,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.8322088469222422,
+            "qualified_dividend_income": 0.6559342790495766
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.6491791640020734,
+            "qualified_dividend_income": 0.09583305814289582
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 1.1732372769717656,
+            "qualified_dividend_income": 1.6499130072403803
+          },
+          "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+          "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+          "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.5630828680925144,
+            "qualified_dividend_income": 0.37977717379638687
+          },
+          "post_reweight_mean_component_total_error_lift": 0.9714300209444506,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": 0.2162100828418596,
+            "qualified_dividend_income": -0.044621938953541274
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.028768852049781073,
+              "worst": 0.028768852049781073
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.3403247664732928,
+              "worst": 0.3403247664732928
+            },
+            "mean_component_group_sum_mare": {
+              "median": 4.674714830467715,
+              "worst": 4.674714830467715
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.27264154204145874,
+              "worst": 0.27264154204145874
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.2440715629859094,
+              "worst": 1.2440715629859094
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.3725061110724846,
+              "worst": 0.3725061110724846
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.411575142106073,
+              "worst": 1.411575142106073
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.9714300209444506,
+              "worst": 0.9714300209444506
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.08579407194415917,
+              "worst": 0.08579407194415917
+            }
+          }
+        },
+        "support_gated_forest_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.04220495185961426,
+            "qualified_dividend_income": 0.014429426262518611
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.34854864433811805,
+            "qualified_dividend_income": 0.09429646018202945
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 9.204244041879619,
+            "qualified_dividend_income": 0.14385376234587124
+          },
+          "mean_component_total_relative_error": 0.028317189061066436,
+          "mean_component_support_relative_error": 0.22142255226007374,
+          "mean_component_group_sum_mare": 4.674048902112745,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.26830676184413765,
+            "qualified_dividend_income": 0.27598803334941807
+          },
+          "pre_target_mean_component_total_relative_error": 0.27214739759677786,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.8310497746127588,
+            "qualified_dividend_income": 0.6561734910842639
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.37999527390870397,
+            "qualified_dividend_income": 0.09583305814289582
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 1.1724512333825905,
+            "qualified_dividend_income": 1.6500968752075407
+          },
+          "post_reweight_mean_component_total_relative_error": 1.2436116328485114,
+          "post_reweight_mean_component_support_relative_error": 0.2379141660257999,
+          "post_reweight_mean_component_group_sum_mare": 1.4112740542950655,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.562743012768621,
+            "qualified_dividend_income": 0.38018545773484586
+          },
+          "post_reweight_mean_component_total_error_lift": 0.9714642352517334,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": 0.21505101053237619,
+            "qualified_dividend_income": -0.04438272691885392
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.08533414180676113,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.028317189061066436,
+              "worst": 0.028317189061066436
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.22142255226007374,
+              "worst": 0.22142255226007374
+            },
+            "mean_component_group_sum_mare": {
+              "median": 4.674048902112745,
+              "worst": 4.674048902112745
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.27214739759677786,
+              "worst": 0.27214739759677786
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.2436116328485114,
+              "worst": 1.2436116328485114
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.2379141660257999,
+              "worst": 0.2379141660257999
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.4112740542950655,
+              "worst": 1.4112740542950655
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.9714642352517334,
+              "worst": 0.9714642352517334
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.08533414180676113,
+              "worst": 0.08533414180676113
+            }
+          }
+        },
+        "qrf_support_masked_forest_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.0799854038024184,
+            "qualified_dividend_income": 0.027346162840886343
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.06487334037573265,
+            "qualified_dividend_income": 0.029583789280228374
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 9.106252719039617,
+            "qualified_dividend_income": 0.1267987819437171
+          },
+          "mean_component_total_relative_error": 0.05366578332165237,
+          "mean_component_support_relative_error": 0.04722856482798052,
+          "mean_component_group_sum_mare": 4.616525750491667,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.11960774247968987,
+            "qualified_dividend_income": 0.24529918444228824
+          },
+          "pre_target_mean_component_total_relative_error": 0.18245346346098906,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.4904209449009067,
+            "qualified_dividend_income": 0.726473259926847
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.026955058885026296,
+            "qualified_dividend_income": 0.045484386168049805
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 0.93710258946788,
+            "qualified_dividend_income": 1.7812589747014256
+          },
+          "post_reweight_mean_component_total_relative_error": 1.108447102413877,
+          "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+          "post_reweight_mean_component_group_sum_mare": 1.3591807820846529,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3708132024212167,
+            "qualified_dividend_income": 0.4811740754845587
+          },
+          "post_reweight_mean_component_total_error_lift": 0.9259936389528878,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": -0.12557781917947586,
+            "qualified_dividend_income": 0.025917041923729123
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.04983038862787337,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.05366578332165237,
+              "worst": 0.05366578332165237
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.04722856482798052,
+              "worst": 0.04722856482798052
+            },
+            "mean_component_group_sum_mare": {
+              "median": 4.616525750491667,
+              "worst": 4.616525750491667
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.18245346346098906,
+              "worst": 0.18245346346098906
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.108447102413877,
+              "worst": 1.108447102413877
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.03621972252653805,
+              "worst": 0.03621972252653805
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.3591807820846529,
+              "worst": 1.3591807820846529
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.9259936389528878,
+              "worst": 0.9259936389528878
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": -0.04983038862787337,
+              "worst": -0.04983038862787337
+            }
+          }
+        },
+        "qrf_augmented_sparse_forest_share": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.04287812653999545,
+            "qualified_dividend_income": 0.014659577559567049
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.5863530727645562,
+            "qualified_dividend_income": 0.09429646018202945
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 9.205347226247033,
+            "qualified_dividend_income": 0.14408243468839643
+          },
+          "mean_component_total_relative_error": 0.028768852049781246,
+          "mean_component_support_relative_error": 0.3403247664732928,
+          "mean_component_group_sum_mare": 4.674714830467715,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.26912597882972794,
+            "qualified_dividend_income": 0.2761571052531898
+          },
+          "pre_target_mean_component_total_relative_error": 0.27264154204145885,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.8322088469222422,
+            "qualified_dividend_income": 0.6559342790495766
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.6491791640020734,
+            "qualified_dividend_income": 0.09583305814289582
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 1.173237276971766,
+            "qualified_dividend_income": 1.6499130072403798
+          },
+          "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+          "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+          "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.5630828680925142,
+            "qualified_dividend_income": 0.37977717379638676
+          },
+          "post_reweight_mean_component_total_error_lift": 0.9714300209444504,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": 0.2162100828418596,
+            "qualified_dividend_income": -0.044621938953541274
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.028768852049781246,
+              "worst": 0.028768852049781246
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.3403247664732928,
+              "worst": 0.3403247664732928
+            },
+            "mean_component_group_sum_mare": {
+              "median": 4.674714830467715,
+              "worst": 4.674714830467715
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.27264154204145885,
+              "worst": 0.27264154204145885
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 1.2440715629859094,
+              "worst": 1.2440715629859094
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.3725061110724846,
+              "worst": 0.3725061110724846
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.411575142106073,
+              "worst": 1.411575142106073
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.9714300209444504,
+              "worst": 0.9714300209444504
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": 0.08579407194415917,
+              "worst": 0.08579407194415917
+            }
+          }
+        },
+        "qrf": {
+          "component_total_relative_error": {
+            "non_qualified_dividend_income": 0.11268497397618879,
+            "qualified_dividend_income": 0.03852579972823387
+          },
+          "component_support_relative_error": {
+            "non_qualified_dividend_income": 0.06487334037573265,
+            "qualified_dividend_income": 0.029583789280228374
+          },
+          "component_group_sum_mare": {
+            "non_qualified_dividend_income": 14.233164239425063,
+            "qualified_dividend_income": 0.16106458470489574
+          },
+          "mean_component_total_relative_error": 0.07560538685221133,
+          "mean_component_support_relative_error": 0.04722856482798052,
+          "mean_component_group_sum_mare": 7.1971144120649795,
+          "pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.07981414345025799,
+            "qualified_dividend_income": 0.23708648907076038
+          },
+          "pre_target_mean_component_total_relative_error": 0.15845031626050918,
+          "post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.869790377332692,
+            "qualified_dividend_income": 0.8545604376140518
+          },
+          "post_reweight_component_support_relative_error": {
+            "non_qualified_dividend_income": 0.026955058885026296,
+            "qualified_dividend_income": 0.045484386168049805
+          },
+          "post_reweight_component_group_sum_mare": {
+            "non_qualified_dividend_income": 0.5643565816621466,
+            "qualified_dividend_income": 1.9983905510344242
+          },
+          "post_reweight_mean_component_total_relative_error": 0.8621754074733718,
+          "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+          "post_reweight_mean_component_group_sum_mare": 1.2813735663482855,
+          "post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 0.7899762338824341,
+            "qualified_dividend_income": 0.6174739485432914
+          },
+          "post_reweight_mean_component_total_error_lift": 0.7037250912128628,
+          "oracle_pre_target_component_total_relative_error": {
+            "non_qualified_dividend_income": 0.21694563010959428,
+            "qualified_dividend_income": 0.2653880037174981
+          },
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_component_total_relative_error": {
+            "non_qualified_dividend_income": 1.6159987640803826,
+            "qualified_dividend_income": 0.7005562180031178
+          },
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_total_error_lift": {
+            "non_qualified_dividend_income": 1.3990531339707883,
+            "qualified_dividend_income": 0.43516821428561975
+          },
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "post_reweight_excess_over_oracle_total_error": {
+            "non_qualified_dividend_income": -0.7462083867476905,
+            "qualified_dividend_income": 0.1540042196109339
+          },
+          "post_reweight_mean_component_total_error_excess_over_oracle": -0.2961020835683783,
+          "reweighting_summary": {
+            "method": "ipf",
+            "initial_weight_mode": "observed",
+            "target_columns": [
+              "__reweight__age_bucket",
+              "__reweight__is_male"
+            ],
+            "target_count": 7,
+            "target_row_count": 200,
+            "eval_row_count": 200,
+            "repeat_count": 1,
+            "converged": true,
+            "converged_count": 1,
+            "max_error": 2.9389336087575495e-08,
+            "max_error_worst": 2.9389336087575495e-08,
+            "n_iterations": 7.0,
+            "n_iterations_worst": 7.0,
+            "initial_total_weight": 38440.84,
+            "initial_total_weight_worst": 38440.84,
+            "final_total_weight": 44466.6700000001,
+            "final_total_weight_worst": 44466.6700000001,
+            "mean_abs_relative_weight_change": 1.77755757632875,
+            "mean_abs_relative_weight_change_worst": 1.77755757632875,
+            "max_abs_relative_weight_change": 2.672110749797514,
+            "max_abs_relative_weight_change_worst": 2.672110749797514,
+            "share_rows_changed_gt_1pct": 1.0,
+            "share_rows_changed_gt_1pct_worst": 1.0
+          },
+          "repeat_metric_summary": {
+            "mean_component_total_relative_error": {
+              "median": 0.07560538685221133,
+              "worst": 0.07560538685221133
+            },
+            "mean_component_support_relative_error": {
+              "median": 0.04722856482798052,
+              "worst": 0.04722856482798052
+            },
+            "mean_component_group_sum_mare": {
+              "median": 7.1971144120649795,
+              "worst": 7.1971144120649795
+            },
+            "pre_target_mean_component_total_relative_error": {
+              "median": 0.15845031626050918,
+              "worst": 0.15845031626050918
+            },
+            "post_reweight_mean_component_total_relative_error": {
+              "median": 0.8621754074733718,
+              "worst": 0.8621754074733718
+            },
+            "post_reweight_mean_component_support_relative_error": {
+              "median": 0.03621972252653805,
+              "worst": 0.03621972252653805
+            },
+            "post_reweight_mean_component_group_sum_mare": {
+              "median": 1.2813735663482855,
+              "worst": 1.2813735663482855
+            },
+            "post_reweight_mean_component_total_error_lift": {
+              "median": 0.7037250912128628,
+              "worst": 0.7037250912128628
+            },
+            "oracle_pre_target_mean_component_total_relative_error": {
+              "median": 0.2411668169135462,
+              "worst": 0.2411668169135462
+            },
+            "oracle_post_reweight_mean_component_total_relative_error": {
+              "median": 1.1582774910417502,
+              "worst": 1.1582774910417502
+            },
+            "oracle_post_reweight_mean_component_total_error_lift": {
+              "median": 0.917110674128204,
+              "worst": 0.917110674128204
+            },
+            "post_reweight_mean_component_total_error_excess_over_oracle": {
+              "median": -0.2961020835683783,
+              "worst": -0.2961020835683783
+            }
+          }
+        }
+      },
+      "repeat_count": 1,
+      "split_seeds": [
+        42
+      ],
+      "repeat_summaries": [
+        {
+          "repeat_index": 0,
+          "split_seed": 42,
+          "train_row_count": 1600,
+          "eval_row_count": 200,
+          "target_row_count": 200,
+          "methods": {
+            "grouped_share": {
+              "mean_component_total_relative_error": 0.030245661933729896,
+              "mean_component_support_relative_error": 0.34337101846691304,
+              "mean_component_group_sum_mare": 2.7235256391036406,
+              "pre_target_mean_component_total_relative_error": 0.20807637958818342,
+              "post_reweight_mean_component_total_relative_error": 1.1364214297805302,
+              "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+              "post_reweight_mean_component_group_sum_mare": 1.344145027801131,
+              "post_reweight_mean_component_total_error_lift": 0.9283450501923466,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.02185606126122014
+            },
+            "forest_share": {
+              "mean_component_total_relative_error": 0.02877211114470938,
+              "mean_component_support_relative_error": 0.34337101846691304,
+              "mean_component_group_sum_mare": 4.674717251158539,
+              "pre_target_mean_component_total_relative_error": 0.2726451076726788,
+              "post_reweight_mean_component_total_relative_error": 1.2440801764641958,
+              "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+              "post_reweight_mean_component_group_sum_mare": 1.4115786530281174,
+              "post_reweight_mean_component_total_error_lift": 0.971435068791517,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08580268542244557
+            },
+            "sparse_forest_share": {
+              "mean_component_total_relative_error": 0.028768852049781073,
+              "mean_component_support_relative_error": 0.3403247664732928,
+              "mean_component_group_sum_mare": 4.674714830467715,
+              "pre_target_mean_component_total_relative_error": 0.27264154204145874,
+              "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+              "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+              "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+              "post_reweight_mean_component_total_error_lift": 0.9714300209444506,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917
+            },
+            "support_gated_forest_share": {
+              "mean_component_total_relative_error": 0.028317189061066436,
+              "mean_component_support_relative_error": 0.22142255226007374,
+              "mean_component_group_sum_mare": 4.674048902112745,
+              "pre_target_mean_component_total_relative_error": 0.27214739759677786,
+              "post_reweight_mean_component_total_relative_error": 1.2436116328485114,
+              "post_reweight_mean_component_support_relative_error": 0.2379141660257999,
+              "post_reweight_mean_component_group_sum_mare": 1.4112740542950655,
+              "post_reweight_mean_component_total_error_lift": 0.9714642352517334,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08533414180676113
+            },
+            "qrf_support_masked_forest_share": {
+              "mean_component_total_relative_error": 0.05366578332165237,
+              "mean_component_support_relative_error": 0.04722856482798052,
+              "mean_component_group_sum_mare": 4.616525750491667,
+              "pre_target_mean_component_total_relative_error": 0.18245346346098906,
+              "post_reweight_mean_component_total_relative_error": 1.108447102413877,
+              "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+              "post_reweight_mean_component_group_sum_mare": 1.3591807820846529,
+              "post_reweight_mean_component_total_error_lift": 0.9259936389528878,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.04983038862787337
+            },
+            "qrf_augmented_sparse_forest_share": {
+              "mean_component_total_relative_error": 0.028768852049781246,
+              "mean_component_support_relative_error": 0.3403247664732928,
+              "mean_component_group_sum_mare": 4.674714830467715,
+              "pre_target_mean_component_total_relative_error": 0.27264154204145885,
+              "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+              "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+              "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+              "post_reweight_mean_component_total_error_lift": 0.9714300209444504,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917
+            },
+            "qrf": {
+              "mean_component_total_relative_error": 0.07560538685221133,
+              "mean_component_support_relative_error": 0.04722856482798052,
+              "mean_component_group_sum_mare": 7.1971144120649795,
+              "pre_target_mean_component_total_relative_error": 0.15845031626050918,
+              "post_reweight_mean_component_total_relative_error": 0.8621754074733718,
+              "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+              "post_reweight_mean_component_group_sum_mare": 1.2813735663482855,
+              "post_reweight_mean_component_total_error_lift": 0.7037250912128628,
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.2961020835683783
+            }
+          }
+        }
+      ],
+      "pre_reweight_total_error_ranking": [
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 0.028317189061066436,
+          "worst": 0.028317189061066436,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 0.028768852049781073,
+          "worst": 0.028768852049781073,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 0.028768852049781246,
+          "worst": 0.028768852049781246,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.02877211114470938,
+          "worst": 0.02877211114470938,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.030245661933729896,
+          "worst": 0.030245661933729896,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 0.05366578332165237,
+          "worst": 0.05366578332165237,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.07560538685221133,
+          "worst": 0.07560538685221133,
+          "repeat_win_count": 0
+        }
+      ],
+      "pre_target_total_error_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.15845031626050918,
+          "worst": 0.15845031626050918,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 0.18245346346098906,
+          "worst": 0.18245346346098906,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 0.20807637958818342,
+          "worst": 0.20807637958818342,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 0.27214739759677786,
+          "worst": 0.27214739759677786,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 0.27264154204145874,
+          "worst": 0.27264154204145874,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 0.27264154204145885,
+          "worst": 0.27264154204145885,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 0.2726451076726788,
+          "worst": 0.2726451076726788,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_total_error_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_relative_error": 0.8621754074733718,
+          "worst": 0.8621754074733718,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_relative_error": 1.108447102413877,
+          "worst": 1.108447102413877,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_relative_error": 1.1364214297805302,
+          "worst": 1.1364214297805302,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_relative_error": 1.2436116328485114,
+          "worst": 1.2436116328485114,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_relative_error": 1.2440715629859094,
+          "worst": 1.2440715629859094,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_relative_error": 1.2440715629859094,
+          "worst": 1.2440715629859094,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_relative_error": 1.2440801764641958,
+          "worst": 1.2440801764641958,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_total_error_lift_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_error_lift": 0.7037250912128628,
+          "worst": 0.7037250912128628,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_error_lift": 0.9259936389528878,
+          "worst": 0.9259936389528878,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_lift": 0.9283450501923466,
+          "worst": 0.9283450501923466,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_error_lift": 0.9714300209444504,
+          "worst": 0.9714300209444504,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_error_lift": 0.9714300209444506,
+          "worst": 0.9714300209444506,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_error_lift": 0.971435068791517,
+          "worst": 0.971435068791517,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_error_lift": 0.9714642352517334,
+          "worst": 0.9714642352517334,
+          "repeat_win_count": 0
+        }
+      ],
+      "post_reweight_excess_over_oracle_ranking": [
+        {
+          "method": "qrf",
+          "mean_component_total_error_excess_over_oracle": -0.2961020835683783,
+          "worst": -0.2961020835683783,
+          "repeat_win_count": 1
+        },
+        {
+          "method": "qrf_support_masked_forest_share",
+          "mean_component_total_error_excess_over_oracle": -0.04983038862787337,
+          "worst": -0.04983038862787337,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "grouped_share",
+          "mean_component_total_error_excess_over_oracle": -0.02185606126122014,
+          "worst": -0.02185606126122014,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "support_gated_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.08533414180676113,
+          "worst": 0.08533414180676113,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "sparse_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+          "worst": 0.08579407194415917,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "qrf_augmented_sparse_forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+          "worst": 0.08579407194415917,
+          "repeat_win_count": 0
+        },
+        {
+          "method": "forest_share",
+          "mean_component_total_error_excess_over_oracle": 0.08580268542244557,
+          "worst": 0.08580268542244557,
+          "repeat_win_count": 0
+        }
+      ],
+      "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+      "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+      "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+      "mean_abs_relative_weight_change": 1.77755757632875,
+      "share_rows_changed_gt_1pct": 1.0,
+      "reweight_initial_weight_mode": "observed",
+      "family_id": "dividends",
+      "source_positive_row_count": 171572,
+      "benchmark_positive_row_count": 2000,
+      "reweight_mode_results": {
+        "observed": {
+          "spec": {
+            "total_column": "dividend_income",
+            "component_columns": [
+              "qualified_dividend_income",
+              "non_qualified_dividend_income"
+            ],
+            "grouped_feature_sets": [
+              [
+                "age_bucket"
+              ]
+            ],
+            "qrf_condition_vars": [
+              "age",
+              "is_male",
+              "dividend_income"
+            ],
+            "implicit_component_column": "non_qualified_dividend_income",
+            "weight_column": "weight",
+            "group_eval_columns": [
+              "age_bucket"
+            ],
+            "qrf_n_estimators": 100,
+            "forest_condition_vars": [],
+            "forest_n_estimators": 200,
+            "forest_min_samples_leaf": 5,
+            "support_gate_probability_threshold": 0.2,
+            "forest_share_min_component_share": 0.05,
+            "qrf_support_augmentation_max_extra_components": 1,
+            "reweight_feature_sets": [
+              [
+                "age_bucket"
+              ],
+              [
+                "is_male"
+              ]
+            ],
+            "reweight_method": "ipf",
+            "reweight_max_iter": 100,
+            "reweight_tol": 1e-06,
+            "reweight_initial_weight_mode": "observed"
+          },
+          "row_count": 2000,
+          "train_row_count": 1600,
+          "eval_row_count": 200,
+          "target_row_count": 200,
+          "methods": {
+            "grouped_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.04507921683619125,
+                "qualified_dividend_income": 0.015412107031268545
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.5924455767517967,
+                "qualified_dividend_income": 0.09429646018202945
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 5.324811703857303,
+                "qualified_dividend_income": 0.12223957434997873
+              },
+              "mean_component_total_relative_error": 0.030245661933729896,
+              "mean_component_support_relative_error": 0.34337101846691304,
+              "mean_component_group_sum_mare": 2.7235256391036406,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.1620866741720285,
+                "qualified_dividend_income": 0.25406608500433836
+              },
+              "pre_target_mean_component_total_relative_error": 0.20807637958818342,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.5609191914618818,
+                "qualified_dividend_income": 0.7119236680991783
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.6694550568716002,
+                "qualified_dividend_income": 0.09583305814289582
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 1.25733026600599,
+                "qualified_dividend_income": 1.4309597895962722
+              },
+              "post_reweight_mean_component_total_relative_error": 1.1364214297805302,
+              "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+              "post_reweight_mean_component_group_sum_mare": 1.344145027801131,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3988325172898533,
+                "qualified_dividend_income": 0.4578575830948399
+              },
+              "post_reweight_mean_component_total_error_lift": 0.9283450501923466,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": -0.055079572618500716,
+                "qualified_dividend_income": 0.011367450096060439
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.02185606126122014,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.030245661933729896,
+                  "worst": 0.030245661933729896
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.34337101846691304,
+                  "worst": 0.34337101846691304
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 2.7235256391036406,
+                  "worst": 2.7235256391036406
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.20807637958818342,
+                  "worst": 0.20807637958818342
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1364214297805302,
+                  "worst": 1.1364214297805302
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.382644057507248,
+                  "worst": 0.382644057507248
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.344145027801131,
+                  "worst": 1.344145027801131
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.9283450501923466,
+                  "worst": 0.9283450501923466
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": -0.02185606126122014,
+                  "worst": -0.02185606126122014
+                }
+              }
+            },
+            "forest_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.042882984011697496,
+                "qualified_dividend_income": 0.014661238277721266
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.5924455767517967,
+                "qualified_dividend_income": 0.09429646018202945
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 9.205351155002933,
+                "qualified_dividend_income": 0.1440833473141437
+              },
+              "mean_component_total_relative_error": 0.02877211114470938,
+              "mean_component_support_relative_error": 0.34337101846691304,
+              "mean_component_group_sum_mare": 4.674717251158539,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.26913189010868915,
+                "qualified_dividend_income": 0.2761583252366684
+              },
+              "pre_target_mean_component_total_relative_error": 0.2726451076726788,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.832230553793261,
+                "qualified_dividend_income": 0.6559297991351305
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.6694550568716002,
+                "qualified_dividend_income": 0.09583305814289582
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 1.1732460321013523,
+                "qualified_dividend_income": 1.6499112739548822
+              },
+              "post_reweight_mean_component_total_relative_error": 1.2440801764641958,
+              "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+              "post_reweight_mean_component_group_sum_mare": 1.4115786530281174,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.5630986636845718,
+                "qualified_dividend_income": 0.3797714738984621
+              },
+              "post_reweight_mean_component_total_error_lift": 0.971435068791517,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": 0.21623178971287849,
+                "qualified_dividend_income": -0.04462641886798735
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08580268542244557,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.02877211114470938,
+                  "worst": 0.02877211114470938
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.34337101846691304,
+                  "worst": 0.34337101846691304
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 4.674717251158539,
+                  "worst": 4.674717251158539
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.2726451076726788,
+                  "worst": 0.2726451076726788
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.2440801764641958,
+                  "worst": 1.2440801764641958
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.382644057507248,
+                  "worst": 0.382644057507248
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.4115786530281174,
+                  "worst": 1.4115786530281174
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.971435068791517,
+                  "worst": 0.971435068791517
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.08580268542244557,
+                  "worst": 0.08580268542244557
+                }
+              }
+            },
+            "sparse_forest_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.0428781265399953,
+                "qualified_dividend_income": 0.014659577559566848
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.5863530727645562,
+                "qualified_dividend_income": 0.09429646018202945
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 9.205347226247033,
+                "qualified_dividend_income": 0.1440824346883964
+              },
+              "mean_component_total_relative_error": 0.028768852049781073,
+              "mean_component_support_relative_error": 0.3403247664732928,
+              "mean_component_group_sum_mare": 4.674714830467715,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.2691259788297278,
+                "qualified_dividend_income": 0.2761571052531897
+              },
+              "pre_target_mean_component_total_relative_error": 0.27264154204145874,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.8322088469222422,
+                "qualified_dividend_income": 0.6559342790495766
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.6491791640020734,
+                "qualified_dividend_income": 0.09583305814289582
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 1.1732372769717656,
+                "qualified_dividend_income": 1.6499130072403803
+              },
+              "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+              "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+              "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.5630828680925144,
+                "qualified_dividend_income": 0.37977717379638687
+              },
+              "post_reweight_mean_component_total_error_lift": 0.9714300209444506,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": 0.2162100828418596,
+                "qualified_dividend_income": -0.044621938953541274
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.028768852049781073,
+                  "worst": 0.028768852049781073
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.3403247664732928,
+                  "worst": 0.3403247664732928
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 4.674714830467715,
+                  "worst": 4.674714830467715
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.27264154204145874,
+                  "worst": 0.27264154204145874
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.2440715629859094,
+                  "worst": 1.2440715629859094
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.3725061110724846,
+                  "worst": 0.3725061110724846
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.411575142106073,
+                  "worst": 1.411575142106073
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.9714300209444506,
+                  "worst": 0.9714300209444506
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.08579407194415917,
+                  "worst": 0.08579407194415917
+                }
+              }
+            },
+            "support_gated_forest_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.04220495185961426,
+                "qualified_dividend_income": 0.014429426262518611
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.34854864433811805,
+                "qualified_dividend_income": 0.09429646018202945
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 9.204244041879619,
+                "qualified_dividend_income": 0.14385376234587124
+              },
+              "mean_component_total_relative_error": 0.028317189061066436,
+              "mean_component_support_relative_error": 0.22142255226007374,
+              "mean_component_group_sum_mare": 4.674048902112745,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.26830676184413765,
+                "qualified_dividend_income": 0.27598803334941807
+              },
+              "pre_target_mean_component_total_relative_error": 0.27214739759677786,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.8310497746127588,
+                "qualified_dividend_income": 0.6561734910842639
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.37999527390870397,
+                "qualified_dividend_income": 0.09583305814289582
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 1.1724512333825905,
+                "qualified_dividend_income": 1.6500968752075407
+              },
+              "post_reweight_mean_component_total_relative_error": 1.2436116328485114,
+              "post_reweight_mean_component_support_relative_error": 0.2379141660257999,
+              "post_reweight_mean_component_group_sum_mare": 1.4112740542950655,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.562743012768621,
+                "qualified_dividend_income": 0.38018545773484586
+              },
+              "post_reweight_mean_component_total_error_lift": 0.9714642352517334,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": 0.21505101053237619,
+                "qualified_dividend_income": -0.04438272691885392
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08533414180676113,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.028317189061066436,
+                  "worst": 0.028317189061066436
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.22142255226007374,
+                  "worst": 0.22142255226007374
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 4.674048902112745,
+                  "worst": 4.674048902112745
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.27214739759677786,
+                  "worst": 0.27214739759677786
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.2436116328485114,
+                  "worst": 1.2436116328485114
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.2379141660257999,
+                  "worst": 0.2379141660257999
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.4112740542950655,
+                  "worst": 1.4112740542950655
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.9714642352517334,
+                  "worst": 0.9714642352517334
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.08533414180676113,
+                  "worst": 0.08533414180676113
+                }
+              }
+            },
+            "qrf_support_masked_forest_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.0799854038024184,
+                "qualified_dividend_income": 0.027346162840886343
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.06487334037573265,
+                "qualified_dividend_income": 0.029583789280228374
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 9.106252719039617,
+                "qualified_dividend_income": 0.1267987819437171
+              },
+              "mean_component_total_relative_error": 0.05366578332165237,
+              "mean_component_support_relative_error": 0.04722856482798052,
+              "mean_component_group_sum_mare": 4.616525750491667,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.11960774247968987,
+                "qualified_dividend_income": 0.24529918444228824
+              },
+              "pre_target_mean_component_total_relative_error": 0.18245346346098906,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.4904209449009067,
+                "qualified_dividend_income": 0.726473259926847
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.026955058885026296,
+                "qualified_dividend_income": 0.045484386168049805
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 0.93710258946788,
+                "qualified_dividend_income": 1.7812589747014256
+              },
+              "post_reweight_mean_component_total_relative_error": 1.108447102413877,
+              "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+              "post_reweight_mean_component_group_sum_mare": 1.3591807820846529,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3708132024212167,
+                "qualified_dividend_income": 0.4811740754845587
+              },
+              "post_reweight_mean_component_total_error_lift": 0.9259936389528878,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": -0.12557781917947586,
+                "qualified_dividend_income": 0.025917041923729123
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.04983038862787337,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.05366578332165237,
+                  "worst": 0.05366578332165237
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.04722856482798052,
+                  "worst": 0.04722856482798052
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 4.616525750491667,
+                  "worst": 4.616525750491667
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.18245346346098906,
+                  "worst": 0.18245346346098906
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.108447102413877,
+                  "worst": 1.108447102413877
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.03621972252653805,
+                  "worst": 0.03621972252653805
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.3591807820846529,
+                  "worst": 1.3591807820846529
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.9259936389528878,
+                  "worst": 0.9259936389528878
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": -0.04983038862787337,
+                  "worst": -0.04983038862787337
+                }
+              }
+            },
+            "qrf_augmented_sparse_forest_share": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.04287812653999545,
+                "qualified_dividend_income": 0.014659577559567049
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.5863530727645562,
+                "qualified_dividend_income": 0.09429646018202945
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 9.205347226247033,
+                "qualified_dividend_income": 0.14408243468839643
+              },
+              "mean_component_total_relative_error": 0.028768852049781246,
+              "mean_component_support_relative_error": 0.3403247664732928,
+              "mean_component_group_sum_mare": 4.674714830467715,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.26912597882972794,
+                "qualified_dividend_income": 0.2761571052531898
+              },
+              "pre_target_mean_component_total_relative_error": 0.27264154204145885,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.8322088469222422,
+                "qualified_dividend_income": 0.6559342790495766
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.6491791640020734,
+                "qualified_dividend_income": 0.09583305814289582
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 1.173237276971766,
+                "qualified_dividend_income": 1.6499130072403798
+              },
+              "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+              "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+              "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.5630828680925142,
+                "qualified_dividend_income": 0.37977717379638676
+              },
+              "post_reweight_mean_component_total_error_lift": 0.9714300209444504,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": 0.2162100828418596,
+                "qualified_dividend_income": -0.044621938953541274
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.028768852049781246,
+                  "worst": 0.028768852049781246
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.3403247664732928,
+                  "worst": 0.3403247664732928
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 4.674714830467715,
+                  "worst": 4.674714830467715
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.27264154204145885,
+                  "worst": 0.27264154204145885
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 1.2440715629859094,
+                  "worst": 1.2440715629859094
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.3725061110724846,
+                  "worst": 0.3725061110724846
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.411575142106073,
+                  "worst": 1.411575142106073
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.9714300209444504,
+                  "worst": 0.9714300209444504
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": 0.08579407194415917,
+                  "worst": 0.08579407194415917
+                }
+              }
+            },
+            "qrf": {
+              "component_total_relative_error": {
+                "non_qualified_dividend_income": 0.11268497397618879,
+                "qualified_dividend_income": 0.03852579972823387
+              },
+              "component_support_relative_error": {
+                "non_qualified_dividend_income": 0.06487334037573265,
+                "qualified_dividend_income": 0.029583789280228374
+              },
+              "component_group_sum_mare": {
+                "non_qualified_dividend_income": 14.233164239425063,
+                "qualified_dividend_income": 0.16106458470489574
+              },
+              "mean_component_total_relative_error": 0.07560538685221133,
+              "mean_component_support_relative_error": 0.04722856482798052,
+              "mean_component_group_sum_mare": 7.1971144120649795,
+              "pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.07981414345025799,
+                "qualified_dividend_income": 0.23708648907076038
+              },
+              "pre_target_mean_component_total_relative_error": 0.15845031626050918,
+              "post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.869790377332692,
+                "qualified_dividend_income": 0.8545604376140518
+              },
+              "post_reweight_component_support_relative_error": {
+                "non_qualified_dividend_income": 0.026955058885026296,
+                "qualified_dividend_income": 0.045484386168049805
+              },
+              "post_reweight_component_group_sum_mare": {
+                "non_qualified_dividend_income": 0.5643565816621466,
+                "qualified_dividend_income": 1.9983905510344242
+              },
+              "post_reweight_mean_component_total_relative_error": 0.8621754074733718,
+              "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+              "post_reweight_mean_component_group_sum_mare": 1.2813735663482855,
+              "post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 0.7899762338824341,
+                "qualified_dividend_income": 0.6174739485432914
+              },
+              "post_reweight_mean_component_total_error_lift": 0.7037250912128628,
+              "oracle_pre_target_component_total_relative_error": {
+                "non_qualified_dividend_income": 0.21694563010959428,
+                "qualified_dividend_income": 0.2653880037174981
+              },
+              "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+              "oracle_post_reweight_component_total_relative_error": {
+                "non_qualified_dividend_income": 1.6159987640803826,
+                "qualified_dividend_income": 0.7005562180031178
+              },
+              "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+              "oracle_post_reweight_total_error_lift": {
+                "non_qualified_dividend_income": 1.3990531339707883,
+                "qualified_dividend_income": 0.43516821428561975
+              },
+              "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+              "post_reweight_excess_over_oracle_total_error": {
+                "non_qualified_dividend_income": -0.7462083867476905,
+                "qualified_dividend_income": 0.1540042196109339
+              },
+              "post_reweight_mean_component_total_error_excess_over_oracle": -0.2961020835683783,
+              "reweighting_summary": {
+                "method": "ipf",
+                "initial_weight_mode": "observed",
+                "target_columns": [
+                  "__reweight__age_bucket",
+                  "__reweight__is_male"
+                ],
+                "target_count": 7,
+                "target_row_count": 200,
+                "eval_row_count": 200,
+                "repeat_count": 1,
+                "converged": true,
+                "converged_count": 1,
+                "max_error": 2.9389336087575495e-08,
+                "max_error_worst": 2.9389336087575495e-08,
+                "n_iterations": 7.0,
+                "n_iterations_worst": 7.0,
+                "initial_total_weight": 38440.84,
+                "initial_total_weight_worst": 38440.84,
+                "final_total_weight": 44466.6700000001,
+                "final_total_weight_worst": 44466.6700000001,
+                "mean_abs_relative_weight_change": 1.77755757632875,
+                "mean_abs_relative_weight_change_worst": 1.77755757632875,
+                "max_abs_relative_weight_change": 2.672110749797514,
+                "max_abs_relative_weight_change_worst": 2.672110749797514,
+                "share_rows_changed_gt_1pct": 1.0,
+                "share_rows_changed_gt_1pct_worst": 1.0
+              },
+              "repeat_metric_summary": {
+                "mean_component_total_relative_error": {
+                  "median": 0.07560538685221133,
+                  "worst": 0.07560538685221133
+                },
+                "mean_component_support_relative_error": {
+                  "median": 0.04722856482798052,
+                  "worst": 0.04722856482798052
+                },
+                "mean_component_group_sum_mare": {
+                  "median": 7.1971144120649795,
+                  "worst": 7.1971144120649795
+                },
+                "pre_target_mean_component_total_relative_error": {
+                  "median": 0.15845031626050918,
+                  "worst": 0.15845031626050918
+                },
+                "post_reweight_mean_component_total_relative_error": {
+                  "median": 0.8621754074733718,
+                  "worst": 0.8621754074733718
+                },
+                "post_reweight_mean_component_support_relative_error": {
+                  "median": 0.03621972252653805,
+                  "worst": 0.03621972252653805
+                },
+                "post_reweight_mean_component_group_sum_mare": {
+                  "median": 1.2813735663482855,
+                  "worst": 1.2813735663482855
+                },
+                "post_reweight_mean_component_total_error_lift": {
+                  "median": 0.7037250912128628,
+                  "worst": 0.7037250912128628
+                },
+                "oracle_pre_target_mean_component_total_relative_error": {
+                  "median": 0.2411668169135462,
+                  "worst": 0.2411668169135462
+                },
+                "oracle_post_reweight_mean_component_total_relative_error": {
+                  "median": 1.1582774910417502,
+                  "worst": 1.1582774910417502
+                },
+                "oracle_post_reweight_mean_component_total_error_lift": {
+                  "median": 0.917110674128204,
+                  "worst": 0.917110674128204
+                },
+                "post_reweight_mean_component_total_error_excess_over_oracle": {
+                  "median": -0.2961020835683783,
+                  "worst": -0.2961020835683783
+                }
+              }
+            }
+          },
+          "repeat_count": 1,
+          "split_seeds": [
+            42
+          ],
+          "repeat_summaries": [
+            {
+              "repeat_index": 0,
+              "split_seed": 42,
+              "train_row_count": 1600,
+              "eval_row_count": 200,
+              "target_row_count": 200,
+              "methods": {
+                "grouped_share": {
+                  "mean_component_total_relative_error": 0.030245661933729896,
+                  "mean_component_support_relative_error": 0.34337101846691304,
+                  "mean_component_group_sum_mare": 2.7235256391036406,
+                  "pre_target_mean_component_total_relative_error": 0.20807637958818342,
+                  "post_reweight_mean_component_total_relative_error": 1.1364214297805302,
+                  "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+                  "post_reweight_mean_component_group_sum_mare": 1.344145027801131,
+                  "post_reweight_mean_component_total_error_lift": 0.9283450501923466,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": -0.02185606126122014
+                },
+                "forest_share": {
+                  "mean_component_total_relative_error": 0.02877211114470938,
+                  "mean_component_support_relative_error": 0.34337101846691304,
+                  "mean_component_group_sum_mare": 4.674717251158539,
+                  "pre_target_mean_component_total_relative_error": 0.2726451076726788,
+                  "post_reweight_mean_component_total_relative_error": 1.2440801764641958,
+                  "post_reweight_mean_component_support_relative_error": 0.382644057507248,
+                  "post_reweight_mean_component_group_sum_mare": 1.4115786530281174,
+                  "post_reweight_mean_component_total_error_lift": 0.971435068791517,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.08580268542244557
+                },
+                "sparse_forest_share": {
+                  "mean_component_total_relative_error": 0.028768852049781073,
+                  "mean_component_support_relative_error": 0.3403247664732928,
+                  "mean_component_group_sum_mare": 4.674714830467715,
+                  "pre_target_mean_component_total_relative_error": 0.27264154204145874,
+                  "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+                  "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+                  "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+                  "post_reweight_mean_component_total_error_lift": 0.9714300209444506,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917
+                },
+                "support_gated_forest_share": {
+                  "mean_component_total_relative_error": 0.028317189061066436,
+                  "mean_component_support_relative_error": 0.22142255226007374,
+                  "mean_component_group_sum_mare": 4.674048902112745,
+                  "pre_target_mean_component_total_relative_error": 0.27214739759677786,
+                  "post_reweight_mean_component_total_relative_error": 1.2436116328485114,
+                  "post_reweight_mean_component_support_relative_error": 0.2379141660257999,
+                  "post_reweight_mean_component_group_sum_mare": 1.4112740542950655,
+                  "post_reweight_mean_component_total_error_lift": 0.9714642352517334,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.08533414180676113
+                },
+                "qrf_support_masked_forest_share": {
+                  "mean_component_total_relative_error": 0.05366578332165237,
+                  "mean_component_support_relative_error": 0.04722856482798052,
+                  "mean_component_group_sum_mare": 4.616525750491667,
+                  "pre_target_mean_component_total_relative_error": 0.18245346346098906,
+                  "post_reweight_mean_component_total_relative_error": 1.108447102413877,
+                  "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+                  "post_reweight_mean_component_group_sum_mare": 1.3591807820846529,
+                  "post_reweight_mean_component_total_error_lift": 0.9259936389528878,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": -0.04983038862787337
+                },
+                "qrf_augmented_sparse_forest_share": {
+                  "mean_component_total_relative_error": 0.028768852049781246,
+                  "mean_component_support_relative_error": 0.3403247664732928,
+                  "mean_component_group_sum_mare": 4.674714830467715,
+                  "pre_target_mean_component_total_relative_error": 0.27264154204145885,
+                  "post_reweight_mean_component_total_relative_error": 1.2440715629859094,
+                  "post_reweight_mean_component_support_relative_error": 0.3725061110724846,
+                  "post_reweight_mean_component_group_sum_mare": 1.411575142106073,
+                  "post_reweight_mean_component_total_error_lift": 0.9714300209444504,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": 0.08579407194415917
+                },
+                "qrf": {
+                  "mean_component_total_relative_error": 0.07560538685221133,
+                  "mean_component_support_relative_error": 0.04722856482798052,
+                  "mean_component_group_sum_mare": 7.1971144120649795,
+                  "pre_target_mean_component_total_relative_error": 0.15845031626050918,
+                  "post_reweight_mean_component_total_relative_error": 0.8621754074733718,
+                  "post_reweight_mean_component_support_relative_error": 0.03621972252653805,
+                  "post_reweight_mean_component_group_sum_mare": 1.2813735663482855,
+                  "post_reweight_mean_component_total_error_lift": 0.7037250912128628,
+                  "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+                  "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+                  "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+                  "post_reweight_mean_component_total_error_excess_over_oracle": -0.2961020835683783
+                }
+              }
+            }
+          ],
+          "pre_reweight_total_error_ranking": [
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 0.028317189061066436,
+              "worst": 0.028317189061066436,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 0.028768852049781073,
+              "worst": 0.028768852049781073,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 0.028768852049781246,
+              "worst": 0.028768852049781246,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.02877211114470938,
+              "worst": 0.02877211114470938,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.030245661933729896,
+              "worst": 0.030245661933729896,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 0.05366578332165237,
+              "worst": 0.05366578332165237,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.07560538685221133,
+              "worst": 0.07560538685221133,
+              "repeat_win_count": 0
+            }
+          ],
+          "pre_target_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.15845031626050918,
+              "worst": 0.15845031626050918,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 0.18245346346098906,
+              "worst": 0.18245346346098906,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 0.20807637958818342,
+              "worst": 0.20807637958818342,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 0.27214739759677786,
+              "worst": 0.27214739759677786,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 0.27264154204145874,
+              "worst": 0.27264154204145874,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 0.27264154204145885,
+              "worst": 0.27264154204145885,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 0.2726451076726788,
+              "worst": 0.2726451076726788,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_total_error_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_relative_error": 0.8621754074733718,
+              "worst": 0.8621754074733718,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_relative_error": 1.108447102413877,
+              "worst": 1.108447102413877,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_relative_error": 1.1364214297805302,
+              "worst": 1.1364214297805302,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_relative_error": 1.2436116328485114,
+              "worst": 1.2436116328485114,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_relative_error": 1.2440715629859094,
+              "worst": 1.2440715629859094,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_relative_error": 1.2440715629859094,
+              "worst": 1.2440715629859094,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_relative_error": 1.2440801764641958,
+              "worst": 1.2440801764641958,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_total_error_lift_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_error_lift": 0.7037250912128628,
+              "worst": 0.7037250912128628,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_error_lift": 0.9259936389528878,
+              "worst": 0.9259936389528878,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_lift": 0.9283450501923466,
+              "worst": 0.9283450501923466,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_error_lift": 0.9714300209444504,
+              "worst": 0.9714300209444504,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_error_lift": 0.9714300209444506,
+              "worst": 0.9714300209444506,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_error_lift": 0.971435068791517,
+              "worst": 0.971435068791517,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_error_lift": 0.9714642352517334,
+              "worst": 0.9714642352517334,
+              "repeat_win_count": 0
+            }
+          ],
+          "post_reweight_excess_over_oracle_ranking": [
+            {
+              "method": "qrf",
+              "mean_component_total_error_excess_over_oracle": -0.2961020835683783,
+              "worst": -0.2961020835683783,
+              "repeat_win_count": 1
+            },
+            {
+              "method": "qrf_support_masked_forest_share",
+              "mean_component_total_error_excess_over_oracle": -0.04983038862787337,
+              "worst": -0.04983038862787337,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "grouped_share",
+              "mean_component_total_error_excess_over_oracle": -0.02185606126122014,
+              "worst": -0.02185606126122014,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "support_gated_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.08533414180676113,
+              "worst": 0.08533414180676113,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "sparse_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+              "worst": 0.08579407194415917,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "qrf_augmented_sparse_forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.08579407194415917,
+              "worst": 0.08579407194415917,
+              "repeat_win_count": 0
+            },
+            {
+              "method": "forest_share",
+              "mean_component_total_error_excess_over_oracle": 0.08580268542244557,
+              "worst": 0.08580268542244557,
+              "repeat_win_count": 0
+            }
+          ],
+          "oracle_pre_target_mean_component_total_relative_error": 0.2411668169135462,
+          "oracle_post_reweight_mean_component_total_relative_error": 1.1582774910417502,
+          "oracle_post_reweight_mean_component_total_error_lift": 0.917110674128204,
+          "mean_abs_relative_weight_change": 1.77755757632875,
+          "share_rows_changed_gt_1pct": 1.0,
+          "reweight_initial_weight_mode": "observed"
+        }
+      }
+    }
+  ],
+  "generated_at": "2026-04-04T23:29:30+00:00"
+}
