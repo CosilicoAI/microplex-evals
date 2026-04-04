@@ -332,6 +332,20 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in pre_reweight_ranking
     ]
+    pre_target_ranking = sorted(
+        (
+            (
+                method_name,
+                method_payload.get("pre_target_mean_component_total_relative_error"),
+            )
+            for method_name, method_payload in summary["methods"].items()
+        ),
+        key=lambda item: float("inf") if item[1] is None else item[1],
+    )
+    summary["pre_target_total_error_ranking"] = [
+        {"method": method, "mean_component_total_relative_error": score}
+        for method, score in pre_target_ranking
+    ]
     post_reweight_ranking = sorted(
         (
             (method_name, method_payload.get("post_reweight_mean_component_total_relative_error"))
@@ -343,19 +357,19 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_relative_error": score}
         for method, score in post_reweight_ranking
     ]
-    degradation_ranking = sorted(
+    lift_ranking = sorted(
         (
             (
                 method_name,
-                method_payload.get("post_reweight_mean_component_total_error_degradation"),
+                method_payload.get("post_reweight_mean_component_total_error_lift"),
             )
             for method_name, method_payload in summary["methods"].items()
         ),
         key=lambda item: float("inf") if item[1] is None else item[1],
     )
-    summary["post_reweight_total_error_degradation_ranking"] = [
-        {"method": method, "mean_component_total_error_degradation": score}
-        for method, score in degradation_ranking
+    summary["post_reweight_total_error_lift_ranking"] = [
+        {"method": method, "mean_component_total_error_lift": score}
+        for method, score in lift_ranking
     ]
     excess_over_oracle_ranking = sorted(
         (
@@ -373,6 +387,14 @@ def _benchmark_summary(
         {"method": method, "mean_component_total_error_excess_over_oracle": score}
         for method, score in excess_over_oracle_ranking
     ]
+    oracle_pre_scores = [
+        method_payload.get("oracle_pre_target_mean_component_total_relative_error")
+        for method_payload in summary["methods"].values()
+        if method_payload.get("oracle_pre_target_mean_component_total_relative_error")
+        is not None
+    ]
+    if oracle_pre_scores:
+        summary["oracle_pre_target_mean_component_total_relative_error"] = oracle_pre_scores[0]
     oracle_scores = [
         method_payload.get("oracle_post_reweight_mean_component_total_relative_error")
         for method_payload in summary["methods"].values()
@@ -381,6 +403,26 @@ def _benchmark_summary(
     ]
     if oracle_scores:
         summary["oracle_post_reweight_mean_component_total_relative_error"] = oracle_scores[0]
+    oracle_lift_scores = [
+        method_payload.get("oracle_post_reweight_mean_component_total_error_lift")
+        for method_payload in summary["methods"].values()
+        if method_payload.get("oracle_post_reweight_mean_component_total_error_lift")
+        is not None
+    ]
+    if oracle_lift_scores:
+        summary["oracle_post_reweight_mean_component_total_error_lift"] = oracle_lift_scores[0]
+    movement_summaries = [
+        method_payload.get("reweighting_summary")
+        for method_payload in summary["methods"].values()
+        if method_payload.get("reweighting_summary") is not None
+    ]
+    if movement_summaries:
+        summary["mean_abs_relative_weight_change"] = movement_summaries[0].get(
+            "mean_abs_relative_weight_change"
+        )
+        summary["share_rows_changed_gt_1pct"] = movement_summaries[0].get(
+            "share_rows_changed_gt_1pct"
+        )
     return summary
 
 
@@ -441,6 +483,15 @@ def write_benchmark_artifacts(
                         f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
                     )
                 lines.append("")
+            pre_target_ranking = mode_payload.get("pre_target_total_error_ranking")
+            if pre_target_ranking:
+                lines.append("Pre-target mean component total relative error ranking:")
+                lines.append("")
+                for item in pre_target_ranking:
+                    lines.append(
+                        f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+                    )
+                lines.append("")
             ranking = mode_payload.get("post_reweight_total_error_ranking")
             if ranking is None:
                 ranking = [
@@ -467,6 +518,14 @@ def write_benchmark_artifacts(
                         f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
                     )
                 lines.append("")
+            oracle_pre_score = mode_payload.get(
+                "oracle_pre_target_mean_component_total_relative_error"
+            )
+            if oracle_pre_score is not None:
+                lines.append("Oracle pre-target mean component total relative error:")
+                lines.append("")
+                lines.append(f"- oracle: {oracle_pre_score:.6f}")
+                lines.append("")
             oracle_score = mode_payload.get(
                 "oracle_post_reweight_mean_component_total_relative_error"
             )
@@ -477,14 +536,33 @@ def write_benchmark_artifacts(
                 lines.append("")
                 lines.append(f"- oracle: {oracle_score:.6f}")
                 lines.append("")
-            degradation_ranking = mode_payload.get(
-                "post_reweight_total_error_degradation_ranking"
+            oracle_lift_score = mode_payload.get(
+                "oracle_post_reweight_mean_component_total_error_lift"
             )
-            if degradation_ranking:
-                lines.append("Post-reweight mean component total error degradation ranking:")
+            if oracle_lift_score is not None:
+                lines.append("Oracle post-reweight mean component total error lift:")
                 lines.append("")
-                for item in degradation_ranking:
-                    score = item["mean_component_total_error_degradation"]
+                lines.append(f"- oracle: {oracle_lift_score:.6f}")
+                lines.append("")
+            movement = mode_payload.get("mean_abs_relative_weight_change")
+            if movement is not None:
+                lines.append("Weight-movement summary:")
+                lines.append("")
+                lines.append(
+                    f"- mean abs relative weight change: {movement:.6f}"
+                )
+                lines.append(
+                    f"- share rows changed >1%: {mode_payload['share_rows_changed_gt_1pct']:.6f}"
+                )
+                lines.append("")
+            lift_ranking = mode_payload.get(
+                "post_reweight_total_error_lift_ranking"
+            )
+            if lift_ranking:
+                lines.append("Post-reweight mean component total error lift ranking:")
+                lines.append("")
+                for item in lift_ranking:
+                    score = item["mean_component_total_error_lift"]
                     lines.append(f"- {item['method']}: {score:.6f}")
                 lines.append("")
             excess_ranking = mode_payload.get(

@@ -133,6 +133,12 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
     assert (
         family_result["reweight_mode_results"]["uniform"][
+            "oracle_pre_target_mean_component_total_relative_error"
+        ]
+        is not None
+    )
+    assert (
+        family_result["reweight_mode_results"]["uniform"][
             "oracle_post_reweight_mean_component_total_relative_error"
         ]
         is not None
@@ -148,9 +154,13 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "#### uniform" in summary_text
     assert "#### observed" in summary_text
     assert "Pre-reweight mean component total relative error ranking" in summary_text
+    assert "Pre-target mean component total relative error ranking" in summary_text
     assert "Post-reweight mean component total relative error ranking" in summary_text
+    assert "Oracle pre-target mean component total relative error" in summary_text
     assert "Oracle post-reweight mean component total relative error" in summary_text
-    assert "Post-reweight mean component total error degradation ranking" in summary_text
+    assert "Oracle post-reweight mean component total error lift" in summary_text
+    assert "Weight-movement summary" in summary_text
+    assert "Post-reweight mean component total error lift ranking" in summary_text
     assert "Post-reweight mean component total error excess-over-oracle ranking" in summary_text
 
 
