@@ -121,7 +121,8 @@ def test_load_config_and_plan(tmp_path: Path):
     assert plan["repeat_count"] == 3
     assert plan["repeat_seed_step"] == 2
     assert plan["reweight_initial_weight_modes"] == ["uniform", "observed"]
-    assert plan["families"][0]["positive_rows"] == len(_toy_family_frame())
+    assert plan["families"][0]["source_positive_rows"] == len(_toy_family_frame())
+    assert plan["families"][0]["benchmark_positive_rows"] == len(_toy_family_frame())
 
 
 def test_run_benchmark_writes_artifacts(tmp_path: Path):
@@ -134,6 +135,8 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert payload["reweight_initial_weight_modes"] == ["uniform", "observed"]
     family_result = payload["families"][0]
     assert family_result["family_id"] == "social_security"
+    assert family_result["source_positive_row_count"] == len(_toy_family_frame())
+    assert family_result["benchmark_positive_row_count"] == len(_toy_family_frame())
     assert "forest_share" in family_result["methods"]
     assert "sparse_forest_share" in family_result["methods"]
     assert "support_gated_forest_share" in family_result["methods"]
@@ -175,6 +178,35 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "Weight-movement summary" in summary_text
     assert "Post-reweight mean component total error lift ranking" in summary_text
     assert "Post-reweight mean component total error excess-over-oracle ranking" in summary_text
+    assert "Positive rows used: 36 of 36" in summary_text
+
+
+def test_run_benchmark_supports_positive_row_sampling(tmp_path: Path):
+    repo_root, config_path = _write_test_repo(tmp_path)
+    config_text = config_path.read_text()
+    config_text = config_text.replace("seed = 7\n", "seed = 7\nmax_positive_rows = 9\npositive_row_sample_seed = 13\n")
+    config_path.write_text(config_text)
+
+    config = load_config(config_path)
+    assert config.max_positive_rows == 9
+    assert config.positive_row_sample_seed == 13
+
+    plan = build_plan(config, frame_loader=lambda _config: _toy_family_frame())
+    assert plan["max_positive_rows"] == 9
+    assert plan["positive_row_sample_seed"] == 13
+    assert plan["families"][0]["source_positive_rows"] == 36
+    assert plan["families"][0]["benchmark_positive_rows"] == 9
+
+    payload = run_benchmark(
+        config_path,
+        frame_loader=lambda _config: _toy_family_frame(),
+    )
+    family_result = payload["families"][0]
+    assert family_result["source_positive_row_count"] == 36
+    assert family_result["benchmark_positive_row_count"] == 9
+    assert family_result["row_count"] == 9
+    summary_text = (repo_root / "artifacts" / "toy-family" / "summary.md").read_text()
+    assert "Positive rows used: 9 of 36" in summary_text
 
 
 def test_load_source_frame_supports_puf_source(tmp_path: Path, monkeypatch):

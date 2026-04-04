@@ -64,6 +64,8 @@ class FamilyBenchmarkConfig:
     repeat_count: int
     repeat_seed_step: int
     seed: int
+    max_positive_rows: int | None
+    positive_row_sample_seed: int | None
     qrf_n_estimators: int
     forest_n_estimators: int
     forest_min_samples_leaf: int
@@ -175,6 +177,16 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG) -> FamilyBenchmarkConf
         repeat_count=int(benchmark_payload.get("repeat_count", 1)),
         repeat_seed_step=int(benchmark_payload.get("repeat_seed_step", 1)),
         seed=int(benchmark_payload.get("seed", 42)),
+        max_positive_rows=(
+            None
+            if benchmark_payload.get("max_positive_rows") is None
+            else int(benchmark_payload["max_positive_rows"])
+        ),
+        positive_row_sample_seed=(
+            None
+            if benchmark_payload.get("positive_row_sample_seed") is None
+            else int(benchmark_payload["positive_row_sample_seed"])
+        ),
         qrf_n_estimators=int(benchmark_payload.get("qrf_n_estimators", 100)),
         forest_n_estimators=int(benchmark_payload.get("forest_n_estimators", 200)),
         forest_min_samples_leaf=int(benchmark_payload.get("forest_min_samples_leaf", 5)),
@@ -218,6 +230,32 @@ def load_source_frame(
     return frame
 
 
+def _select_family_benchmark_frame(
+    frame: pd.DataFrame,
+    *,
+    family: FamilyBenchmarkFamilyConfig,
+    config: FamilyBenchmarkConfig,
+) -> tuple[pd.DataFrame, int]:
+    positive_total = pd.to_numeric(
+        frame[family.total_column],
+        errors="coerce",
+    ).fillna(0.0)
+    positive_frame = frame.loc[positive_total > 0.0].copy()
+    source_positive_row_count = int(len(positive_frame))
+    max_positive_rows = config.max_positive_rows
+    if max_positive_rows is not None and source_positive_row_count > max_positive_rows:
+        sample_seed = (
+            config.positive_row_sample_seed
+            if config.positive_row_sample_seed is not None
+            else config.seed
+        )
+        positive_frame = positive_frame.sample(
+            n=max_positive_rows,
+            random_state=sample_seed,
+        )
+    return positive_frame.reset_index(drop=True), source_positive_row_count
+
+
 def build_plan(
     config: FamilyBenchmarkConfig,
     *,
@@ -227,14 +265,19 @@ def build_plan(
     family_summaries = []
     for family_id in config.default_families:
         family = config.families[family_id]
-        positive_rows = int((pd.to_numeric(frame[family.total_column], errors="coerce").fillna(0.0) > 0).sum())
+        family_frame, source_positive_row_count = _select_family_benchmark_frame(
+            frame,
+            family=family,
+            config=config,
+        )
         family_summaries.append(
             {
                 "family_id": family.family_id,
                 "description": family.description,
                 "total_column": family.total_column,
                 "component_columns": list(family.component_columns),
-                "positive_rows": positive_rows,
+                "source_positive_rows": source_positive_row_count,
+                "benchmark_positive_rows": int(len(family_frame)),
                 "grouped_feature_sets": [list(values) for values in family.grouped_feature_sets],
                 "qrf_condition_vars": list(family.qrf_condition_vars),
                 "reweight_feature_sets": [list(values) for values in family.reweight_feature_sets],
@@ -252,6 +295,8 @@ def build_plan(
         "repeat_count": config.repeat_count,
         "repeat_seed_step": config.repeat_seed_step,
         "seed": config.seed,
+        "max_positive_rows": config.max_positive_rows,
+        "positive_row_sample_seed": config.positive_row_sample_seed,
         "default_families": list(config.default_families),
         "reweight_initial_weight_modes": list(config.reweight_initial_weight_modes),
         "families": family_summaries,
@@ -280,6 +325,8 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
         f"- Repeat count: {config.repeat_count}",
         f"- Repeat seed step: {config.repeat_seed_step}",
         f"- Seed: {config.seed}",
+        f"- Max positive rows: {config.max_positive_rows if config.max_positive_rows is not None else 'full'}",
+        f"- Positive row sample seed: {config.positive_row_sample_seed if config.positive_row_sample_seed is not None else config.seed}",
         f"- Reweight starts: {', '.join(plan['reweight_initial_weight_modes'])}",
         "",
         "## Families",
@@ -292,7 +339,8 @@ def write_plan_artifacts(plan: dict[str, Any], config: FamilyBenchmarkConfig) ->
                 "",
                 family["description"] or "No description.",
                 "",
-                f"- Positive rows: {family['positive_rows']}",
+                f"- Source positive rows: {family['source_positive_rows']}",
+                f"- Benchmark positive rows: {family['benchmark_positive_rows']}",
                 f"- Total column: {family['total_column']}",
                 f"- Components: {', '.join(family['component_columns'])}",
                 f"- QRF conditions: {', '.join(family['qrf_condition_vars'])}",
@@ -560,7 +608,18 @@ def write_benchmark_artifacts(
                 lines.append(
                     f"Repeated triplets: {repeat_count} (split seeds: {_split_seed_summary(split_seeds)})"
                 )
-                lines.append("")
+            else:
+                lines.append("Repeated triplets: 1")
+            source_positive_row_count = family.get("source_positive_row_count")
+            benchmark_positive_row_count = family.get("benchmark_positive_row_count")
+            if benchmark_positive_row_count is not None:
+                if source_positive_row_count is not None:
+                    lines.append(
+                        f"Positive rows used: {benchmark_positive_row_count} of {source_positive_row_count}"
+                    )
+                else:
+                    lines.append(f"Positive rows used: {benchmark_positive_row_count}")
+            lines.append("")
             methods = mode_payload.get("methods", {})
             pre_ranking = mode_payload.get("pre_reweight_total_error_ranking")
             if pre_ranking is None:
@@ -728,10 +787,15 @@ def run_benchmark(
     family_payloads = []
     for family_id in selected_families:
         family = config.families[family_id]
+        family_frame, source_positive_row_count = _select_family_benchmark_frame(
+            frame,
+            family=family,
+            config=config,
+        )
         mode_results: dict[str, dict[str, Any]] = {}
         for reweight_mode in config.reweight_initial_weight_modes:
             result = benchmark_decomposable_family_imputers(
-                frame,
+                family_frame,
                 spec=_family_spec(
                     config,
                     family,
@@ -750,6 +814,8 @@ def run_benchmark(
         family_payload = {
             **mode_results[primary_mode],
             "family_id": family_id,
+            "source_positive_row_count": source_positive_row_count,
+            "benchmark_positive_row_count": int(len(family_frame)),
             "reweight_mode_results": mode_results,
         }
         family_payloads.append(family_payload)
