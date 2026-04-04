@@ -20,6 +20,7 @@ from microplex_us.data_sources.family_imputation_benchmark import (
 from microplex_us.data_sources.puf import (
     SOCIAL_SECURITY_SHARE_AGE_BINS,
     SOCIAL_SECURITY_SHARE_AGE_LABELS,
+    load_puf,
 )
 
 try:
@@ -153,6 +154,8 @@ def load_source_frame(
     elif config.source_name == "cps_asec":
         dataset = load_cps_asec(config.source_year)
         frame = dataset.persons.to_pandas().copy()
+    elif config.source_name == "puf":
+        frame = load_puf(target_year=config.source_year, expand_persons=True).copy()
     else:
         raise ValueError(f"Unsupported source {config.source_name}")
 
@@ -274,6 +277,17 @@ def _benchmark_summary(
     result: FamilyImputationBenchmarkResult,
 ) -> dict[str, Any]:
     summary = result.to_dict()
+    pre_reweight_ranking = sorted(
+        (
+            (method_name, method_payload.get("mean_component_total_relative_error"))
+            for method_name, method_payload in summary["methods"].items()
+        ),
+        key=lambda item: float("inf") if item[1] is None else item[1],
+    )
+    summary["pre_reweight_total_error_ranking"] = [
+        {"method": method, "mean_component_total_relative_error": score}
+        for method, score in pre_reweight_ranking
+    ]
     post_reweight_ranking = sorted(
         (
             (method_name, method_payload.get("post_reweight_mean_component_total_relative_error"))
@@ -308,7 +322,51 @@ def write_benchmark_artifacts(
     for family in payload["families"]:
         lines.append(f"### {family['family_id']}")
         lines.append("")
-        ranking = family.get("post_reweight_total_error_ranking", [])
+        methods = family.get("methods", {})
+        pre_ranking = family.get("pre_reweight_total_error_ranking")
+        if pre_ranking is None:
+            pre_ranking = [
+                {
+                    "method": method,
+                    "mean_component_total_relative_error": metrics.get(
+                        "mean_component_total_relative_error"
+                    ),
+                }
+                for method, metrics in methods.items()
+            ]
+            pre_ranking.sort(
+                key=lambda item: (
+                    float("inf")
+                    if item["mean_component_total_relative_error"] is None
+                    else item["mean_component_total_relative_error"]
+                )
+            )
+        if pre_ranking:
+            lines.append("Pre-reweight mean component total relative error ranking:")
+            lines.append("")
+            for item in pre_ranking:
+                lines.append(
+                    f"- {item['method']}: {item['mean_component_total_relative_error']:.6f}"
+                )
+            lines.append("")
+        ranking = family.get("post_reweight_total_error_ranking")
+        if ranking is None:
+            ranking = [
+                {
+                    "method": method,
+                    "mean_component_total_relative_error": metrics.get(
+                        "post_reweight_mean_component_total_relative_error"
+                    ),
+                }
+                for method, metrics in methods.items()
+            ]
+            ranking.sort(
+                key=lambda item: (
+                    float("inf")
+                    if item["mean_component_total_relative_error"] is None
+                    else item["mean_component_total_relative_error"]
+                )
+            )
         if ranking:
             lines.append("Post-reweight mean component total relative error ranking:")
             lines.append("")

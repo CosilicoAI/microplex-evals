@@ -364,3 +364,30 @@ Append-only notes for agents working in `microplex-evals`.
   - `uv run ruff check src/microplex_evals/us_family_benchmark.py tests/test_us_family_benchmark.py`
   - `./scripts/plan_us_family_benchmark`
   - `./scripts/run_us_family_benchmark --families social_security`
+
+## 2026-04-04 PUF dividends family benchmark
+
+- Extended `us_family_benchmark.py` to support:
+  - `source.name = "puf"`
+- Added a second family benchmark config:
+  - `benchmarks/us/imputation/family-benchmark-puf-dividends-2026-04.toml`
+- Added review handoff:
+  - `reviews/us-family-benchmark-puf-dividends-2026-04.md`
+- Added a source-dispatch test for the PUF path in:
+  - `tests/test_us_family_benchmark.py`
+- Current result:
+  - `171,572` positive-family rows
+  - pre-reweight ranking:
+    - `forest_share`: `0.0276`
+    - `qrf`: `0.0431`
+    - `grouped_share`: `0.0672`
+  - post-reweight ranking:
+    - `forest_share`: `10.3310`
+    - `qrf`: `10.5327`
+    - `grouped_share`: `11.4146`
+- Current read:
+  - the family benchmark is now doing real cross-family work
+  - the current uniform-to-demographics post-reweight contract is not portable
+    across families
+  - Social Security alone is not a safe selector for general family-imputation
+    method choice

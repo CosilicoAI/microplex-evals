@@ -1,0 +1,54 @@
+{
+  "benchmark_id": "us-family-benchmark-puf-dividends-2026-04",
+  "question": "Which decomposable-family imputers best preserve record realism and post-reweight aggregate fidelity on the PUF-backed qualified-vs-non-qualified dividend split?",
+  "source_name": "puf",
+  "source_year": 2024,
+  "artifact_root": "/Users/maxghenis/CosilicoAI/microplex-evals/artifacts/us/imputation/family-benchmark-puf-dividends-2026-04",
+  "review_doc": "/Users/maxghenis/CosilicoAI/microplex-evals/reviews/us-family-benchmark-puf-dividends-2026-04.md",
+  "train_frac": 0.8,
+  "seed": 42,
+  "default_families": [
+    "dividends"
+  ],
+  "families": [
+    {
+      "family_id": "dividends",
+      "description": "PUF-backed two-way dividend split using qualified and non-qualified components.",
+      "total_column": "dividend_income",
+      "component_columns": [
+        "qualified_dividend_income",
+        "non_qualified_dividend_income"
+      ],
+      "positive_rows": 171572,
+      "grouped_feature_sets": [
+        [
+          "age_bucket"
+        ]
+      ],
+      "qrf_condition_vars": [
+        "age",
+        "is_male",
+        "dividend_income"
+      ],
+      "reweight_feature_sets": [
+        [
+          "age_bucket"
+        ],
+        [
+          "is_male"
+        ]
+      ]
+    }
+  ],
+  "assumptions": [
+    "PUF dividend component columns are source-backed enough to serve as a second decomposable-family benchmark after Social Security.",
+    "A PUF-backed dividend benchmark is a useful cross-check on whether family-imputation method rankings generalize beyond the CPS-backed Social Security example.",
+    "Post-reweight comparisons should again start from uniform weights so the reweight stage remains informative."
+  ],
+  "open_questions": [
+    "Whether the post-reweight aggregate winner on Social Security also wins on a simpler two-component family.",
+    "Whether QRF retains its support-realism edge on qualified-vs-non-qualified dividends.",
+    "Whether age-plus-sex is already enough for the dividend split or if richer PUF-shared features are needed."
+  ],
+  "generated_at": "2026-04-04T13:30:00+00:00"
+}

@@ -8,6 +8,7 @@ import pandas as pd
 from microplex_evals.us_family_benchmark import (
     build_plan,
     load_config,
+    load_source_frame,
     run_benchmark,
 )
 
@@ -129,3 +130,35 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     saved = json.loads(results_path.read_text())
     assert saved["benchmark_id"] == "toy-family-benchmark"
     assert saved["families"][0]["family_id"] == "social_security"
+    summary_text = summary_path.read_text()
+    assert "Pre-reweight mean component total relative error ranking" in summary_text
+    assert "Post-reweight mean component total relative error ranking" in summary_text
+
+
+def test_load_source_frame_supports_puf_source(tmp_path: Path, monkeypatch):
+    _, config_path = _write_test_repo(tmp_path)
+    config_text = config_path.read_text()
+    config_path.write_text(config_text.replace('name = "cps_asec"', 'name = "puf"'))
+
+    fake_frame = pd.DataFrame(
+        {
+            "age": [12.0, 70.0],
+            "is_male": [0.0, 1.0],
+            "weight": [1.0, 2.0],
+            "social_security": [100.0, 200.0],
+            "social_security_retirement": [0.0, 200.0],
+            "social_security_disability": [0.0, 0.0],
+            "social_security_survivors": [0.0, 0.0],
+            "social_security_dependents": [100.0, 0.0],
+        }
+    )
+
+    monkeypatch.setattr(
+        "microplex_evals.us_family_benchmark.load_puf",
+        lambda target_year, expand_persons=True: fake_frame.copy(),
+    )
+
+    config = load_config(config_path)
+    frame = load_source_frame(config)
+    assert "age_bucket" in frame.columns
+    assert frame["age_bucket"].astype("string").tolist() == ["under_18", "62_to_74"]

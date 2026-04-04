@@ -6,6 +6,12 @@ Which family-imputation methods best preserve decomposable-family record realism
 
 ### social_security
 
+Pre-reweight mean component total relative error ranking:
+
+- forest_share: 0.064140
+- qrf: 0.174432
+- grouped_share: 0.193875
+
 Post-reweight mean component total relative error ranking:
 
 - forest_share: 0.071138

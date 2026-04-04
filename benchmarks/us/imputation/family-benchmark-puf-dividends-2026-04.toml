@@ -1,0 +1,43 @@
+benchmark_id = "us-family-benchmark-puf-dividends-2026-04"
+question = "Which decomposable-family imputers best preserve record realism and post-reweight aggregate fidelity on the PUF-backed qualified-vs-non-qualified dividend split?"
+artifact_root = "artifacts/us/imputation/family-benchmark-puf-dividends-2026-04"
+review_doc = "reviews/us-family-benchmark-puf-dividends-2026-04.md"
+default_families = ["dividends"]
+
+assumptions = [
+  "PUF dividend component columns are source-backed enough to serve as a second decomposable-family benchmark after Social Security.",
+  "A PUF-backed dividend benchmark is a useful cross-check on whether family-imputation method rankings generalize beyond the CPS-backed Social Security example.",
+  "Post-reweight comparisons should again start from uniform weights so the reweight stage remains informative.",
+]
+
+open_questions = [
+  "Whether the post-reweight aggregate winner on Social Security also wins on a simpler two-component family.",
+  "Whether QRF retains its support-realism edge on qualified-vs-non-qualified dividends.",
+  "Whether age-plus-sex is already enough for the dividend split or if richer PUF-shared features are needed.",
+]
+
+[source]
+name = "puf"
+year = 2024
+
+[benchmark]
+train_frac = 0.8
+seed = 42
+qrf_n_estimators = 100
+forest_n_estimators = 200
+forest_min_samples_leaf = 5
+reweight_method = "ipf"
+reweight_initial_weight_mode = "uniform"
+
+[families.dividends]
+description = "PUF-backed two-way dividend split using qualified and non-qualified components."
+total_column = "dividend_income"
+component_columns = [
+  "qualified_dividend_income",
+  "non_qualified_dividend_income",
+]
+grouped_feature_sets = [["age_bucket"]]
+qrf_condition_vars = ["age", "is_male", "dividend_income"]
+implicit_component_column = "non_qualified_dividend_income"
+group_eval_columns = ["age_bucket"]
+reweight_feature_sets = [["age_bucket"], ["is_male"]]
