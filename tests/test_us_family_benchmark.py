@@ -137,6 +137,8 @@ def test_run_benchmark_writes_artifacts(tmp_path: Path):
     assert "forest_share" in family_result["methods"]
     assert "sparse_forest_share" in family_result["methods"]
     assert "support_gated_forest_share" in family_result["methods"]
+    assert "qrf_support_masked_forest_share" in family_result["methods"]
+    assert "qrf_augmented_sparse_forest_share" in family_result["methods"]
     assert "qrf" in family_result["methods"]
     assert sorted(family_result["reweight_mode_results"]) == ["observed", "uniform"]
     assert family_result["reweight_mode_results"]["uniform"]["repeat_count"] == 3
