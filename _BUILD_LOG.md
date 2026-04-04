@@ -580,3 +580,28 @@ Append-only notes for agents working in `microplex-evals`.
       excess-over-oracle
   - the next likely benchmark upgrade is a support-realism gate rather than
     more aggregation work
+
+## 2026-04-04 support-realism gate
+
+- Added an explicit support-realism screen to the family portfolio decision
+  layer.
+- The portfolio now requires a challenger to clear both:
+  - record realism
+  - support realism
+  before it can appear on an observed-start or uniform-start runtime shortlist.
+- Current repeated-split result:
+  - record-realism screen:
+    - `forest_share`
+  - support-realism screen:
+    - none
+  - observed-start runtime shortlist:
+    - none
+  - uniform-start runtime shortlist:
+    - none
+- Current read:
+  - `forest_share` still wins the aggregate-side benchmark story
+  - `qrf` still dominates support realism on all three current families
+  - the benchmark now says the honest thing directly:
+    - there is no promoted challenger yet
+  - the next high-signal step is a support-aware challenger, not more
+    shortlist-policy churn

@@ -60,6 +60,11 @@ AXES = (
         metric_key="mean_component_total_relative_error",
     ),
     AxisSpec(
+        axis_id="support_realism",
+        title="Pre-reweight support realism",
+        metric_key="mean_component_support_relative_error",
+    ),
+    AxisSpec(
         axis_id="observed_start_excess_over_oracle",
         title="Observed-start excess-over-oracle",
         metric_key="post_reweight_mean_component_total_error_excess_over_oracle",
@@ -382,6 +387,7 @@ def _portfolio_shortlists(
     config: FamilyPortfolioConfig,
 ) -> dict[str, list[str]]:
     record_axis = axis_summaries["record_realism"]
+    support_axis = axis_summaries["support_realism"]
     observed_axis = axis_summaries["observed_start_excess_over_oracle"]
     uniform_axis = axis_summaries["uniform_start_excess_over_oracle"]
 
@@ -391,11 +397,18 @@ def _portfolio_shortlists(
         if summary["method"] != config.incumbent_method
         and summary["better_than_incumbent_count"] >= config.min_family_wins
     }
+    support_passers = {
+        summary["method"]
+        for summary in support_axis["method_summaries"]
+        if summary["method"] != config.incumbent_method
+        and summary["better_than_incumbent_count"] >= config.min_family_wins
+    }
 
     observed_shortlist = [
         summary["method"]
         for summary in observed_axis["method_summaries"]
         if summary["method"] in record_passers
+        and summary["method"] in support_passers
         and observed_axis["decision_usable"]
         and summary["better_than_incumbent_count"] >= config.min_family_wins
     ]
@@ -403,11 +416,13 @@ def _portfolio_shortlists(
         summary["method"]
         for summary in uniform_axis["method_summaries"]
         if summary["method"] in record_passers
+        and summary["method"] in support_passers
         and uniform_axis["decision_usable"]
         and summary["better_than_incumbent_count"] >= config.min_family_wins
     ]
     return {
         "record_realism_screen": sorted(record_passers),
+        "support_realism_screen": sorted(support_passers),
         "observed_start_runtime_shortlist": observed_shortlist,
         "uniform_start_runtime_shortlist": uniform_shortlist,
     }
@@ -431,6 +446,7 @@ def write_benchmark_artifacts(
         "",
         f"- Incumbent: `{config.incumbent_method}`",
         f"- Record realism screen: beat incumbent in at least `{config.min_family_wins}` families",
+        f"- Support realism screen: beat incumbent in at least `{config.min_family_wins}` families",
         f"- Downstream screen: beat incumbent in at least `{config.min_family_wins}` admissible families",
         f"- Min admissible families for downstream promotion: `{config.min_admissible_families}`",
         f"- Admissibility thresholds: oracle post error `<= {config.max_oracle_post_error:.3f}`, mean abs relative weight change `>= {config.min_mean_abs_relative_weight_change:.3f}`",
@@ -438,6 +454,7 @@ def write_benchmark_artifacts(
         "## Shortlists",
         "",
         f"- Record realism screen: {', '.join(payload['shortlists']['record_realism_screen']) or 'none'}",
+        f"- Support realism screen: {', '.join(payload['shortlists']['support_realism_screen']) or 'none'}",
         f"- Observed-start runtime shortlist: {', '.join(payload['shortlists']['observed_start_runtime_shortlist']) or 'none'}",
         f"- Uniform-start runtime shortlist: {', '.join(payload['shortlists']['uniform_start_runtime_shortlist']) or 'none'}",
         "",

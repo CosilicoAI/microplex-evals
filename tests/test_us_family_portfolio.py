@@ -14,6 +14,7 @@ def _write_results(
     observed_scores: dict[str, float],
     uniform_scores: dict[str, float],
     pre_scores: dict[str, float],
+    support_scores: dict[str, float],
     observed_oracle: float,
     uniform_oracle: float,
     observed_movement: float,
@@ -23,6 +24,7 @@ def _write_results(
     for method_name, pre_score in pre_scores.items():
         methods[method_name] = {
             "mean_component_total_relative_error": pre_score,
+            "mean_component_support_relative_error": support_scores[method_name],
         }
     payload = {
         "benchmark_id": benchmark_id,
@@ -69,6 +71,7 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
         benchmark_id="ss-benchmark",
         family_id="social_security",
         pre_scores={"qrf": 0.02, "forest_share": 0.08, "grouped_share": 0.2},
+        support_scores={"qrf": 0.01, "forest_share": 0.20, "grouped_share": 0.60},
         observed_scores={"qrf": 0.01, "forest_share": 0.03, "grouped_share": 0.06},
         uniform_scores={"qrf": -0.01, "forest_share": -0.02, "grouped_share": 0.0},
         observed_oracle=0.05,
@@ -81,6 +84,7 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
         benchmark_id="dividend-benchmark",
         family_id="dividends",
         pre_scores={"qrf": 0.06, "forest_share": 0.02, "grouped_share": 0.07},
+        support_scores={"qrf": 0.02, "forest_share": 0.15, "grouped_share": 0.50},
         observed_scores={"qrf": 0.03, "forest_share": 0.01, "grouped_share": 0.04},
         uniform_scores={"qrf": 0.18, "forest_share": 0.15, "grouped_share": 1.2},
         observed_oracle=0.04,
@@ -93,6 +97,7 @@ def _write_test_repo(tmp_path: Path) -> tuple[Path, Path]:
         benchmark_id="interest-benchmark",
         family_id="interest",
         pre_scores={"qrf": 0.08, "forest_share": 0.001, "grouped_share": 0.54},
+        support_scores={"qrf": 0.03, "forest_share": 0.10, "grouped_share": 0.70},
         observed_scores={"qrf": 0.02, "forest_share": 0.0, "grouped_share": 0.45},
         uniform_scores={"qrf": -0.02, "forest_share": 0.32, "grouped_share": -1.5},
         observed_oracle=0.05,
@@ -148,8 +153,14 @@ def test_run_portfolio_writes_shortlists_and_summaries(tmp_path: Path):
     repo_root, config_path = _write_test_repo(tmp_path)
     payload = run_portfolio(config_path)
     assert payload["shortlists"]["record_realism_screen"] == ["forest_share"]
-    assert payload["shortlists"]["observed_start_runtime_shortlist"] == ["forest_share"]
+    assert payload["shortlists"]["support_realism_screen"] == []
+    assert payload["shortlists"]["observed_start_runtime_shortlist"] == []
     assert payload["shortlists"]["uniform_start_runtime_shortlist"] == []
+
+    support_axis = next(
+        axis for axis in payload["axes"] if axis["axis_id"] == "support_realism"
+    )
+    assert support_axis["method_summaries"][0]["method"] == "qrf"
 
     observed_axis = next(
         axis
@@ -172,6 +183,7 @@ def test_run_portfolio_writes_shortlists_and_summaries(tmp_path: Path):
     saved = json.loads(results_path.read_text())
     assert saved["benchmark_id"] == "toy-family-portfolio"
     summary_text = summary_path.read_text()
-    assert "Observed-start runtime shortlist: forest_share" in summary_text
+    assert "Support realism screen: none" in summary_text
+    assert "Observed-start runtime shortlist: none" in summary_text
     assert "Uniform-start runtime shortlist: none" in summary_text
     assert "Decision usable: False" in summary_text

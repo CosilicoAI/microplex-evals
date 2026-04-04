@@ -10,13 +10,14 @@ min_admissible_families = 2
 assumptions = [
   "Cross-family family-imputation decisions should use equal family weight rather than pooling raw losses.",
   "Observed-start excess-over-oracle is the main downstream promotion axis under the current runtime framing.",
+  "Support realism should be an explicit gate rather than an informal side note because QRF-like methods can win support while losing aggregate realism.",
   "Uniform-start promotion should be disabled unless at least two families are admissible under oracle and weight-movement thresholds.",
 ]
 
 open_questions = [
-  "Whether repeated triplets should replace single-split family results before any runtime promotion decision becomes binding.",
-  "Whether support realism needs to be brought into the portfolio gate explicitly rather than remaining a separate family-level baseline check.",
+  "Whether the support gate should require outright incumbent wins or a softer regret threshold once a support-aware challenger exists.",
   "Whether the uniform-start admissibility threshold should be family-specific once a second cold-start-capable family surface exists.",
+  "Which challenger should be tested next now that forest_share fails the explicit support gate.",
 ]
 
 [admissibility]

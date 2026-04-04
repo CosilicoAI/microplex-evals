@@ -19,8 +19,9 @@ The portfolio does not rerun the family benchmarks. It consumes their saved
 `results.json` artifacts and applies a cross-family rule:
 
 1. Record realism screen
-2. Observed-start excess-over-oracle screen
-3. Uniform-start excess-over-oracle screen
+2. Support realism screen
+3. Observed-start excess-over-oracle screen
+4. Uniform-start excess-over-oracle screen
 
 Rules:
 
@@ -28,6 +29,9 @@ Rules:
 - incumbent comparison against `qrf`
 - shortlist threshold:
   - beat incumbent in at least `2` families
+- downstream candidates must clear both:
+  - record realism
+  - support realism
 - downstream promotion requires at least `2` admissible families
 - admissibility thresholds:
   - oracle post-target error `<= 1.0`
@@ -51,8 +55,10 @@ Shortlists:
 
 - record realism screen:
   - `forest_share`
+- support realism screen:
+  - none
 - observed-start runtime shortlist:
-  - `forest_share`
+  - none
 - uniform-start runtime shortlist:
   - none
 
@@ -62,6 +68,10 @@ Cross-family winners by axis:
   - `social_security`: `forest_share`
   - `dividends`: `forest_share`
   - `interest`: `forest_share`
+- Support realism:
+  - `social_security`: `qrf`
+  - `dividends`: `qrf`
+  - `interest`: `qrf`
 - Observed-start excess-over-oracle:
   - `social_security`: `forest_share`
   - `dividends`: `qrf`
@@ -77,6 +87,10 @@ Portfolio median-score rankings:
   - `forest_share`: median `0.0316`, worst `0.0824`
   - `qrf`: median `0.0712`, worst `0.1400`
   - `grouped_share`: median `0.1961`, worst `0.5411`
+- Support realism:
+  - `qrf`: median `0.0576`, worst `2.4688`
+  - `forest_share`: median `1.2202`, worst `14.5221`
+  - `grouped_share`: median `3.2015`, worst `30.8402`
 - Observed-start excess-over-oracle:
   - `forest_share`: median `0.0006`, worst `0.0128`
   - `qrf`: median `0.0230`, worst `0.0278`
@@ -88,12 +102,12 @@ Portfolio median-score rankings:
   instead of leaving it as a manual read across three summaries.
 - Under repeated-split evidence:
   - `forest_share` clears the record-realism screen against `qrf`
-  - `forest_share` still clears the observed-start downstream screen against
-    `qrf`
+  - `forest_share` does not clear the support screen
+  - so the observed-start aggregate advantage is no longer enough for promotion
   - uniform-start is still not promotion-usable because only one family is
     admissible
 - So the honest current recommendation is:
-  - `forest_share` deserves an observed-start runtime shortlist slot
+  - no challenger deserves a runtime shortlist slot yet
   - `qrf` remains the incumbent and the strongest Social Security / support
     realism baseline
   - no method should be promoted on uniform-start yet
@@ -103,6 +117,6 @@ Portfolio median-score rankings:
 Use the current portfolio artifact as the decision layer. The next upgrade
 should be either:
 
-- a support-realism gate inside the family benchmark contract, or
-- a new challenger method evaluated against the same repeated-split portfolio
-  rule.
+- a support-aware challenger evaluated against the same repeated-split
+  portfolio rule, or
+- a softer support gate if we decide outright incumbent wins are too strict.

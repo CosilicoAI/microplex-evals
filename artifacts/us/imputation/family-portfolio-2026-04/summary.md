@@ -6,6 +6,7 @@ Which family-imputation methods are strong enough across families to shortlist f
 
 - Incumbent: `qrf`
 - Record realism screen: beat incumbent in at least `2` families
+- Support realism screen: beat incumbent in at least `2` families
 - Downstream screen: beat incumbent in at least `2` admissible families
 - Min admissible families for downstream promotion: `2`
 - Admissibility thresholds: oracle post error `<= 1.000`, mean abs relative weight change `>= 0.010`
@@ -13,7 +14,8 @@ Which family-imputation methods are strong enough across families to shortlist f
 ## Shortlists
 
 - Record realism screen: forest_share
-- Observed-start runtime shortlist: forest_share
+- Support realism screen: none
+- Observed-start runtime shortlist: none
 - Uniform-start runtime shortlist: none
 
 ## Axis Summaries
@@ -33,6 +35,22 @@ Family diagnostics:
 - social_security: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
 - dividends: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
 - interest: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=forest_share
+
+### Pre-reweight support realism
+
+- Included families: social_security, dividends, interest
+
+Median-score ranking:
+
+- qrf: median=0.057566, worst=2.468785, wins=3, better-than-incumbent=0
+- forest_share: median=1.220166, worst=14.522135, wins=0, better-than-incumbent=0
+- grouped_share: median=3.201490, worst=30.840190, wins=0, better-than-incumbent=0
+
+Family diagnostics:
+
+- social_security: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=qrf
+- dividends: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=qrf
+- interest: admissible=True (always admissible), oracle_post=n/a, mean_abs_relative_weight_change=n/a, winner=qrf
 
 ### Observed-start excess-over-oracle
 

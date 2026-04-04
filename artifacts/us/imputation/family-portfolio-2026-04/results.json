@@ -2,7 +2,7 @@
   "benchmark_id": "us-family-portfolio-2026-04",
   "question": "Which family-imputation methods are strong enough across families to shortlist for runtime under the benchmark-v2.1 contract?",
   "incumbent_method": "qrf",
-  "generated_at": "2026-04-04T18:29:24+00:00",
+  "generated_at": "2026-04-04T18:48:53+00:00",
   "source_benchmarks": [
     {
       "source_id": "social_security",
@@ -113,6 +113,105 @@
           },
           "median_score": 0.19609019674623457,
           "worst_score": 0.5410868168166059,
+          "win_count": 0,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 3
+        }
+      ]
+    },
+    {
+      "axis_id": "support_realism",
+      "title": "Pre-reweight support realism",
+      "requires_admissibility": false,
+      "decision_usable": true,
+      "included_family_ids": [
+        "social_security",
+        "dividends",
+        "interest"
+      ],
+      "family_results": [
+        {
+          "family_id": "social_security",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "qrf": 2.468785223119708,
+            "forest_share": 14.52213518710633,
+            "grouped_share": 30.840189610580314
+          },
+          "winner": "qrf"
+        },
+        {
+          "family_id": "dividends",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "qrf": 0.05756625407205533,
+            "forest_share": 0.3887941693695005,
+            "grouped_share": 0.3902938810362453
+          },
+          "winner": "qrf"
+        },
+        {
+          "family_id": "interest",
+          "reweight_mode": null,
+          "admissible": true,
+          "admissibility_reason": "always admissible",
+          "oracle_post_reweight_mean_component_total_relative_error": null,
+          "mean_abs_relative_weight_change": null,
+          "methods": {
+            "qrf": 0.030136559196505576,
+            "forest_share": 1.220165811206912,
+            "grouped_share": 3.2014898300289394
+          },
+          "winner": "qrf"
+        }
+      ],
+      "method_summaries": [
+        {
+          "method": "qrf",
+          "family_scores": {
+            "social_security": 2.468785223119708,
+            "dividends": 0.05756625407205533,
+            "interest": 0.030136559196505576
+          },
+          "median_score": 0.05756625407205533,
+          "worst_score": 2.468785223119708,
+          "win_count": 3,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 0
+        },
+        {
+          "method": "forest_share",
+          "family_scores": {
+            "social_security": 14.52213518710633,
+            "dividends": 0.3887941693695005,
+            "interest": 1.220165811206912
+          },
+          "median_score": 1.220165811206912,
+          "worst_score": 14.52213518710633,
+          "win_count": 0,
+          "families_count": 3,
+          "better_than_incumbent_count": 0,
+          "worse_than_incumbent_count": 3
+        },
+        {
+          "method": "grouped_share",
+          "family_scores": {
+            "social_security": 30.840189610580314,
+            "dividends": 0.3902938810362453,
+            "interest": 3.2014898300289394
+          },
+          "median_score": 3.2014898300289394,
+          "worst_score": 30.840189610580314,
           "win_count": 0,
           "families_count": 3,
           "better_than_incumbent_count": 0,
@@ -315,9 +414,8 @@
     "record_realism_screen": [
       "forest_share"
     ],
-    "observed_start_runtime_shortlist": [
-      "forest_share"
-    ],
+    "support_realism_screen": [],
+    "observed_start_runtime_shortlist": [],
     "uniform_start_runtime_shortlist": []
   }
 }
