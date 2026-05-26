@@ -8,9 +8,9 @@ This file is the durable local context for `microplex-evals`.
 
 Sibling repos:
 
-- [`/Users/maxghenis/CosilicoAI/microplex`](/Users/maxghenis/CosilicoAI/microplex)
-- [`/Users/maxghenis/CosilicoAI/microplex-us`](/Users/maxghenis/CosilicoAI/microplex-us)
-- [`/Users/maxghenis/CosilicoAI/microplex-uk`](/Users/maxghenis/CosilicoAI/microplex-uk)
+- [`/Users/maxghenis/PolicyEngine/microplex`](/Users/maxghenis/PolicyEngine/microplex)
+- [`/Users/maxghenis/PolicyEngine/microplex-us`](/Users/maxghenis/PolicyEngine/microplex-us)
+- [`/Users/maxghenis/PolicyEngine/microplex-uk`](/Users/maxghenis/PolicyEngine/microplex-uk)
 
 ## Current architectural boundary
 

@@ -4,7 +4,7 @@ Append-only notes for agents working in `microplex-evals`.
 
 ## 2026-03-29
 
-- Scaffolded `microplex-evals` as a separate git workspace under `/Users/maxghenis/CosilicoAI/microplex-evals`.
+- Scaffolded `microplex-evals` as a separate git workspace under `/Users/maxghenis/PolicyEngine/microplex-evals`.
 - Added the durable coordination files:
   - `AGENTS.md`
   - `_WORKSPACE.md`
@@ -55,7 +55,7 @@ Append-only notes for agents working in `microplex-evals`.
   - `uv run --extra dev python -m pytest -q tests/legacy_method_benchmarks/test_benchmark.py tests/legacy_method_benchmarks/test_eval_harness.py tests/legacy_method_benchmarks/test_reweighting_benchmark.py`
   - `uv run python legacy/method-comparison-benchmark/scripts/run_benchmark.py --help`
   - `uv run --extra dev ruff check src tests`
-  - `uv run python -m py_compile /Users/maxghenis/CosilicoAI/microplex-us/examples/cps_real_data_test.py /Users/maxghenis/CosilicoAI/microplex-us/examples/cps_synthesis_demo.py`
+  - `uv run python -m py_compile /Users/maxghenis/PolicyEngine/microplex-us/examples/cps_real_data_test.py /Users/maxghenis/PolicyEngine/microplex-us/examples/cps_synthesis_demo.py`
   - `uv run python - <<'PY' ... import microplex; import microplex.eval ... PY`
 - Open questions:
   - Should the copied legacy `benchmarks/results/` corpus be slimmed down to only the historically cited artifacts, or kept intact as a full replication snapshot?

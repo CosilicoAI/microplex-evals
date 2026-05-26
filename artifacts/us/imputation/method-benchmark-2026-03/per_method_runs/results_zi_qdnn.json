@@ -2,7 +2,7 @@
   "benchmark_id": "us-method-benchmark-2026-03",
   "question": "Which cleanly reimplemented conditional synthesis methods best preserve holdout coverage and support across a wider, more production-like US microdata surface on the stacked CPS/SIPP/PSID benchmark?",
   "config_path": "benchmarks/us/imputation/method-benchmark-2026-03.toml",
-  "dataset_path": "/Users/maxghenis/CosilicoAI/microplex/data/stacked_comprehensive.parquet",
+  "dataset_path": "/Users/maxghenis/PolicyEngine/microplex/data/stacked_comprehensive.parquet",
   "generated_at": "2026-03-29T19:02:47+00:00",
   "methods": [
     {

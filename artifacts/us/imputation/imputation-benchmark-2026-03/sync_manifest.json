@@ -12,7 +12,7 @@
       "headline_eligible": false,
       "method_family": "bootstrap",
       "source_mix": "cps_asec_2023 + irs_soi_puf_2024",
-      "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
+      "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
       "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
       "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-bootstrap-20260329.json",
       "sha256": "6139a3316bce7ddec47dc81600cd307ba990caa3ab3f911dc5eed2e76e97b9e1"
@@ -26,7 +26,7 @@
       "headline_eligible": false,
       "method_family": "synthesizer",
       "source_mix": "cps_asec_2023 + irs_soi_puf_2024",
-      "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
+      "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
       "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
       "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-synth-20260329.json",
       "sha256": "e48f279d256a9c0a64052a8ff2ed9bdae795669fc1dc8707e0f58f8b1a9c8b5b"

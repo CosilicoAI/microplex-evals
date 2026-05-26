@@ -65,7 +65,7 @@ heavier dependencies like CatBoost or LightGBM.
 ## Commands
 
 ```bash
-cd /Users/maxghenis/CosilicoAI/microplex-evals
+cd /Users/maxghenis/PolicyEngine/microplex-evals
 ./scripts/plan_us_method_benchmark
 ./scripts/run_us_method_benchmark --methods bootstrap_independent qrf zi_qrf
 ```

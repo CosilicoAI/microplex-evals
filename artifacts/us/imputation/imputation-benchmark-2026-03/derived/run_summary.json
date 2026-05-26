@@ -33,7 +33,7 @@
       "has_medicaid"
     ],
     "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
-    "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
+    "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
     "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-bootstrap-20260329.json"
   },
   {
@@ -70,7 +70,7 @@
       "has_medicaid"
     ],
     "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
-    "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
+    "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
     "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-synth-20260329.json"
   },
   {
@@ -107,7 +107,7 @@
       "has_medicaid"
     ],
     "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
-    "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
+    "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json",
     "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-bootstrap-20260329.json"
   },
   {
@@ -144,7 +144,7 @@
       "has_medicaid"
     ],
     "notes": "Corrected state-program slice only. Useful for failure analysis and workflow seeding, not for the paper headline.",
-    "source_path": "/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
+    "source_path": "/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json",
     "copied_path": "artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-synth-20260329.json"
   }
 ]
