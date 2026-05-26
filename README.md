@@ -36,7 +36,7 @@ That keeps the eval repo lightweight while still letting scripts depend on the c
 ## Quickstart
 
 ```bash
-cd /Users/maxghenis/CosilicoAI/microplex-evals
+cd /Users/maxghenis/PolicyEngine/microplex-evals
 uv sync
 ./scripts/render_us_imputation_paper
 ./scripts/plan_us_method_benchmark

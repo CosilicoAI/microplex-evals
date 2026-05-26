@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="CosilicoAI">
+<meta name="author" content="PolicyEngine">
 <meta name="dcterms.date" content="2026-03-29">
 
 <title>Refreshed US Imputation Benchmark</title>
@@ -3139,7 +3139,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>CosilicoAI </p>
+             <p>PolicyEngine </p>
           </div>
   </div>
     
@@ -3160,7 +3160,7 @@ vertical-align: -.125em;
 
 <section id="abstract" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Abstract</h1>
-<p>This paper workspace is for evaluation science and decision support, not just dashboards. The benchmark question is which current US imputation methods most improve downstream <code>microplex-us</code> performance while preserving coverage and support across microdata types. The intended headline benchmark is the broad <code>pe_native_broad</code> surface with <code>enhanced_cps_native_loss_delta</code> as the primary mission metric <span class="citation" data-cites="microplexUsBenchmarking20260329">(<a href="#ref-microplexUsBenchmarking20260329" role="doc-biblioref">CosilicoAI 2026c</a>)</span>. The current seeded evidence is diagnostic only: two saved March 29, 2026 <code>state_programs_core</code> reruns synced from <code>microplex-us</code> to make the paper workflow, artifact discipline, and review handoff operational now <span class="citation" data-cites="microplexBootstrap20260329 microplexSynth20260329">(<a href="#ref-microplexBootstrap20260329" role="doc-biblioref">CosilicoAI 2026a</a>, <a href="#ref-microplexSynth20260329" role="doc-biblioref">2026b</a>)</span>.</p>
+<p>This paper workspace is for evaluation science and decision support, not just dashboards. The benchmark question is which current US imputation methods most improve downstream <code>microplex-us</code> performance while preserving coverage and support across microdata types. The intended headline benchmark is the broad <code>pe_native_broad</code> surface with <code>enhanced_cps_native_loss_delta</code> as the primary mission metric <span class="citation" data-cites="microplexUsBenchmarking20260329">(<a href="#ref-microplexUsBenchmarking20260329" role="doc-biblioref">PolicyEngine 2026c</a>)</span>. The current seeded evidence is diagnostic only: two saved March 29, 2026 <code>state_programs_core</code> reruns synced from <code>microplex-us</code> to make the paper workflow, artifact discipline, and review handoff operational now <span class="citation" data-cites="microplexBootstrap20260329 microplexSynth20260329">(<a href="#ref-microplexBootstrap20260329" role="doc-biblioref">PolicyEngine 2026a</a>, <a href="#ref-microplexSynth20260329" role="doc-biblioref">2026b</a>)</span>.</p>
 </section>
 <section id="mission-framing" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Mission framing</h1>
@@ -3200,14 +3200,14 @@ vertical-align: -.125em;
 <td>diagnostic</td>
 <td>state_programs_core</td>
 <td><code>artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-bootstrap-20260329.json</code></td>
-<td><code>/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json</code></td>
+<td><code>/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_bootstrap_rerun_20260329.json</code></td>
 </tr>
 <tr class="even">
 <td>Feasible synthesizer rerun</td>
 <td>diagnostic</td>
 <td>state_programs_core</td>
 <td><code>artifacts/us/imputation/imputation-benchmark-2026-03/raw/state-programs-synth-20260329.json</code></td>
-<td><code>/Users/maxghenis/CosilicoAI/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json</code></td>
+<td><code>/Users/maxghenis/PolicyEngine/microplex-us/artifacts/tmp_state_programs_feasible_synth_rerun_20260329.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -3343,7 +3343,7 @@ vertical-align: -.125em;
 <section id="reproducibility" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Reproducibility</h1>
 <p>The current paper workflow is file-first and script-first:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/maxghenis/CosilicoAI/microplex-evals</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/maxghenis/PolicyEngine/microplex-evals</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/sync_us_imputation_benchmark</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/build_us_imputation_paper_assets</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/render_us_imputation_paper</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -3369,7 +3369,7 @@ vertical-align: -.125em;
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">8 References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-microplexBootstrap20260329" class="csl-entry" role="listitem">
-CosilicoAI. 2026a. <span>“Feasible Bootstrap Rerun for Corrected US State Program Slice.”</span>
+PolicyEngine. 2026a. <span>“Feasible Bootstrap Rerun for Corrected US State Program Slice.”</span>
 </div>
 <div id="ref-microplexSynth20260329" class="csl-entry" role="listitem">
 ———. 2026b. <span>“Feasible Synthesizer Rerun for Corrected US State Program Slice.”</span>
